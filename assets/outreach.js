@@ -1,5 +1,6 @@
 /* Outreach page: the plant-tour lightbox and the conference carousel, copied unchanged from the
-   Oct 2026 site (index.html at 2262235). Loaded only on /outreach/. */
+   Oct 2026 site (index.html at 2262235). Loaded on /outreach/ and /publications/; the carousel part
+   does nothing on a page without one. */
 /* Field visit: open a photo full size. Without <dialog> support the link opens the image. */
 (function(){
   var box = document.getElementById("lightbox");

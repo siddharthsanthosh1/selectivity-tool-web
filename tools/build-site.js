@@ -85,6 +85,10 @@ const PAGES = [
   { src: 'simulator-checks.html', path: M + 'checks/', section: 'simulator', sub: 'hiw', chapter: true, katex: true, title: 'Checks | Pond Simulator',
     desc: 'The 200 uncertainty runs, how the CyanoSelect pond simulator was checked, and what it doesn’t do yet.' },
 
+  // Publications reuses the Outreach lightbox (assets/outreach.js) for the article pages.
+  { src: 'publications.html', path: '/publications/', section: 'publications', sub: 'lakeline', title: 'Publications',
+    desc: 'Our articles on choosing algal bloom treatments that spare the rest of the pond, published in LakeLine (North American Lake Management Society) and Carolinas Green (Carolinas Golf Course Superintendents Association).',
+    scripts: ['/assets/outreach.js'] },
   // Outreach is one long page on purpose (the 3–4 screen limit does not apply); its section bar links to anchors.
   { src: 'outreach.html', path: '/outreach/', section: 'outreach', sub: 'overview', title: 'Outreach',
     desc: 'Where CyanoSelect has been: the Cary/Apex Water Treatment Facility, the North Carolina Lake Management Society Fall Workshop, expert review, and the LakeLine article.',

@@ -1069,3 +1069,31 @@ section.tight{padding-block:clamp(48px,6vw,80px)}
   #gap>.wrap>#next-data p{font-size:.93rem}
   #gap .gap-table th,#gap .gap-table td{padding:7px 14px}
 }
+
+/* ---------- publications (/publications/) ---------- */
+/* Reuses .card, .shot (and the Outreach lightbox), .feedback and .cite-box; these rules only fit them to
+   magazine pages on a white card: no cropping, a lighter shadow and dark captions. */
+.pub-card{box-shadow:var(--shadow)}
+.pub-top{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.pub-top-wide{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:760px){.pub-top,.pub-top-wide{grid-template-columns:minmax(0,1fr)}.pub-cover{max-width:280px}}
+.pub-title{font-size:clamp(1.4rem,2.8vw,2rem);color:var(--deep)}
+.pub-authors{font-weight:600;color:var(--ink)}
+.pub .shot a{box-shadow:0 8px 24px rgba(10,79,84,.14);border:1px solid var(--line);background:#fff}
+.pub .shot img{aspect-ratio:auto;object-fit:contain;background:#fff}
+.pub .shot a:hover img{transform:none}
+.pub .shot figcaption{color:var(--muted)}
+.pub-part{margin-top:clamp(32px,4.5vw,44px);padding-top:clamp(28px,4vw,36px);border-top:1px solid var(--line)}
+.pub-page + .pub-page{margin-top:28px}
+.pub-editor{max-width:530px}
+.pub-page-tall{max-width:620px}
+.pub-fade a{position:relative}
+.pub-fade a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 92%);pointer-events:none}
+.pub-rest{margin-top:clamp(32px,4.5vw,44px)}
+.pub-rest h3{font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.35rem);font-weight:600;color:var(--deep);margin:0 0 6px}
+.pub-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.pub-body .pub-actions{margin-top:22px}
+.pub-actions .chev{white-space:normal}
+.pub-credit{margin:14px 0 0;font-size:.82rem;line-height:1.55;color:var(--muted)}
+.pub-note{max-width:760px;margin-top:28px}
+@media (max-width:620px){.pub-actions .btn{white-space:normal;text-align:center;justify-content:center}}

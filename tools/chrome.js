@@ -13,6 +13,7 @@ const NAV = [
   ['/simulator/', 'Pond Simulator', 'simulator'],
   ['/data/', 'Data', 'data'],
   ['/about/', 'About', 'about'],
+  ['/publications/', 'Publications', 'publications'],
   ['/outreach/', 'Outreach', 'outreach'],
 ];
 
@@ -33,6 +34,11 @@ const PRODUCTS = {
     links: [['#timeline', 'Overview', 'overview'], ['#plant', 'Plant visit', 'plant'], ['#conference', 'Conference talk', 'conference'],
       ['#organizations', 'Who attended', 'organizations'], ['#people', 'Experts', 'people'], ['#learned', 'What we learned', 'learned'],
       ['#practitioners', 'Get involved', 'practitioners']],
+  },
+  // Publications is one page too; its bar links to each publication on it.
+  publications: {
+    name: 'Publications', home: '/publications/',
+    links: [['#lakeline', 'LakeLine', 'lakeline'], ['#carolinas-green', 'Carolinas Green', 'carolinas-green'], ['#software', 'Software and dataset', 'software']],
   },
   data: {
     name: 'Data', home: '/data/',
@@ -137,7 +143,7 @@ ${items.map(x => '        ' + x).join('\n')}
     <div class="cs-foot-grid">
 ${col('Selectivity Tool', [a('/selectivity/', 'Open the tool'), ...CHAPTERS.selectivity.map(([u, t]) => a(u, t === 'Overview' ? 'How it works' : t))])}
 ${col('Pond Simulator', [a('/simulator/', 'Open the simulator'), ...CHAPTERS.simulator.map(([u, t]) => a(u, t === 'Overview' ? 'How it works' : t))])}
-${col('Project', [a('/data/', 'Data'), a('/data/sources/', 'Sources'), a('/about/', 'About'), a('/about/contact/', 'Contact'), a('/about/contact/#cite', 'How to cite'), a('/outreach/', 'Outreach'), a('/outreach/#plant', 'Plant visit'), a('/outreach/#conference', 'Conference talk')])}
+${col('Project', [a('/data/', 'Data'), a('/data/sources/', 'Sources'), a('/about/', 'About'), a('/about/contact/', 'Contact'), a('/about/contact/#cite', 'How to cite'), a('/publications/', 'Publications'), a('/outreach/', 'Outreach'), a('/outreach/#plant', 'Plant visit'), a('/outreach/#conference', 'Conference talk')])}
 ${col('Open source', ['<p>MIT license: free to use, modify and share, with attribution.</p>', a('https://doi.org/10.5281/zenodo.22135606', 'Archived release (DOI):<br>doi.org/10.5281/zenodo.22135606'), a('https://github.com/arjunpendharkar/selectivity-tool', 'Tool and data on GitHub'), a('https://github.com/siddharthsanthosh1/selectivity-tool-web', 'Website source on GitHub')])}
 ${col('Contact', [a('mailto:siddharthsann@gmail.com', 'siddharthsann@gmail.com'), a('mailto:apandaharkar@gmail.com', 'apandaharkar@gmail.com'), '<p>Or open an issue on either GitHub repository.</p>', '<p class="cs-status"><span class="cs-dot"></span>Framework complete. Laboratory validation planned.</p>'])}
     </div>
