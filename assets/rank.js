@@ -1,4 +1,5 @@
-/* The interactive selectivity ranking, moved unchanged from index.html (Nov 2026). */
+/* The interactive selectivity ranking, moved from index.html (Nov 2026). The math and values are unchanged;
+   the row markup shows caveats as footnote marks with the notes under the table. */
 /* ============================================================
    Interactive selectivity ranking. Port of selectivity_ranking.py
    (Bliss independence, Hill slope 1, equipotent-on-target mixing).
@@ -23,6 +24,10 @@
     "Copper sulfate":   "Effective dose rises with bloom cell density",
     "Diquat dibromide": "Ranking depends on which published values are paired"
   };
+  /* Each caveat is shown as a footnote mark in the row and spelled out once under the table. */
+  var MARKS = ["\u2020", "\u2021", "\u00a7"];
+  var CAVEAT_MARK = {};
+  Object.keys(CAVEATS).forEach(function(k, i){ CAVEAT_MARK[CAVEATS[k]] = MARKS[i]; });
 
   /* Order used to name pairs, matching the Python implementation
      (e.g. "Hydrogen peroxide + Copper sulfate"). */
@@ -88,6 +93,7 @@
 
   var body     = document.getElementById("toolBody");
   var tierNote = document.getElementById("tierNote");
+  var notesEl  = document.getElementById("toolNotes");
   var emptyMsg = document.getElementById("emptyMsg");
   var metricNote = document.getElementById("metricNote");
   var scrollHint = document.querySelector(".tool .scroll-hint");
@@ -154,14 +160,16 @@
     var fails = e.min < 1;
     var cls = fails ? ' class="fail"' : "";
     var tags = "";
-    if (e.combo) tags += ' <span class="tag tag-combo">predicted</span>';
-    if (fails)   tags += ' <span class="tag tag-fail">fails</span>';
-    var cav = e.caveats.map(function(c){ return '<span class="caveat">' + esc(c) + "</span>"; }).join("");
+    if (e.combo) tags += ' <span class="tag-pred">Predicted</span>';
+    if (fails)   tags += ' <span class="flag-fail">fails</span>';
+    var cav = e.caveats.map(function(c){
+      return '<sup class="fn-mark"><a href="#tn-' + CAVEAT_MARK[c].charCodeAt(0) + '" aria-label="Note: ' + esc(c) + '">' + CAVEAT_MARK[c] + "</a></sup>";
+    }).join("");
     var minCls = state.metric === "min" ? "metric" : "metric off";
     var geoCls = state.metric === "geo" ? "metric" : "metric off";
     return '<tr data-key="' + esc(e.key) + '"' + cls + ">" +
       '<td class="rank">' + rank + "</td>" +
-      '<td class="name">' + esc(e.label) + tags + cav +
+      '<td class="name">' + esc(e.label) + cav + tags +
         '<span class="ax-inline">' + esc(axStr(e.SI)) + "</span></td>" +
       '<td class="num ' + minCls + '" data-label="min-SI">' + e.min.toFixed(2) + "</td>" +
       '<td class="num ' + geoCls + '" data-label="geo mean">' + e.geo.toFixed(1) + "</td>" +
@@ -196,6 +204,15 @@
 
     body.innerHTML = html;
     var any = list.length > 0;
+    /* footnotes for the caveats that appear in the table, in mark order */
+    if (notesEl){
+      var shown = {};
+      list.forEach(function(e){ e.caveats.forEach(function(c){ shown[c] = true; }); });
+      notesEl.innerHTML = Object.keys(CAVEATS).map(function(k){ return CAVEATS[k]; })
+        .filter(function(c){ return shown[c]; })
+        .map(function(c){ return '<li id="tn-' + CAVEAT_MARK[c].charCodeAt(0) + '"><span class="fn-mark">' + CAVEAT_MARK[c] + "</span> " + esc(c) + "</li>"; }).join("");
+      notesEl.hidden = !notesEl.innerHTML;
+    }
     emptyMsg.hidden = any;
     tierNote.hidden = tiers.length < 2;
     if (scrollHint) scrollHint.style.display = any ? "" : "none";
@@ -217,7 +234,7 @@
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){
         moved.forEach(function(tr){
-          tr.style.transition = "transform .5s cubic-bezier(.22,.7,.3,1)";
+          tr.style.transition = "transform .15s ease-out";
           tr.style.transform = "";
         });
       });

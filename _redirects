@@ -3,6 +3,12 @@
 # Fragments (#...) never reach the server; the browser keeps them across a redirect, and the
 # destination page forwards old fragments that moved again (see tools/build-site.js).
 
+# ---- one address: https://cyanoselect.org ----
+# Netlify already sends http:// to https:// on its own. These send both www addresses straight to
+# https://cyanoselect.org in one hop (http://www used to take two).
+http://www.cyanoselect.org/*    https://cyanoselect.org/:splat   301!
+https://www.cyanoselect.org/*   https://cyanoselect.org/:splat   301!
+
 # ---- moved pages (Nov 2026 layout) ----
 /about.html                 /about/                      301!
 /rank                       /selectivity/                301!

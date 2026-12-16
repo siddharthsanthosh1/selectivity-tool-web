@@ -13,16 +13,32 @@ const MARK = '<!-- cyanoselect site wrapper -->';
 if (html.includes(MARK)) { console.error('simulator/index.html is already wrapped. Rebuild it first: cd simulator && node tools/build-page.js'); process.exit(1); }
 const once = (s, a, b) => { const i = s.indexOf(a); if (i < 0 || s.indexOf(a, i + 1) >= 0) throw new Error('expected exactly one ' + a); return s.slice(0, i) + b + s.slice(i + a.length); };
 
+// Structured data: every value is stated on the page.
+const LD = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'CyanoSelect Pond Simulator',
+  description: 'Predicts what one algaecide treatment does in a pond over 14 days: where the product goes, how much of the bloom is knocked down, how much toxin comes out, what happens to oxygen, and how close green algae, water fleas and fish come to their lab effect levels.',
+  url: 'https://cyanoselect.org/simulator/', applicationCategory: 'ScientificApplication', operatingSystem: 'Any (web browser)',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: [{ '@type': 'Person', name: 'Arjun Pendharkar' }, { '@type': 'Person', name: 'Siddharth Santhosh' }] };
 const head = `${MARK}
 <link rel="canonical" href="https://cyanoselect.org/simulator/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pond Simulator | CyanoSelect">
+<meta property="og:title" content="Pond Simulator for algaecide treatments | CyanoSelect">
 <meta property="og:description" content="Predicts what one algaecide treatment does in your pond over 14 days: where the product goes, how much bloom is knocked down, toxin and oxygen. Model predictions, not a treatment recommendation.">
 <meta property="og:url" content="https://cyanoselect.org/simulator/">
 <meta property="og:site_name" content="CyanoSelect">
-<meta property="og:image" content="https://cyanoselect.org/images/og-preview.png">
+<meta property="og:image" content="https://cyanoselect.org/images/og/simulator.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Pond Simulator with the 1-acre example pond: the form beside the map from above, right after a hydrogen peroxide spray.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pond Simulator for algaecide treatments | CyanoSelect">
+<meta name="twitter:description" content="Predicts what one algaecide treatment does in your pond over 14 days: where the product goes, how much bloom is knocked down, toxin and oxygen. Model predictions, not a treatment recommendation.">
+<meta name="twitter:image" content="https://cyanoselect.org/images/og/simulator.png">
 <meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A4F54'/%3E%3Cpath d='M6 21c3-6 5-9 10-9s7 3 10 9' stroke='%2302C39A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="${require('./chrome').FAVICON}">
+<script type="application/ld+json">${JSON.stringify(LD).replace(/</g, '\\u003c')}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 `;
 const C = require('./chrome');
@@ -54,7 +70,7 @@ const bottom = `${C.footer()}
 <script data-goatcounter="https://cyanoselect.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 `;
-html = once(html, '<title>CyanoSelect Pond Simulator</title>', '<title>Pond Simulator | CyanoSelect</title>');
+html = once(html, '<title>CyanoSelect Pond Simulator</title>', '<title>Pond Simulator for algaecide treatments | CyanoSelect</title>');
 html = once(html, '</head>', head + '</head>');
 html = once(html, '<button type="button" id="tab-guide" aria-pressed="false">How it works</button>', '<button type="button" id="tab-guide" aria-pressed="false">Full guide</button>');
 html = html.replace(/<body([^>]*)>/, m => m + '\n' + top);

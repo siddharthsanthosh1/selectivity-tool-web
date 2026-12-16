@@ -3,9 +3,11 @@
 // Styles are in assets/chrome.css (all prefixed cs-, so they also work inside the simulator page).
 'use strict';
 
-const BRAND_SVG = '<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#02C39A" opacity=".16"/><path d="M6 21c3-6 5-9 10-9s7 3 10 9" stroke="#02C39A" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.6" fill="#00A896"/></svg>';
+// The logo: a white drop with a teal dose-response curve. The nav shows the drop alone (the bar is the same
+// teal as the logo's square); the favicon is the full square logo.
+const BRAND_SVG = '<svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A4F54'/%3E%3Cpath d='M6 21c3-6 5-9 10-9s7 3 10 9' stroke='%2302C39A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%2300A896'/%3E%3C/svg%3E";
+const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
 
 // Global nav: [url, label, section]
 const NAV = [
@@ -103,30 +105,30 @@ function subNav(product, active, path) {
 </nav>`;
 }
 
-// The chapter list under a How it works hero.
+// The chapter list under a How it works page heading, in reading order.
 function chapterStrip(product, path) {
   const ch = CHAPTERS[product];
   const i = ch.findIndex(c => c[0] === path);
   return `<nav class="chapters" aria-label="How it works chapters">
   <div class="wrap">
     <ol class="chapters-list">
-${ch.map(([u, t], k) => `      <li><a href="${u}"${k === i ? ' aria-current="page"' : ''}><span class="ch-n">${k === 0 ? '•' : k}</span>${t}</a></li>`).join('\n')}
+${ch.map(([u, t], k) => `      <li><a href="${u}"${k === i ? ' aria-current="page"' : ''}>${t}</a></li>`).join('\n')}
     </ol>
   </div>
 </nav>`;
 }
 
-// Previous / next cards at the end of a chapter.
+// Previous / next links at the end of a chapter.
 function chapterPager(product, path) {
   const ch = CHAPTERS[product];
   const i = ch.findIndex(c => c[0] === path);
   const prev = ch[i - 1], next = ch[i + 1];
-  const card = (c, dir) => c ? `<a class="pager-${dir}" href="${c[0]}"><span class="pager-k">${dir === 'prev' ? '‹ Previous' : 'Next ›'}</span><span class="pager-t">${c[2]}</span></a>` : '<span></span>';
+  const card = (c, dir) => c ? `<a class="pager-${dir}" href="${c[0]}"><span class="pager-k">${dir === 'prev' ? 'Previous chapter' : 'Next chapter'}</span><span class="pager-t">${c[2]}</span></a>` : '<span></span>';
   const tool = { selectivity: ['/selectivity/', 'Open the tool'], simulator: ['/simulator/', 'Open the simulator'] }[product];
   return `<nav class="pager" aria-label="Chapter navigation">
   <div class="wrap">
     <div class="pager-row">${card(prev, 'prev')}${card(next, 'next')}</div>
-${tool ? `    <p class="pager-tool"><a class="chev" href="${tool[0]}">${tool[1]}</a></p>\n` : ''}  </div>
+${tool ? `    <p class="pager-tool"><a href="${tool[0]}">${tool[1]}</a></p>\n` : ''}  </div>
 </nav>`;
 }
 
@@ -144,8 +146,8 @@ ${items.map(x => '        ' + x).join('\n')}
 ${col('Selectivity Tool', [a('/selectivity/', 'Open the tool'), ...CHAPTERS.selectivity.map(([u, t]) => a(u, t === 'Overview' ? 'How it works' : t))])}
 ${col('Pond Simulator', [a('/simulator/', 'Open the simulator'), ...CHAPTERS.simulator.map(([u, t]) => a(u, t === 'Overview' ? 'How it works' : t))])}
 ${col('Project', [a('/data/', 'Data'), a('/data/sources/', 'Sources'), a('/about/', 'About'), a('/about/contact/', 'Contact'), a('/about/contact/#cite', 'How to cite'), a('/publications/', 'Publications'), a('/outreach/', 'Outreach'), a('/outreach/#plant', 'Plant visit'), a('/outreach/#conference', 'Conference talk')])}
-${col('Open source', ['<p>MIT license: free to use, modify and share, with attribution.</p>', a('https://doi.org/10.5281/zenodo.22135606', 'Archived release (DOI):<br>doi.org/10.5281/zenodo.22135606'), a('https://github.com/arjunpendharkar/selectivity-tool', 'Tool and data on GitHub'), a('https://github.com/siddharthsanthosh1/selectivity-tool-web', 'Website source on GitHub')])}
-${col('Contact', [a('mailto:siddharthsann@gmail.com', 'siddharthsann@gmail.com'), a('mailto:apandaharkar@gmail.com', 'apandaharkar@gmail.com'), '<p>Or open an issue on either GitHub repository.</p>', '<p class="cs-status"><span class="cs-dot"></span>Framework complete. Laboratory validation planned.</p>'])}
+${col('Open source', ['<p>Free and open source under the MIT license: use, modify and share it, with attribution.</p>', a('https://doi.org/10.5281/zenodo.22135606', 'Archived release (DOI):<br>doi.org/10.5281/zenodo.22135606'), a('https://github.com/arjunpendharkar/selectivity-tool', 'Tool and data on GitHub'), a('https://github.com/siddharthsanthosh1/selectivity-tool-web', 'Website source on GitHub')])}
+${col('Contact', [a('mailto:siddharthsann@gmail.com', 'siddharthsann@gmail.com'), a('mailto:apandaharkar@gmail.com', 'apandaharkar@gmail.com'), '<p>Or open an issue on either GitHub repository.</p>', '<p>Framework complete. Laboratory validation planned.</p>'])}
     </div>
     <p class="cs-disclaimer">${DISCLAIMER}</p>
     <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>

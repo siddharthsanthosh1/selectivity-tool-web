@@ -1,5 +1,5 @@
-/* CyanoSelect site scripts, shared by every content page. The accordion and reveal parts were moved
-   unchanged from index.html (Nov 2026); each does nothing on a page without its elements. The
+/* CyanoSelect site scripts, shared by every content page: the header menu, opening an accordion from
+   the URL hash, and the Outreach section bar. Each does nothing on a page without its elements. The
    Outreach lightbox and carousel are in outreach.js. */
 /* Site header: hamburger menu below 820 px. */
 (function(){
@@ -30,21 +30,6 @@
   }
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
-})();
-
-(function(){
-  var els = document.querySelectorAll('.reveal');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) {
-    for (var i=0;i<els.length;i++) els[i].classList.add('in');
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
-  els.forEach(function(el){ io.observe(el); });
 })();
 
 /* Section bar on a one-page section (Outreach): mark the link for the section in view, and keep it

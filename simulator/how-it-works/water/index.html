@@ -3,38 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The water | Pond Simulator | CyanoSelect</title>
-<meta name="description" content="Pond shape, light with depth, the heat budget, the mixed layer and eddy diffusivity in the CyanoSelect pond simulator.">
+<title>Pond shape, light, heat and mixing | CyanoSelect</title>
+<meta name="description" content="Pond shape, light with depth, the heat budget, the mixed layer and eddy diffusivity in the CyanoSelect Pond Simulator.">
 <link rel="canonical" href="https://cyanoselect.org/simulator/how-it-works/water/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The water | Pond Simulator | CyanoSelect">
-<meta property="og:description" content="Pond shape, light with depth, the heat budget, the mixed layer and eddy diffusivity in the CyanoSelect pond simulator.">
+<meta property="og:title" content="Pond shape, light, heat and mixing | CyanoSelect">
+<meta property="og:description" content="Pond shape, light with depth, the heat budget, the mixed layer and eddy diffusivity in the CyanoSelect Pond Simulator.">
 <meta property="og:url" content="https://cyanoselect.org/simulator/how-it-works/water/">
 <meta property="og:site_name" content="CyanoSelect">
-<meta property="og:image" content="https://cyanoselect.org/images/og-preview.png">
+<meta property="og:image" content="https://cyanoselect.org/images/og/simulator.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CyanoSelect: rank algae bloom treatments by their predicted risk to non-target organisms.">
+<meta property="og:image:alt" content="The Pond Simulator with the 1-acre example pond: the form beside the map from above, right after a hydrogen peroxide spray.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The water | Pond Simulator | CyanoSelect">
-<meta name="twitter:description" content="Pond shape, light with depth, the heat budget, the mixed layer and eddy diffusivity in the CyanoSelect pond simulator.">
-<meta name="twitter:image" content="https://cyanoselect.org/images/og-preview.png">
+<meta name="twitter:title" content="Pond shape, light, heat and mixing | CyanoSelect">
+<meta name="twitter:description" content="Pond shape, light with depth, the heat budget, the mixed layer and eddy diffusivity in the CyanoSelect Pond Simulator.">
+<meta name="twitter:image" content="https://cyanoselect.org/images/og/simulator.png">
 <meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A4F54'/%3E%3Cpath d='M6 21c3-6 5-9 10-9s7 3 10 9' stroke='%2302C39A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%2300A896'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 </head>
-<body class="pg-simulator">
+<body class="pg-simulator longform-page">
 
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#02C39A" opacity=".16"/><path d="M6 21c3-6 5-9 10-9s7 3 10 9" stroke="#02C39A" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.6" fill="#00A896"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/" aria-current="true">Pond Simulator</a>
@@ -54,39 +55,33 @@
 </nav>
 
 <main id="main">
-<header class="page-hero ph-waves">
+<header class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Pond Simulator · How it works</p>
-    <h1>The water.</h1>
+    <h1>The water: pond shape, light, heat and mixing</h1>
     <p class="lede">Pond shape, light, the heat budget and how strongly the water mixes. Every equation here is taken from the code that runs the simulator.</p>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 74c180-40 300 26 480 10s300-58 480-40 300 62 480 34v52H0z" fill="#02C39A" opacity=".10"/>
-    <path d="M0 96c200-34 320 18 520 6s320-46 520-30 260 48 400 30v28H0z" fill="#00A896" opacity=".14"/>
-    <path d="M0 116c220-24 360 12 560 2s340-30 560-16 200 26 320 18v10H0z" fill="#EEF4F4"/>
-  </svg>
 </header>
 
 <nav class="chapters" aria-label="How it works chapters">
   <div class="wrap">
     <ol class="chapters-list">
-      <li><a href="/simulator/how-it-works/"><span class="ch-n">•</span>Overview</a></li>
-      <li><a href="/simulator/how-it-works/example/"><span class="ch-n">1</span>Worked example</a></li>
-      <li><a href="/simulator/how-it-works/water/" aria-current="page"><span class="ch-n">2</span>Water</a></li>
-      <li><a href="/simulator/how-it-works/currents/"><span class="ch-n">3</span>Currents</a></li>
-      <li><a href="/simulator/how-it-works/treatment/"><span class="ch-n">4</span>Treatment</a></li>
-      <li><a href="/simulator/how-it-works/bloom/"><span class="ch-n">5</span>Bloom</a></li>
-      <li><a href="/simulator/how-it-works/checks/"><span class="ch-n">6</span>Checks</a></li>
+      <li><a href="/simulator/how-it-works/">Overview</a></li>
+      <li><a href="/simulator/how-it-works/example/">Worked example</a></li>
+      <li><a href="/simulator/how-it-works/water/" aria-current="page">Water</a></li>
+      <li><a href="/simulator/how-it-works/currents/">Currents</a></li>
+      <li><a href="/simulator/how-it-works/treatment/">Treatment</a></li>
+      <li><a href="/simulator/how-it-works/bloom/">Bloom</a></li>
+      <li><a href="/simulator/how-it-works/checks/">Checks</a></li>
     </ol>
   </div>
 </nav>
 
-<section class="chapter">
+<section class="chapter longform">
   <div class="wrap chapter-main">
 <p class="chapter-note">Each card says whether its numbers are <span class="lab src2">SOURCED</span> (read in the cited paper), <span class="lab der">DERIVED</span> (worked out from sourced numbers or standard physics) or an <span class="lab est">ESTIMATE</span> (a reasonable value with a range, where no measurement was found). <a href="/data/#labels">What the labels mean</a>.</p>
 
 <article class="mcard" id="m-bowl">
-          <h3>Pond bowl shape</h3>
+          <h2>Pond bowl shape</h2>
           <p class="plain">Most ponds are bowl-shaped: the area of water deeper than a given depth shrinks as you go down.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ A(z) = A_0\left(1 - \frac{z}{z_{\max}}\right)^{p}, \qquad p = \frac{1}{r} - 1, \qquad \text{share of water above depth } h = 1 - \left(1 - \frac{h}{z_{\max}}\right)^{p+1} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -98,7 +93,7 @@
         </article>
 
 <article class="mcard" id="m-light">
-          <h3>Light with depth</h3>
+          <h2>Light with depth</h2>
           <p class="plain">Sunlight fades exponentially with depth, faster in green or muddy water. Cells crowded near the surface shade the water below them.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ I(z) = I_0\,e^{-K_d z}, \qquad K_d = \frac{1.7}{z_{\text{Secchi}}} + 0.1\,\mathrm{NTU}, \qquad z_{\text{Secchi}} = \exp\!\left(\frac{60 - (9.81\ln \mathrm{Chl} + 30.6)}{14.41}\right) \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -112,7 +107,7 @@
         </article>
 
 <article class="mcard" id="m-heat">
-          <h3>Heat budget</h3>
+          <h2>Heat budget</h2>
           <p class="plain">Every 5 minutes the layers model adds up the heat coming in and going out at the surface: sunlight, sky radiation, the water's own radiation, contact with the air and evaporation.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \text{Clear-sky sunlight (Haurwitz):}\quad G = 1098\,\sin h\;e^{-0.057/\sin h} \]</div>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \text{Sky radiation (Brutsaert):}\quad \varepsilon_a = \min\!\left\{1,\ 1.24\left(\frac{e_a}{T_a}\right)^{1/7}\!\left(1 + 0.22\,c^2\right)\right\}, \qquad L_{\text{in}} = \varepsilon_a \sigma T_a^4, \quad L_{\text{out}} = 0.985\,\sigma T_s^4 \]</div>
@@ -138,7 +133,7 @@
         </article>
 
 <article class="mcard" id="m-mixed">
-          <h3>Mixed-layer depth from wind and cooling</h3>
+          <h2>Mixed-layer depth from wind and cooling</h2>
           <p class="plain">At night the cooling surface sinks and mixes. By day, the wind's stirring deepens the warm top layer whenever it has enough energy to lift the denser water just below; energy that falls short is saved for later steps.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ E_{\text{wind}} = c_k\,\rho_0\,u_*^3\,\Delta t\,A_0, \qquad E_{\text{needed}} = g\,\Delta\rho\,\frac{V_m V_k}{V_m + V_k}\,\big(z_k - \bar z_m\big), \qquad u_* = \sqrt{\frac{\rho_a C_D(U)\,U^2}{\rho_0}} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -154,7 +149,7 @@
         </article>
 
 <article class="mcard" id="m-k">
-          <h3>Eddy diffusivity: how strongly water mixes up and down</h3>
+          <h2>Eddy diffusivity: how strongly water mixes up and down</h2>
           <p class="plain">Turbulence in the wind-stirred layer is weak at the surface and at the bottom of the layer and strongest in the middle. Below the thermocline, mixing drops to near the molecular level.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ K(z) = \max\big\{K_{\min},\ \kappa\,u_*\,z\,(1 - z/D)\big\} \quad (z &lt; D), \qquad K = 8.17\times10^{-4}\,A^{0.56}\,(N^2)^{-0.43}\ \text{cm}^2/\text{s} \quad (\text{below}) \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -171,8 +166,8 @@
 
 <nav class="pager" aria-label="Chapter navigation">
   <div class="wrap">
-    <div class="pager-row"><a class="pager-prev" href="/simulator/how-it-works/example/"><span class="pager-k">‹ Previous</span><span class="pager-t">Worked example: one acre, one spray of peroxide</span></a><a class="pager-next" href="/simulator/how-it-works/currents/"><span class="pager-k">Next ›</span><span class="pager-t">Currents and the tilted thermocline</span></a></div>
-    <p class="pager-tool"><a class="chev" href="/simulator/">Open the simulator</a></p>
+    <div class="pager-row"><a class="pager-prev" href="/simulator/how-it-works/example/"><span class="pager-k">Previous chapter</span><span class="pager-t">Worked example: one acre, one spray of peroxide</span></a><a class="pager-next" href="/simulator/how-it-works/currents/"><span class="pager-k">Next chapter</span><span class="pager-t">Currents and the tilted thermocline</span></a></div>
+    <p class="pager-tool"><a href="/simulator/">Open the simulator</a></p>
   </div>
 </nav>
 </main>
@@ -214,7 +209,7 @@
       </div>
       <div>
         <h2>Open source</h2>
-        <p>MIT license: free to use, modify and share, with attribution.</p>
+        <p>Free and open source under the MIT license: use, modify and share it, with attribution.</p>
         <a href="https://doi.org/10.5281/zenodo.22135606">Archived release (DOI):<br>doi.org/10.5281/zenodo.22135606</a>
         <a href="https://github.com/arjunpendharkar/selectivity-tool">Tool and data on GitHub</a>
         <a href="https://github.com/siddharthsanthosh1/selectivity-tool-web">Website source on GitHub</a>
@@ -224,7 +219,7 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p class="cs-status"><span class="cs-dot"></span>Framework complete. Laboratory validation planned.</p>
+        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
     <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>

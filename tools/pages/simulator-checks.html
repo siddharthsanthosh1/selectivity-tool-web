@@ -1,22 +1,16 @@
-<header class="page-hero ph-waves">
+<header class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Pond Simulator · How it works</p>
-    <h1>Checks and limits.</h1>
+    <h1>Checks and limits: 200 runs, 284 tests and what it doesn’t do yet</h1>
     <p class="lede">How uncertain the predictions are, how we checked the code, and what the simulator doesn’t do yet.</p>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 74c180-40 300 26 480 10s300-58 480-40 300 62 480 34v52H0z" fill="#02C39A" opacity=".10"/>
-    <path d="M0 96c200-34 320 18 520 6s320-46 520-30 260 48 400 30v28H0z" fill="#00A896" opacity=".14"/>
-    <path d="M0 116c220-24 360 12 560 2s340-30 560-16 200 26 320 18v10H0z" fill="#EEF4F4"/>
-  </svg>
 </header>
 
 <!--CHAPTERS-->
 
-<section class="chapter">
+<section class="chapter longform">
   <div class="wrap chapter-main">
 <article class="mcard" id="m-runs">
-          <h3>The 200 Latin hypercube runs, and what the band means</h3>
+          <h2>The 200 Latin hypercube runs, and what the band means</h2>
           <p class="plain">Many numbers are uncertain, so the layers and well-mixed models run 200 times, each run drawing every uncertain number from its range.</p>
           <p>Each range is cut into 200 slices of equal chance. Every slice is used exactly once, in a shuffled order, so each range is covered evenly (a Latin hypercube). Ranges spanning more than tenfold are sampled on a log scale. The charts show the median run and a band from the 5th to the 95th percentile of the 200 runs.</p>
           <p class="src">The band covers uncertain numbers only. It doesn't cover the model's own structure: the other kill rule (shown separately), the three views' different simplifications, or the estimates the runs hold fixed. Read it as the smallest the real uncertainty could be. The map and side slice run once, with the central value of every number.</p>
@@ -25,11 +19,7 @@
 
 <section class="chapter-sec" id="checked" aria-labelledby="chk-h">
         <h2 id="chk-h">How we checked it</h2>
-        <div class="lab-facts checks">
-          <div><b>284</b><span>automated tests</span></div>
-          <div><b>35</b><span>scenarios in a separate Python version</span></div>
-          <div><b>23</b><span>checks of the page in a real browser</span></div>
-        </div>
+        <p class="facts"><span class="num">284</span> automated tests, <span class="num">35</span> scenarios in a separate Python version, <span class="num">23</span> checks of the page in a real browser</p>
         <ul class="plainlist">
           <li><strong>284 automated tests</strong> (74 for the well-mixed model, 96 for the layers model, 114 for the map and side slice). They check that:
             <ul>

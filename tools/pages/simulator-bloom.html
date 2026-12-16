@@ -1,22 +1,16 @@
-<header class="page-hero ph-waves">
+<header class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Pond Simulator · How it works</p>
-    <h1>The bloom.</h1>
+    <h1>The bloom: colony rise, damage, toxin and oxygen</h1>
     <p class="lede">How colonies rise and wander, how damage builds inside the cells, and what happens to toxin and oxygen after a knock-down.</p>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 74c180-40 300 26 480 10s300-58 480-40 300 62 480 34v52H0z" fill="#02C39A" opacity=".10"/>
-    <path d="M0 96c200-34 320 18 520 6s320-46 520-30 260 48 400 30v28H0z" fill="#00A896" opacity=".14"/>
-    <path d="M0 116c220-24 360 12 560 2s340-30 560-16 200 26 320 18v10H0z" fill="#EEF4F4"/>
-  </svg>
 </header>
 
 <!--CHAPTERS-->
 
-<section class="chapter">
+<section class="chapter longform">
   <div class="wrap chapter-main">
 <article class="mcard" id="m-rise">
-          <h3>Colony rise (Stokes' law)</h3>
+          <h2>Colony rise (Stokes' law)</h2>
           <p class="plain"><em>Microcystis</em> colonies have gas pockets and float, at a speed set by their size and how much lighter than water they are.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ w = \frac{g\,(\rho_w - \rho_c)\,d^2}{18\,\mu(T)} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -28,7 +22,7 @@
         </article>
 
 <article class="mcard" id="m-walk">
-          <h3>The colony random walk</h3>
+          <h2>The colony random walk</h2>
           <p class="plain">On the map, each tracked colony takes a random step up or down every minute or two, sized by the mixing strength at its depth, so that colonies that simply follow the water stay evenly spread (Visser 1997).</p>
           <p>For the mixing profile above, \(K = \kappa u_* z(D - z)/D\), a colony's depth behaves exactly like a dot wandering over a ball, with depth read off its height: \(z = \tfrac{D}{2}(1 - \cos\theta)\). Each step turns the ball by a random angle \(\rho\) in a random direction \(\phi\):</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \cos\theta' = \cos\theta\cos\rho + \sin\theta\sin\rho\cos\phi, \qquad \rho = \sqrt{-\frac{4\kappa u_*\Delta t}{D}\ln U_1}, \qquad \phi = 2\pi U_2 \]</div>
@@ -42,7 +36,7 @@
         </article>
 
 <article class="mcard" id="m-guts">
-          <h3>The damage model (GUTS) and the share knocked down</h3>
+          <h2>The damage model (GUTS) and the share knocked down</h2>
           <p class="plain">In a pond the concentration spikes and fades, so the model turns a changing exposure into damage inside the cells. A cell is knocked down when its damage passes its own toughness.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{dD}{dt} = k_d\,\big(C(t) - D\big), \qquad F_{\text{knocked down}} = \frac{1}{1 + \big(m / D_{\max}\big)^{\beta}} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -56,7 +50,7 @@
         </article>
 
 <article class="mcard" id="m-toxin">
-          <h3>Toxin release and breakdown</h3>
+          <h2>Toxin release and breakdown</h2>
           <p class="plain">Cells hold most of their toxin inside. Knocked-down cells leak it into the water. Bacteria break dissolved toxin down after a lag, and sunlight slowly breaks it down in the stirred top water.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{dM}{dt} = k_{\text{rel}}\,Y\,M_{\text{cell}} - \big(k_{\text{bio}} + k_{\text{sun}}\big)\,M, \qquad k_{\text{sun}} = \frac{\ln 2}{105\ \text{days·m} \times D} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -72,7 +66,7 @@
         </article>
 
 <article class="mcard" id="m-oxygen">
-          <h3>Oxygen</h3>
+          <h2>Oxygen</h2>
           <p class="plain">The living bloom makes oxygen by day and breathes day and night; everything else in the pond is sized so the untreated pond is in balance. A knock-down stops the bloom's oxygen while the pond keeps breathing, which is the main cause of fish kills after a treatment.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{d\,\Delta}{dt} = R_{\text{bloom}} - P_{\text{bloom}} + R_{\text{other}} + 2.67\,k_{\text{dead}}\,C_{\text{dead}} + \frac{S\,\theta^{T-20}}{D} - k_{\mathrm O_2}\,\frac{\Delta}{D}, \qquad \mathrm{DO} = \mathrm{DO}_{\text{sat}}(T) - \Delta \]</div>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ P_{\text{bloom}} = P_{\max}\,1.066^{\,T-25}\,\mathrm{Chl}_{\text{live}}\;\overline{\frac{I}{I + I_k}}\;\cdot\mathrm{PQ}\cdot\tfrac{32}{12}, \qquad k_{600} = 2.07 + 0.215\,U^{1.7}\ \text{cm/h}, \qquad k_{\mathrm O_2} = k_{600}\left(\frac{\mathrm{Sc}}{600}\right)^{-n} \]</div>

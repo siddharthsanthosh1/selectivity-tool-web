@@ -1,22 +1,16 @@
-<header class="page-hero ph-waves">
+<header class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Selectivity Tool · How it works</p>
-    <h1>The ranking math.</h1>
+    <h1>The ranking math: SI, min-SI, Hill curves and Bliss independence</h1>
     <p class="lede">The three formulas behind every score, taken from the code that runs the ranking.</p>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 74c180-40 300 26 480 10s300-58 480-40 300 62 480 34v52H0z" fill="#02C39A" opacity=".10"/>
-    <path d="M0 96c200-34 320 18 520 6s320-46 520-30 260 48 400 30v28H0z" fill="#00A896" opacity=".14"/>
-    <path d="M0 116c220-24 360 12 560 2s340-30 560-16 200 26 320 18v10H0z" fill="#EEF4F4"/>
-  </svg>
 </header>
 
 <!--CHAPTERS-->
 
-<section class="chapter">
+<section class="chapter longform">
   <div class="wrap chapter-main">
 <article class="mcard" id="r-si">
-          <h3>The selectivity index</h3>
+          <h2>The selectivity index</h2>
           <p class="plain">How many times more product it takes to hit a bystander than to hit the bloom.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \mathrm{SI} = \frac{\mathrm{EC50}_{\text{bystander}}}{\mathrm{EC50}_{\text{bloom}}} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th></tr></thead><tbody>
@@ -27,14 +21,14 @@
         </article>
 
 <article class="mcard" id="r-min">
-          <h3>Rank by the weakest margin, never the average</h3>
+          <h2>Rank by the weakest margin, never the average</h2>
           <p class="plain">A treatment is only as selective as its worst axis, so the headline score is the smallest of its three.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \text{min-SI} = \min\left(\mathrm{SI}_{\text{green alga}},\ \mathrm{SI}_{\text{water flea}},\ \mathrm{SI}_{\text{fish}}\right) \]</div>
           <p>Averaging hides the trade-off. Copper is the clearest case: its green-alga score is 29.7 but its water-flea score is 3.4. A geometric mean puts copper near the top; the weakest axis shows the water flea is exposed. The <a href="/selectivity/">ranking tool</a> lets you switch between the two and watch the order change.</p>
         </article>
 
 <article class="mcard" id="r-bliss">
-          <h3>Predicting pairs: Hill curves and Bliss independence</h3>
+          <h2>Predicting pairs: Hill curves and Bliss independence</h2>
           <p class="plain">Each product's effect rises along an S-shaped curve; two products acting independently add their effects, minus the overlap you would otherwise count twice.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ E(c) = \frac{(c/\mathrm{EC50})^{n}}{1 + (c/\mathrm{EC50})^{n}}, \qquad n = 1 \]</div>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ E_{A+B} = E_A + E_B - E_A\,E_B \]</div>

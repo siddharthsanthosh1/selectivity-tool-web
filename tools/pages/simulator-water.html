@@ -1,24 +1,18 @@
-<header class="page-hero ph-waves">
+<header class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Pond Simulator · How it works</p>
-    <h1>The water.</h1>
+    <h1>The water: pond shape, light, heat and mixing</h1>
     <p class="lede">Pond shape, light, the heat budget and how strongly the water mixes. Every equation here is taken from the code that runs the simulator.</p>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 74c180-40 300 26 480 10s300-58 480-40 300 62 480 34v52H0z" fill="#02C39A" opacity=".10"/>
-    <path d="M0 96c200-34 320 18 520 6s320-46 520-30 260 48 400 30v28H0z" fill="#00A896" opacity=".14"/>
-    <path d="M0 116c220-24 360 12 560 2s340-30 560-16 200 26 320 18v10H0z" fill="#EEF4F4"/>
-  </svg>
 </header>
 
 <!--CHAPTERS-->
 
-<section class="chapter">
+<section class="chapter longform">
   <div class="wrap chapter-main">
 <p class="chapter-note">Each card says whether its numbers are <span class="lab src2">SOURCED</span> (read in the cited paper), <span class="lab der">DERIVED</span> (worked out from sourced numbers or standard physics) or an <span class="lab est">ESTIMATE</span> (a reasonable value with a range, where no measurement was found). <a href="/data/#labels">What the labels mean</a>.</p>
 
 <article class="mcard" id="m-bowl">
-          <h3>Pond bowl shape</h3>
+          <h2>Pond bowl shape</h2>
           <p class="plain">Most ponds are bowl-shaped: the area of water deeper than a given depth shrinks as you go down.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ A(z) = A_0\left(1 - \frac{z}{z_{\max}}\right)^{p}, \qquad p = \frac{1}{r} - 1, \qquad \text{share of water above depth } h = 1 - \left(1 - \frac{h}{z_{\max}}\right)^{p+1} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -30,7 +24,7 @@
         </article>
 
 <article class="mcard" id="m-light">
-          <h3>Light with depth</h3>
+          <h2>Light with depth</h2>
           <p class="plain">Sunlight fades exponentially with depth, faster in green or muddy water. Cells crowded near the surface shade the water below them.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ I(z) = I_0\,e^{-K_d z}, \qquad K_d = \frac{1.7}{z_{\text{Secchi}}} + 0.1\,\mathrm{NTU}, \qquad z_{\text{Secchi}} = \exp\!\left(\frac{60 - (9.81\ln \mathrm{Chl} + 30.6)}{14.41}\right) \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -44,7 +38,7 @@
         </article>
 
 <article class="mcard" id="m-heat">
-          <h3>Heat budget</h3>
+          <h2>Heat budget</h2>
           <p class="plain">Every 5 minutes the layers model adds up the heat coming in and going out at the surface: sunlight, sky radiation, the water's own radiation, contact with the air and evaporation.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \text{Clear-sky sunlight (Haurwitz):}\quad G = 1098\,\sin h\;e^{-0.057/\sin h} \]</div>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \text{Sky radiation (Brutsaert):}\quad \varepsilon_a = \min\!\left\{1,\ 1.24\left(\frac{e_a}{T_a}\right)^{1/7}\!\left(1 + 0.22\,c^2\right)\right\}, \qquad L_{\text{in}} = \varepsilon_a \sigma T_a^4, \quad L_{\text{out}} = 0.985\,\sigma T_s^4 \]</div>
@@ -70,7 +64,7 @@
         </article>
 
 <article class="mcard" id="m-mixed">
-          <h3>Mixed-layer depth from wind and cooling</h3>
+          <h2>Mixed-layer depth from wind and cooling</h2>
           <p class="plain">At night the cooling surface sinks and mixes. By day, the wind's stirring deepens the warm top layer whenever it has enough energy to lift the denser water just below; energy that falls short is saved for later steps.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ E_{\text{wind}} = c_k\,\rho_0\,u_*^3\,\Delta t\,A_0, \qquad E_{\text{needed}} = g\,\Delta\rho\,\frac{V_m V_k}{V_m + V_k}\,\big(z_k - \bar z_m\big), \qquad u_* = \sqrt{\frac{\rho_a C_D(U)\,U^2}{\rho_0}} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -86,7 +80,7 @@
         </article>
 
 <article class="mcard" id="m-k">
-          <h3>Eddy diffusivity: how strongly water mixes up and down</h3>
+          <h2>Eddy diffusivity: how strongly water mixes up and down</h2>
           <p class="plain">Turbulence in the wind-stirred layer is weak at the surface and at the bottom of the layer and strongest in the middle. Below the thermocline, mixing drops to near the molecular level.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ K(z) = \max\big\{K_{\min},\ \kappa\,u_*\,z\,(1 - z/D)\big\} \quad (z &lt; D), \qquad K = 8.17\times10^{-4}\,A^{0.56}\,(N^2)^{-0.43}\ \text{cm}^2/\text{s} \quad (\text{below}) \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>

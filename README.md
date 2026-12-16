@@ -31,7 +31,9 @@ A static site with no backend. It runs entirely in the browser and deploys to **
 node tools/build-site.js
 ```
 
-Styles: `assets/chrome.css` (header, sub-nav, footer; also used by the simulator), `assets/site.css` (page styles). Scripts: `assets/site.js` (menu, accordions, reveal, section bar), `assets/outreach.js` (Outreach lightbox and carousel). `_redirects` sends every old URL (`/about.html`, `/rank/`, `/how-it-works/` …) to its new page and keeps `tools/`, the simulator's tests and notes, and internal notes off the public site. Old in-page anchors (`/#try`, `/how-it-works/#m-heat` …) are forwarded by a small script on the page they land on.
+Styles: `assets/tokens.css` (fonts, colours, spacing; see `DESIGN_NOTES.md`), `assets/chrome.css` (header, sub-nav, footer; also used by the simulator), `assets/site.css` (page styles). Scripts: `assets/site.js` (menu, accordions, section bar), `assets/outreach.js` (Outreach lightbox and carousel). `_redirects` sends every old URL (`/about.html`, `/rank/`, `/how-it-works/` …) to its new page and keeps `tools/`, the simulator's tests and notes, and internal notes off the public site. Old in-page anchors (`/#try`, `/how-it-works/#m-heat` …) are forwarded by a small script on the page they land on. It also sends `www.cyanoselect.org` to `cyanoselect.org`.
+
+**Search.** Each page's title, description and structured data (JSON-LD) are set in `tools/build-site.js` (the simulator's in `tools/wrap-simulator.js` and `simulator/tools/page.src.html`). `node tools/build-site.js` also rewrites `sitemap.xml`; run it after rebuilding the simulator so the simulator's date is current. `robots.txt` allows everything and points to the sitemap.
 
 **Rebuilding the simulator page** after changing anything in `simulator/` or `tools/chrome.js`:
 

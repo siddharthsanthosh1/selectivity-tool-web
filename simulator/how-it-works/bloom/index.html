@@ -3,38 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The bloom | Pond Simulator | CyanoSelect</title>
-<meta name="description" content="Colony rise and random walk, the damage model and knock-down, toxin and oxygen in the CyanoSelect pond simulator.">
+<title>Bloom model: colony rise, toxin and oxygen | CyanoSelect</title>
+<meta name="description" content="Colony rise and random walk, the damage model and knock-down, toxin release and oxygen during an algae bloom in the CyanoSelect Pond Simulator.">
 <link rel="canonical" href="https://cyanoselect.org/simulator/how-it-works/bloom/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The bloom | Pond Simulator | CyanoSelect">
-<meta property="og:description" content="Colony rise and random walk, the damage model and knock-down, toxin and oxygen in the CyanoSelect pond simulator.">
+<meta property="og:title" content="Bloom model: colony rise, toxin and oxygen | CyanoSelect">
+<meta property="og:description" content="Colony rise and random walk, the damage model and knock-down, toxin release and oxygen during an algae bloom in the CyanoSelect Pond Simulator.">
 <meta property="og:url" content="https://cyanoselect.org/simulator/how-it-works/bloom/">
 <meta property="og:site_name" content="CyanoSelect">
-<meta property="og:image" content="https://cyanoselect.org/images/og-preview.png">
+<meta property="og:image" content="https://cyanoselect.org/images/og/simulator.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CyanoSelect: rank algae bloom treatments by their predicted risk to non-target organisms.">
+<meta property="og:image:alt" content="The Pond Simulator with the 1-acre example pond: the form beside the map from above, right after a hydrogen peroxide spray.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The bloom | Pond Simulator | CyanoSelect">
-<meta name="twitter:description" content="Colony rise and random walk, the damage model and knock-down, toxin and oxygen in the CyanoSelect pond simulator.">
-<meta name="twitter:image" content="https://cyanoselect.org/images/og-preview.png">
+<meta name="twitter:title" content="Bloom model: colony rise, toxin and oxygen | CyanoSelect">
+<meta name="twitter:description" content="Colony rise and random walk, the damage model and knock-down, toxin release and oxygen during an algae bloom in the CyanoSelect Pond Simulator.">
+<meta name="twitter:image" content="https://cyanoselect.org/images/og/simulator.png">
 <meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A4F54'/%3E%3Cpath d='M6 21c3-6 5-9 10-9s7 3 10 9' stroke='%2302C39A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%2300A896'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 </head>
-<body class="pg-simulator">
+<body class="pg-simulator longform-page">
 
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#02C39A" opacity=".16"/><path d="M6 21c3-6 5-9 10-9s7 3 10 9" stroke="#02C39A" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.6" fill="#00A896"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/" aria-current="true">Pond Simulator</a>
@@ -54,37 +55,31 @@
 </nav>
 
 <main id="main">
-<header class="page-hero ph-waves">
+<header class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Pond Simulator · How it works</p>
-    <h1>The bloom.</h1>
+    <h1>The bloom: colony rise, damage, toxin and oxygen</h1>
     <p class="lede">How colonies rise and wander, how damage builds inside the cells, and what happens to toxin and oxygen after a knock-down.</p>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 74c180-40 300 26 480 10s300-58 480-40 300 62 480 34v52H0z" fill="#02C39A" opacity=".10"/>
-    <path d="M0 96c200-34 320 18 520 6s320-46 520-30 260 48 400 30v28H0z" fill="#00A896" opacity=".14"/>
-    <path d="M0 116c220-24 360 12 560 2s340-30 560-16 200 26 320 18v10H0z" fill="#EEF4F4"/>
-  </svg>
 </header>
 
 <nav class="chapters" aria-label="How it works chapters">
   <div class="wrap">
     <ol class="chapters-list">
-      <li><a href="/simulator/how-it-works/"><span class="ch-n">•</span>Overview</a></li>
-      <li><a href="/simulator/how-it-works/example/"><span class="ch-n">1</span>Worked example</a></li>
-      <li><a href="/simulator/how-it-works/water/"><span class="ch-n">2</span>Water</a></li>
-      <li><a href="/simulator/how-it-works/currents/"><span class="ch-n">3</span>Currents</a></li>
-      <li><a href="/simulator/how-it-works/treatment/"><span class="ch-n">4</span>Treatment</a></li>
-      <li><a href="/simulator/how-it-works/bloom/" aria-current="page"><span class="ch-n">5</span>Bloom</a></li>
-      <li><a href="/simulator/how-it-works/checks/"><span class="ch-n">6</span>Checks</a></li>
+      <li><a href="/simulator/how-it-works/">Overview</a></li>
+      <li><a href="/simulator/how-it-works/example/">Worked example</a></li>
+      <li><a href="/simulator/how-it-works/water/">Water</a></li>
+      <li><a href="/simulator/how-it-works/currents/">Currents</a></li>
+      <li><a href="/simulator/how-it-works/treatment/">Treatment</a></li>
+      <li><a href="/simulator/how-it-works/bloom/" aria-current="page">Bloom</a></li>
+      <li><a href="/simulator/how-it-works/checks/">Checks</a></li>
     </ol>
   </div>
 </nav>
 
-<section class="chapter">
+<section class="chapter longform">
   <div class="wrap chapter-main">
 <article class="mcard" id="m-rise">
-          <h3>Colony rise (Stokes' law)</h3>
+          <h2>Colony rise (Stokes' law)</h2>
           <p class="plain"><em>Microcystis</em> colonies have gas pockets and float, at a speed set by their size and how much lighter than water they are.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ w = \frac{g\,(\rho_w - \rho_c)\,d^2}{18\,\mu(T)} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -96,7 +91,7 @@
         </article>
 
 <article class="mcard" id="m-walk">
-          <h3>The colony random walk</h3>
+          <h2>The colony random walk</h2>
           <p class="plain">On the map, each tracked colony takes a random step up or down every minute or two, sized by the mixing strength at its depth, so that colonies that simply follow the water stay evenly spread (Visser 1997).</p>
           <p>For the mixing profile above, \(K = \kappa u_* z(D - z)/D\), a colony's depth behaves exactly like a dot wandering over a ball, with depth read off its height: \(z = \tfrac{D}{2}(1 - \cos\theta)\). Each step turns the ball by a random angle \(\rho\) in a random direction \(\phi\):</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \cos\theta' = \cos\theta\cos\rho + \sin\theta\sin\rho\cos\phi, \qquad \rho = \sqrt{-\frac{4\kappa u_*\Delta t}{D}\ln U_1}, \qquad \phi = 2\pi U_2 \]</div>
@@ -110,7 +105,7 @@
         </article>
 
 <article class="mcard" id="m-guts">
-          <h3>The damage model (GUTS) and the share knocked down</h3>
+          <h2>The damage model (GUTS) and the share knocked down</h2>
           <p class="plain">In a pond the concentration spikes and fades, so the model turns a changing exposure into damage inside the cells. A cell is knocked down when its damage passes its own toughness.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{dD}{dt} = k_d\,\big(C(t) - D\big), \qquad F_{\text{knocked down}} = \frac{1}{1 + \big(m / D_{\max}\big)^{\beta}} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -124,7 +119,7 @@
         </article>
 
 <article class="mcard" id="m-toxin">
-          <h3>Toxin release and breakdown</h3>
+          <h2>Toxin release and breakdown</h2>
           <p class="plain">Cells hold most of their toxin inside. Knocked-down cells leak it into the water. Bacteria break dissolved toxin down after a lag, and sunlight slowly breaks it down in the stirred top water.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{dM}{dt} = k_{\text{rel}}\,Y\,M_{\text{cell}} - \big(k_{\text{bio}} + k_{\text{sun}}\big)\,M, \qquad k_{\text{sun}} = \frac{\ln 2}{105\ \text{days·m} \times D} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -140,7 +135,7 @@
         </article>
 
 <article class="mcard" id="m-oxygen">
-          <h3>Oxygen</h3>
+          <h2>Oxygen</h2>
           <p class="plain">The living bloom makes oxygen by day and breathes day and night; everything else in the pond is sized so the untreated pond is in balance. A knock-down stops the bloom's oxygen while the pond keeps breathing, which is the main cause of fish kills after a treatment.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{d\,\Delta}{dt} = R_{\text{bloom}} - P_{\text{bloom}} + R_{\text{other}} + 2.67\,k_{\text{dead}}\,C_{\text{dead}} + \frac{S\,\theta^{T-20}}{D} - k_{\mathrm O_2}\,\frac{\Delta}{D}, \qquad \mathrm{DO} = \mathrm{DO}_{\text{sat}}(T) - \Delta \]</div>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ P_{\text{bloom}} = P_{\max}\,1.066^{\,T-25}\,\mathrm{Chl}_{\text{live}}\;\overline{\frac{I}{I + I_k}}\;\cdot\mathrm{PQ}\cdot\tfrac{32}{12}, \qquad k_{600} = 2.07 + 0.215\,U^{1.7}\ \text{cm/h}, \qquad k_{\mathrm O_2} = k_{600}\left(\frac{\mathrm{Sc}}{600}\right)^{-n} \]</div>
@@ -162,8 +157,8 @@
 
 <nav class="pager" aria-label="Chapter navigation">
   <div class="wrap">
-    <div class="pager-row"><a class="pager-prev" href="/simulator/how-it-works/treatment/"><span class="pager-k">‹ Previous</span><span class="pager-t">How each product spreads and breaks down</span></a><a class="pager-next" href="/simulator/how-it-works/checks/"><span class="pager-k">Next ›</span><span class="pager-t">Uncertainty, how we checked it, and what it doesn’t do yet</span></a></div>
-    <p class="pager-tool"><a class="chev" href="/simulator/">Open the simulator</a></p>
+    <div class="pager-row"><a class="pager-prev" href="/simulator/how-it-works/treatment/"><span class="pager-k">Previous chapter</span><span class="pager-t">How each product spreads and breaks down</span></a><a class="pager-next" href="/simulator/how-it-works/checks/"><span class="pager-k">Next chapter</span><span class="pager-t">Uncertainty, how we checked it, and what it doesn’t do yet</span></a></div>
+    <p class="pager-tool"><a href="/simulator/">Open the simulator</a></p>
   </div>
 </nav>
 </main>
@@ -205,7 +200,7 @@
       </div>
       <div>
         <h2>Open source</h2>
-        <p>MIT license: free to use, modify and share, with attribution.</p>
+        <p>Free and open source under the MIT license: use, modify and share it, with attribution.</p>
         <a href="https://doi.org/10.5281/zenodo.22135606">Archived release (DOI):<br>doi.org/10.5281/zenodo.22135606</a>
         <a href="https://github.com/arjunpendharkar/selectivity-tool">Tool and data on GitHub</a>
         <a href="https://github.com/siddharthsanthosh1/selectivity-tool-web">Website source on GitHub</a>
@@ -215,7 +210,7 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p class="cs-status"><span class="cs-dot"></span>Framework complete. Laboratory validation planned.</p>
+        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
     <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>

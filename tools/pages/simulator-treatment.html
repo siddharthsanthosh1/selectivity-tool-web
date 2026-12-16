@@ -1,22 +1,16 @@
-<header class="page-hero ph-waves">
+<header class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Pond Simulator · How it works</p>
-    <h1>The treatment.</h1>
+    <h1>The treatment: peroxide, flumioxazin, diquat and copper</h1>
     <p class="lede">How each product spreads and breaks down: peroxide, flumioxazin, diquat binding to clay, and copper with water hardness.</p>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 74c180-40 300 26 480 10s300-58 480-40 300 62 480 34v52H0z" fill="#02C39A" opacity=".10"/>
-    <path d="M0 96c200-34 320 18 520 6s320-46 520-30 260 48 400 30v28H0z" fill="#00A896" opacity=".14"/>
-    <path d="M0 116c220-24 360 12 560 2s340-30 560-16 200 26 320 18v10H0z" fill="#EEF4F4"/>
-  </svg>
 </header>
 
 <!--CHAPTERS-->
 
-<section class="chapter">
+<section class="chapter longform">
   <div class="wrap chapter-main">
 <article class="mcard" id="m-h2o2">
-          <h3>Hydrogen peroxide decay</h3>
+          <h2>Hydrogen peroxide decay</h2>
           <p class="plain">Bacteria and algae break peroxide down, faster in warm water and in a thick bloom. Part of the dose is also used up instantly.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{dC}{dt} = -k\,C, \qquad k = 1.078^{\,T - 20}\,\big(k_0 + b\,\mathrm{Chl}\big) \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -29,7 +23,7 @@
         </article>
 
 <article class="mcard" id="m-flum">
-          <h3>Flumioxazin breakdown with pH</h3>
+          <h2>Flumioxazin breakdown with pH</h2>
           <p class="plain">Flumioxazin breaks down in water, much faster at high pH, and a bloom's photosynthesis raises the pH every afternoon.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ k = k_0 + k_{\text{OH}}\,10^{\,\mathrm{pH} - 14} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -41,7 +35,7 @@
         </article>
 
 <article class="mcard" id="m-diquat">
-          <h3>Diquat binding to clay</h3>
+          <h2>Diquat binding to clay</h2>
           <p class="plain">In muddy water, clay takes up diquat, most of it within the first hour, slowing as the clay fills up.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{db}{dt} = k\,C\left(1 - \frac{b}{b_{\max}}\right), \qquad b_{\max} = 0.6 \times \frac{1.5\,\mathrm{NTU}}{1000} \times \mathrm{CEC} \times 92.1 \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
@@ -56,7 +50,7 @@
         </article>
 
 <article class="mcard" id="m-copper">
-          <h3>Copper and water hardness</h3>
+          <h2>Copper and water hardness</h2>
           <p class="plain">Copper is far more toxic to fish and water fleas in soft water, so their effect levels are scaled to your water's hardness.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \mathrm{EC50}(H) = \mathrm{EC50}_{\text{lab}}\left(\frac{H}{100}\right)^{0.9422}, \qquad 10 \le H \le 400\ \text{mg/L} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>

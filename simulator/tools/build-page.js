@@ -13,7 +13,9 @@ function guideHTML() {
   let marked;
   try { marked = require('marked'); } catch (e) { return '<p>Install the <code>marked</code> package and rebuild to include the guide here. It is also in HOW-IT-WORKS.md.</p>'; }
   const html = (marked.parse || marked.marked.parse)(md);
-  return html.replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<\/table>/g, '</table></div>');
+  // The page already has its own h1, so the guide's headings start one level down (# becomes h2).
+  return html.replace(/<(\/?)h([1-5])(?=[\s>])/g, (m, slash, n) => `<${slash}h${+n + 1}`)
+    .replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<\/table>/g, '</table></div>');
 }
 
 function buildPage() {

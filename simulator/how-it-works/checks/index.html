@@ -3,38 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checks | Pond Simulator | CyanoSelect</title>
-<meta name="description" content="The 200 uncertainty runs, how the CyanoSelect pond simulator was checked, and what it doesn’t do yet.">
+<title>Pond Simulator checks: 200 runs and 284 tests | CyanoSelect</title>
+<meta name="description" content="The 200 uncertainty runs, the 284 automated tests that check the CyanoSelect Pond Simulator, and what it doesn't do yet.">
 <link rel="canonical" href="https://cyanoselect.org/simulator/how-it-works/checks/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Checks | Pond Simulator | CyanoSelect">
-<meta property="og:description" content="The 200 uncertainty runs, how the CyanoSelect pond simulator was checked, and what it doesn’t do yet.">
+<meta property="og:title" content="Pond Simulator checks: 200 runs and 284 tests | CyanoSelect">
+<meta property="og:description" content="The 200 uncertainty runs, the 284 automated tests that check the CyanoSelect Pond Simulator, and what it doesn't do yet.">
 <meta property="og:url" content="https://cyanoselect.org/simulator/how-it-works/checks/">
 <meta property="og:site_name" content="CyanoSelect">
-<meta property="og:image" content="https://cyanoselect.org/images/og-preview.png">
+<meta property="og:image" content="https://cyanoselect.org/images/og/simulator.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CyanoSelect: rank algae bloom treatments by their predicted risk to non-target organisms.">
+<meta property="og:image:alt" content="The Pond Simulator with the 1-acre example pond: the form beside the map from above, right after a hydrogen peroxide spray.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Checks | Pond Simulator | CyanoSelect">
-<meta name="twitter:description" content="The 200 uncertainty runs, how the CyanoSelect pond simulator was checked, and what it doesn’t do yet.">
-<meta name="twitter:image" content="https://cyanoselect.org/images/og-preview.png">
+<meta name="twitter:title" content="Pond Simulator checks: 200 runs and 284 tests | CyanoSelect">
+<meta name="twitter:description" content="The 200 uncertainty runs, the 284 automated tests that check the CyanoSelect Pond Simulator, and what it doesn't do yet.">
+<meta name="twitter:image" content="https://cyanoselect.org/images/og/simulator.png">
 <meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A4F54'/%3E%3Cpath d='M6 21c3-6 5-9 10-9s7 3 10 9' stroke='%2302C39A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%2300A896'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 </head>
-<body class="pg-simulator">
+<body class="pg-simulator longform-page">
 
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#02C39A" opacity=".16"/><path d="M6 21c3-6 5-9 10-9s7 3 10 9" stroke="#02C39A" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.6" fill="#00A896"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/" aria-current="true">Pond Simulator</a>
@@ -54,37 +55,31 @@
 </nav>
 
 <main id="main">
-<header class="page-hero ph-waves">
+<header class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Pond Simulator · How it works</p>
-    <h1>Checks and limits.</h1>
+    <h1>Checks and limits: 200 runs, 284 tests and what it doesn’t do yet</h1>
     <p class="lede">How uncertain the predictions are, how we checked the code, and what the simulator doesn’t do yet.</p>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 74c180-40 300 26 480 10s300-58 480-40 300 62 480 34v52H0z" fill="#02C39A" opacity=".10"/>
-    <path d="M0 96c200-34 320 18 520 6s320-46 520-30 260 48 400 30v28H0z" fill="#00A896" opacity=".14"/>
-    <path d="M0 116c220-24 360 12 560 2s340-30 560-16 200 26 320 18v10H0z" fill="#EEF4F4"/>
-  </svg>
 </header>
 
 <nav class="chapters" aria-label="How it works chapters">
   <div class="wrap">
     <ol class="chapters-list">
-      <li><a href="/simulator/how-it-works/"><span class="ch-n">•</span>Overview</a></li>
-      <li><a href="/simulator/how-it-works/example/"><span class="ch-n">1</span>Worked example</a></li>
-      <li><a href="/simulator/how-it-works/water/"><span class="ch-n">2</span>Water</a></li>
-      <li><a href="/simulator/how-it-works/currents/"><span class="ch-n">3</span>Currents</a></li>
-      <li><a href="/simulator/how-it-works/treatment/"><span class="ch-n">4</span>Treatment</a></li>
-      <li><a href="/simulator/how-it-works/bloom/"><span class="ch-n">5</span>Bloom</a></li>
-      <li><a href="/simulator/how-it-works/checks/" aria-current="page"><span class="ch-n">6</span>Checks</a></li>
+      <li><a href="/simulator/how-it-works/">Overview</a></li>
+      <li><a href="/simulator/how-it-works/example/">Worked example</a></li>
+      <li><a href="/simulator/how-it-works/water/">Water</a></li>
+      <li><a href="/simulator/how-it-works/currents/">Currents</a></li>
+      <li><a href="/simulator/how-it-works/treatment/">Treatment</a></li>
+      <li><a href="/simulator/how-it-works/bloom/">Bloom</a></li>
+      <li><a href="/simulator/how-it-works/checks/" aria-current="page">Checks</a></li>
     </ol>
   </div>
 </nav>
 
-<section class="chapter">
+<section class="chapter longform">
   <div class="wrap chapter-main">
 <article class="mcard" id="m-runs">
-          <h3>The 200 Latin hypercube runs, and what the band means</h3>
+          <h2>The 200 Latin hypercube runs, and what the band means</h2>
           <p class="plain">Many numbers are uncertain, so the layers and well-mixed models run 200 times, each run drawing every uncertain number from its range.</p>
           <p>Each range is cut into 200 slices of equal chance. Every slice is used exactly once, in a shuffled order, so each range is covered evenly (a Latin hypercube). Ranges spanning more than tenfold are sampled on a log scale. The charts show the median run and a band from the 5th to the 95th percentile of the 200 runs.</p>
           <p class="src">The band covers uncertain numbers only. It doesn't cover the model's own structure: the other kill rule (shown separately), the three views' different simplifications, or the estimates the runs hold fixed. Read it as the smallest the real uncertainty could be. The map and side slice run once, with the central value of every number.</p>
@@ -93,11 +88,7 @@
 
 <section class="chapter-sec" id="checked" aria-labelledby="chk-h">
         <h2 id="chk-h">How we checked it</h2>
-        <div class="lab-facts checks">
-          <div><b>284</b><span>automated tests</span></div>
-          <div><b>35</b><span>scenarios in a separate Python version</span></div>
-          <div><b>23</b><span>checks of the page in a real browser</span></div>
-        </div>
+        <p class="facts"><span class="num">284</span> automated tests, <span class="num">35</span> scenarios in a separate Python version, <span class="num">23</span> checks of the page in a real browser</p>
         <ul class="plainlist">
           <li><strong>284 automated tests</strong> (74 for the well-mixed model, 96 for the layers model, 114 for the map and side slice). They check that:
             <ul>
@@ -140,8 +131,8 @@
 
 <nav class="pager" aria-label="Chapter navigation">
   <div class="wrap">
-    <div class="pager-row"><a class="pager-prev" href="/simulator/how-it-works/bloom/"><span class="pager-k">‹ Previous</span><span class="pager-t">The bloom: colonies, damage, toxin and oxygen</span></a><span></span></div>
-    <p class="pager-tool"><a class="chev" href="/simulator/">Open the simulator</a></p>
+    <div class="pager-row"><a class="pager-prev" href="/simulator/how-it-works/bloom/"><span class="pager-k">Previous chapter</span><span class="pager-t">The bloom: colonies, damage, toxin and oxygen</span></a><span></span></div>
+    <p class="pager-tool"><a href="/simulator/">Open the simulator</a></p>
   </div>
 </nav>
 </main>
@@ -183,7 +174,7 @@
       </div>
       <div>
         <h2>Open source</h2>
-        <p>MIT license: free to use, modify and share, with attribution.</p>
+        <p>Free and open source under the MIT license: use, modify and share it, with attribution.</p>
         <a href="https://doi.org/10.5281/zenodo.22135606">Archived release (DOI):<br>doi.org/10.5281/zenodo.22135606</a>
         <a href="https://github.com/arjunpendharkar/selectivity-tool">Tool and data on GitHub</a>
         <a href="https://github.com/siddharthsanthosh1/selectivity-tool-web">Website source on GitHub</a>
@@ -193,7 +184,7 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p class="cs-status"><span class="cs-dot"></span>Framework complete. Laboratory validation planned.</p>
+        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
     <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>
