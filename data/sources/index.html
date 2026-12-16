@@ -20,12 +20,14 @@
 <meta name="twitter:title" content="Sources: published EC50 values per score | CyanoSelect">
 <meta name="twitter:description" content="The published EC50 values behind each CyanoSelect score for copper sulfate, hydrogen peroxide and diquat, with their studies and test lengths.">
 <meta name="twitter:image" content="https://cyanoselect.org/images/og/data.png">
-<meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tokens.css">
+<meta name="theme-color" content="#0B2E3F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -34,7 +36,7 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/">Pond Simulator</a>
@@ -78,10 +80,10 @@
                   <table class="src-table">
                     <thead><tr><th scope="col">Organism</th><th scope="col" class="num">EC50</th><th scope="col">Source</th></tr></thead>
                     <tbody>
-                      <tr class="target"><td><em>Microcystis</em></td><td class="num">0.098, 0.105 mg/L</td><td>Peterson et al. 1997<span class="how">Carbon-uptake test, about 22 h</span></td></tr>
+                      <tr class="target"><td><em>Microcystis</em></td><td class="num">0.098, 0.105 mg/L</td><td>Peterson et al. 1997<span class="how">Carbon-uptake test, about <span class="n">22</span> h</span></td></tr>
                       <tr><td>Green alga</td><td class="num">0.492 mg/L</td><td>Peterson et al. 1997<span class="how">Same study and test (value used)</span></td></tr>
-                      <tr><td>Green alga</td><td class="num">0.032 mg/L</td><td>EPA ECOTOX<span class="how">72 to 96 h growth (not used)</span></td></tr>
-                      <tr><td>Green alga</td><td class="num">0.13 mg/L</td><td>Reward product safety data sheet<span class="how">72 h, as formulated product (not used)</span></td></tr>
+                      <tr><td>Green alga</td><td class="num">0.032 mg/L</td><td>EPA ECOTOX<span class="how"><span class="n">72</span> to <span class="n">96</span> h growth (not used)</span></td></tr>
+                      <tr><td>Green alga</td><td class="num">0.13 mg/L</td><td>Reward product safety data sheet<span class="how"><span class="n">72</span> h, as formulated product (not used)</span></td></tr>
                       <tr><td><em>Daphnia</em></td><td class="num">1.86 mg/L</td><td>EPA ECOTOX<span class="how"></span></td></tr>
                       <tr><td>Fish</td><td class="num">50.2 mg/L</td><td>EPA ECOTOX<span class="how"></span></td></tr>
                     </tbody>
@@ -94,8 +96,8 @@
                   <table class="src-table">
                     <thead><tr><th scope="col">Organism</th><th scope="col" class="num">EC50</th><th scope="col">Source</th></tr></thead>
                     <tbody>
-                      <tr class="target"><td><em>Microcystis</em></td><td class="num">0.063 mg Cu/L</td><td>Tsai 2016<span class="how">Matched 96 h growth</span></td></tr>
-                      <tr><td>Green alga</td><td class="num">1.873 mg Cu/L</td><td>Tsai 2016<span class="how">Matched 96 h growth</span></td></tr>
+                      <tr class="target"><td><em>Microcystis</em></td><td class="num">0.063 mg Cu/L</td><td>Tsai 2016<span class="how">Matched <span class="n">96</span> h growth</span></td></tr>
+                      <tr><td>Green alga</td><td class="num">1.873 mg Cu/L</td><td>Tsai 2016<span class="how">Matched <span class="n">96</span> h growth</span></td></tr>
                       <tr><td><em>Daphnia</em></td><td class="num">0.216 mg Cu/L</td><td>EPA ECOTOX Knowledgebase<span class="how"></span></td></tr>
                       <tr><td>Fish</td><td class="num">0.317 mg Cu/L</td><td>EPA ECOTOX Knowledgebase<span class="how"></span></td></tr>
                     </tbody>
@@ -129,7 +131,7 @@
                   <table class="src-table">
                     <thead><tr><th scope="col">Organism</th><th scope="col" class="num">EC50</th><th scope="col">Source</th></tr></thead>
                     <tbody>
-                      <tr class="target"><td><em>Anabaena inaequalis</em></td><td class="num">0.005 mg/L</td><td>Peterson et al. 1997, Table 5<span class="how">Carbon-uptake test, about 22 h</span></td></tr>
+                      <tr class="target"><td><em>Anabaena inaequalis</em></td><td class="num">0.005 mg/L</td><td>Peterson et al. 1997, Table <span class="n">5</span><span class="how">Carbon-uptake test, about <span class="n">22</span> h</span></td></tr>
                       <tr><td>Green alga</td><td class="num">0.492 mg/L</td><td>Peterson et al. 1997<span class="how">Same study and test (value used)</span></td></tr>
                       <tr><td><em>Daphnia</em></td><td class="num">1.86 mg/L</td><td>EPA ECOTOX<span class="how">Not matched to the target's test length</span></td></tr>
                       <tr><td>Fish</td><td class="num">50.2 mg/L</td><td>EPA ECOTOX<span class="how">Not matched to the target's test length</span></td></tr>
@@ -145,12 +147,12 @@
                   <table class="src-table">
                     <thead><tr><th scope="col">Organism</th><th scope="col" class="num">EC50</th><th scope="col">Source</th></tr></thead>
                     <tbody>
-                      <tr class="target"><td>Dipotassium salt, <em>A. flos-aquae</em></td><td class="num">1.56</td><td>US EPA 2015 registration review<span class="how">120 h growth rate</span></td></tr>
-                      <tr><td>Dipotassium salt, green alga</td><td class="num">&gt;7.0</td><td>US EPA 2015<span class="how">120 h; only 2% effect at the top dose, so the true value is higher</span></td></tr>
+                      <tr class="target"><td>Dipotassium salt, <em>A. flos-aquae</em></td><td class="num">1.56</td><td>US EPA 2015 registration review<span class="how"><span class="n">120</span> h growth rate</span></td></tr>
+                      <tr><td>Dipotassium salt, green alga</td><td class="num">&gt;7.0</td><td>US EPA 2015<span class="how"><span class="n">120</span> h; only <span class="n">2%</span> effect at the top dose, so the true value is higher</span></td></tr>
                       <tr><td>Dipotassium salt, <em>Daphnia</em></td><td class="num">70.7</td><td>US EPA 2015<span class="how"></span></td></tr>
                       <tr><td>Dipotassium salt, fish (rainbow trout)</td><td class="num">9.152</td><td>US EPA 2015<span class="how"></span></td></tr>
-                      <tr class="target"><td>Amine salt (Hydrothol-type), <em>A. flos-aquae</em></td><td class="num">0.040</td><td>US EPA 2015<span class="how">96 h</span></td></tr>
-                      <tr><td>Amine salt, green alga</td><td class="num">0.0023</td><td>US EPA 2015<span class="how">96 h</span></td></tr>
+                      <tr class="target"><td>Amine salt (Hydrothol-type), <em>A. flos-aquae</em></td><td class="num">0.040</td><td>US EPA 2015<span class="how"><span class="n">96</span> h</span></td></tr>
+                      <tr><td>Amine salt, green alga</td><td class="num">0.0023</td><td>US EPA 2015<span class="how"><span class="n">96</span> h</span></td></tr>
                       <tr><td>Amine salt, <em>Daphnia</em></td><td class="num">0.084</td><td>US EPA 2015<span class="how"></span></td></tr>
                       <tr><td>Amine salt, fish (rainbow trout)</td><td class="num">0.131</td><td>US EPA 2015<span class="how"></span></td></tr>
                     </tbody>
@@ -164,7 +166,7 @@
                   <table class="src-table">
                     <thead><tr><th scope="col">Organism</th><th scope="col" class="num">EC50</th><th scope="col">Source</th></tr></thead>
                     <tbody>
-                      <tr class="target"><td><em>Anabaena flos-aquae</em></td><td class="num num-wrap">0.00083 mg/L (0.83 µg/L)</td><td>US EPA 2003 review<span class="how">5-day test</span></td></tr>
+                      <tr class="target"><td><em>Anabaena flos-aquae</em></td><td class="num num-wrap">0.00083 mg/L (0.83 µg/L)</td><td>US EPA 2003 review<span class="how"><span class="n">5</span>-day test</span></td></tr>
                       <tr><td>Green alga (<em>Selenastrum capricornutum</em>)</td><td class="num num-wrap">0.00102 mg/L (1.02 µg/L)</td><td>US EPA 2003 review<span class="how">Same review</span></td></tr>
                       <tr><td><em>Daphnia</em>, fish</td><td class="num num-wrap">not yet compiled</td><td><span class="how"></span></td></tr>
                     </tbody>
@@ -178,7 +180,7 @@
                   <table class="src-table">
                     <thead><tr><th scope="col">Organism</th><th scope="col" class="num">EC50</th><th scope="col">Source</th></tr></thead>
                     <tbody>
-                      <tr class="target"><td><em>Microcystis aeruginosa</em></td><td class="num">1.51 mg/L</td><td>Wang et al. 2018, <em>Scientific Reports</em><span class="how">96 h</span></td></tr>
+                      <tr class="target"><td><em>Microcystis aeruginosa</em></td><td class="num">1.51 mg/L</td><td>Wang et al. 2018, <em>Scientific Reports</em><span class="how"><span class="n">96</span> h</span></td></tr>
                       <tr><td>Green alga (<em>Chlorella pyrenoidosa</em>)</td><td class="num">1.52 mg/L</td><td>Wang et al. 2018<span class="how">Same study and test</span></td></tr>
                     </tbody>
                   </table>
@@ -196,6 +198,7 @@
 
 <footer class="cs-footer">
   <div class="cs-wrap">
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -241,11 +244,9 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
-    <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
   </div>
 </footer>
 

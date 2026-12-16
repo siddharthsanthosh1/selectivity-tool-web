@@ -1,7 +1,7 @@
 <header class="page-head page-head-tool">
   <div class="wrap">
     <h1>Treatments ranked against <em>Microcystis aeruginosa</em></h1>
-    <p class="lede">Every treatment and predicted pair, scored against <em>Microcystis aeruginosa</em> on its predicted risk to green algae, water fleas and fish.</p>
+    <p class="lede">Every treatment and predicted pair, scored on its predicted risk to green algae, water fleas and fish. <span class="dim">Change any setting and the ranking reorders.</span></p>
   </div>
 </header>
 
@@ -24,7 +24,7 @@
             <label class="check"><input type="checkbox" value="Daphnia" checked><span><em>Daphnia</em></span></label>
             <label class="check"><input type="checkbox" value="fish"><span>Fish</span></label>
           </div>
-          <p class="ctrl-hint">Fish is off by default because that axis cannot be lab validated here.</p>
+          <p class="ctrl-hint">Fish is off by default because we can't test that axis in our lab.</p>
         </fieldset>
 
         <fieldset class="ctrl">
@@ -70,14 +70,11 @@
       <figcaption class="figcap" id="table1-cap"><b>Table 1.</b> Opens on copper sulfate, hydrogen peroxide and diquat dibromide and their pairs, ranked by min-SI on the green-alga and <em>Daphnia</em> axes, with the matched diquat value (0.492 mg/L, Peterson et al. 1997). Computed in your browser from published lab data.</figcaption>
     </figure>
 
-    <div class="note tool-notice" role="note">
-      <p><strong>Important:</strong> This tool is for education and research. It is not a treatment recommendation. Registered products have undergone U.S. Environmental Protection Agency risk assessment, and the product label governs how they may be used. Consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    </div>
+    <p class="caveat"><strong>Predictions from published lab tests, not a treatment recommendation.</strong> Follow the product label and your state's rules.</p>
     <div class="measure tool-notes">
       <p class="note-live" id="metricNote">Ranked by the weakest non-target axis. A treatment is only as selective as its worst link.</p>
-      <p>Under Bliss independence, each of a combination's scores falls between its two ingredients' scores. When two treatments are weak on different organisms, the combination's weakest score can end up higher than either one alone. With the matched diquat values, copper plus diquat does exactly that. Lab testing would show whether the prediction holds, or whether the pair interacts.</p>
-      <p><strong>These are predictions, not measurements.</strong> Values are computed from published toxicity data under stated assumptions (Bliss independence, Hill slope of 1, equipotent-on-target mixing) and are awaiting laboratory validation. Combinations are model output and have not been tested. With the default settings, the ranking is scored on the two lab-testable axes for this target, and a score below 1 would be flagged; no entry falls below 1.</p>
-      <p class="small">The Python implementation archived at the DOI is the citable reference for the method. The diquat values on this page were corrected in September 2026 and differ from the archived release.</p>
+      <p>Under Bliss independence, each of a combination's scores falls between its two ingredients' scores. When two treatments are weak on different organisms, the combination's weakest score can end up higher than either one alone. With the matched diquat values, copper plus diquat does exactly that.</p>
+      <p>The scores assume Bliss independence, a Hill slope of 1 and equipotent-on-target mixing. A score below 1 would be flagged; with the default settings, no entry falls below 1.</p>
     </div>
   </div>
 </section>
@@ -85,8 +82,8 @@
 <section class="sec sec-panel" id="read">
   <div class="wrap split split-even">
     <div>
-      <h2>Reading Table 1: SI, min-SI and predicted pairs</h2>
-      <p class="small">The same math as the archived Python tool, running locally on this page, with the corrected diquat values. A selectivity index (SI) is a bystander EC50 divided by the bloom EC50; an EC50 is the dose that causes a 50% effect in a lab test. Change the metric, drop an axis, remove a treatment, and watch the ranking reorder.</p>
+      <h2>Reading the table</h2>
+      <p>The same math as the archived Python tool, running in your browser. An EC50 is the dose that causes a 50% effect in a lab test.</p>
       <ul class="link-list">
         <li><a href="/selectivity/how-it-works/">How the selectivity ranking works</a></li>
         <li><a href="/selectivity/how-it-works/limits/">What it doesn't tell you</a></li>
@@ -95,17 +92,16 @@
     <ul class="read-list">
       <li>Each score is a <strong>selectivity index (SI)</strong>: the dose that harms a bystander divided by the dose that controls the bloom. Above 1, the bloom is hit first.</li>
       <li>Treatments are ranked by their <strong>weakest</strong> bystander score (min-SI), never an average.</li>
-      <li>Pairs are predictions from Bliss independence, not lab results. <a href="/selectivity/how-it-works/math/">The math, step by step</a>.</li>
+      <li>Pairs are predicted with Bliss independence. <a href="/selectivity/how-it-works/math/">The math, step by step</a>.</li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="simulate">
+<section class="sec sec-panel" id="simulate">
   <div class="wrap split split-even">
     <div>
       <h2>Simulate copper, peroxide or diquat in your own pond</h2>
-      <p>The ranking comes from lab tests. The simulator predicts what one treatment does in your pond, with your weather: where it goes, how much bloom it knocks down, and what happens to toxin and oxygen.</p>
-      <p class="small">Pairs can't be simulated yet; the simulator follows one product at a time.</p>
+      <p>The ranking comes from lab tests. The simulator follows one product through your pond, with your weather: where it goes, how much bloom it knocks down, and what happens to toxin and oxygen. <span class="dim">Pairs can't be simulated yet.</span></p>
     </div>
     <ul class="link-list link-list-lg">
       <li><a href="/simulator/?product=copper_sulfate">Simulate copper sulfate</a></li>

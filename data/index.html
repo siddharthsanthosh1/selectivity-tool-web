@@ -20,12 +20,14 @@
 <meta name="twitter:title" content="Algaecide toxicity dataset | CyanoSelect">
 <meta name="twitter:description" content="Download the dataset of published lab tests behind every CyanoSelect score: algaecide EC50s for cyanobacteria, green algae, Daphnia and fish.">
 <meta name="twitter:image" content="https://cyanoselect.org/images/og/data.png">
-<meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tokens.css">
+<meta name="theme-color" content="#0B2E3F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"CyanoSelect dataset","description":"The published lab tests behind every CyanoSelect ranking and simulator effect level: one row per treatment and bloom genus, with each value’s endpoint and source, and a README sheet.","url":"https://cyanoselect.org/data/","identifier":"https://doi.org/10.5281/zenodo.22135606","creator":[{"@type":"Person","name":"Arjun Pendharkar"},{"@type":"Person","name":"Siddharth Santhosh"}],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":["algae bloom","cyanobacteria","algaecide","copper sulfate","hydrogen peroxide","diquat","EC50","Microcystis","green algae","Daphnia","fish"],"distribution":{"@type":"DataDownload","encodingFormat":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","contentUrl":"https://cyanoselect.org/data/cyanoselect-dataset-2026-11-01.xlsx"}}</script>
@@ -43,7 +45,7 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/">Pond Simulator</a>
@@ -111,7 +113,7 @@
   </div>
 </section>
 
-<section class="sec sec-panel" id="findings">
+<section class="sec" id="findings">
   <div class="wrap">
     <div class="measure">
       <h2>Three findings from scoring the trade-off: copper, diquat and the data gap</h2>
@@ -140,14 +142,14 @@
   </div>
 </section>
 
-<section class="sec-sm" id="sources-sec">
+<section class="sec-sm sec-panel" id="sources-sec">
   <div class="wrap measure">
     <h2 class="h3">Sources: the published EC50 values behind each score</h2>
     <p>The published values behind each score: the source cards for diquat, copper sulfate and hydrogen peroxide, and the values added in October 2026. <a href="/data/sources/">See every source</a></p>
   </div>
 </section>
 
-<section class="sec sec-rule" id="corrections-labels">
+<section class="sec sec-panel" id="corrections-labels">
   <div class="wrap split split-even">
     <div id="corrections">
       <h2>Corrections, September and October 2026</h2>
@@ -164,10 +166,18 @@
     </div>
   </div>
 </section>
+
+<section class="sec sec-deep" id="what-these-are">
+  <div class="wrap">
+    <h2>What these numbers are, and what they are not</h2>
+    <p class="limits-para">Every CyanoSelect ranking and every Pond Simulator result is a model prediction built from the published lab tests on this page. None of it has been tested in our own lab or in a real pond yet; lab validation is the next step. It is not a treatment recommendation. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state's rules, and talk to a licensed aquatic applicator or your state agency before treating any water body.</p>
+  </div>
+</section>
 </main>
 
 <footer class="cs-footer">
   <div class="cs-wrap">
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -213,11 +223,9 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
-    <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
   </div>
 </footer>
 

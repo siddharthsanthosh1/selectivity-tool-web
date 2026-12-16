@@ -35,10 +35,10 @@ const head = `${MARK}
 <meta name="twitter:title" content="Pond Simulator for algaecide treatments | CyanoSelect">
 <meta name="twitter:description" content="Predicts what one algaecide treatment does in your pond over 14 days: where the product goes, how much bloom is knocked down, toxin and oxygen. Model predictions, not a treatment recommendation.">
 <meta name="twitter:image" content="https://cyanoselect.org/images/og/simulator.png">
-<meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="${require('./chrome').FAVICON}">
+<meta name="theme-color" content="#0B2E3F">
+${require('./chrome').FAVICON_LINKS}
 <script type="application/ld+json">${JSON.stringify(LD).replace(/</g, '\\u003c')}</script>
-<link rel="stylesheet" href="/assets/tokens.css">
+${require('./build-site').FONTS}
 <link rel="stylesheet" href="/assets/chrome.css">
 `;
 const C = require('./chrome');

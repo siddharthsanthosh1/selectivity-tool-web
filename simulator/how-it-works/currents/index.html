@@ -20,12 +20,14 @@
 <meta name="twitter:title" content="Wind counterflow, thermocline tilt and swirl | CyanoSelect">
 <meta name="twitter:description" content="How the wind moves the water in a pond: the counterflow, the tilted thermocline and the slow swirl, as modeled by the CyanoSelect Pond Simulator.">
 <meta name="twitter:image" content="https://cyanoselect.org/images/og/simulator.png">
-<meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tokens.css">
+<meta name="theme-color" content="#0B2E3F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -35,7 +37,7 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/" aria-current="true">Pond Simulator</a>
@@ -82,23 +84,23 @@
           <svg viewBox="0 0 640 250" role="img" aria-labelledby="dg1t dg1d">
             <title id="dg1t">A layered pond in wind</title>
             <desc id="dg1d">Wind blows left to right over a bowl-shaped pond. Warm stirred water sits on top of cooler water. The top water moves downwind and returns underneath. The boundary between warm and cool water tilts: thicker at the downwind shore, thinner upwind.</desc>
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0A4F54"/></marker></defs>
-            <path d="M40 60 Q320 330 600 60 Z" fill="#CFE7E6"/>
-            <path d="M40 60 L600 60 L600 60 Q560 110 520 132 L120 112 Q80 90 40 60Z" fill="#F4C99A" opacity=".7"/>
-            <path d="M120 112 L520 132" stroke="#4A5754" stroke-width="2" stroke-dasharray="6 5"/>
-            <path d="M40 60 L600 60" stroke="#0A4F54" stroke-width="2"/>
-            <g stroke="#0A4F54" stroke-width="2" fill="none" marker-end="url(#ah)">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B2E3F"/></marker></defs>
+            <path d="M40 60 Q320 330 600 60 Z" fill="#EBE9E2"/>
+            <path d="M40 60 L600 60 L600 60 Q560 110 520 132 L120 112 Q80 90 40 60Z" fill="#DEC5A8" opacity=".7"/>
+            <path d="M120 112 L520 132" stroke="#4A5966" stroke-width="2" stroke-dasharray="6 5"/>
+            <path d="M40 60 L600 60" stroke="#0B2E3F" stroke-width="2"/>
+            <g stroke="#0B2E3F" stroke-width="2" fill="none" marker-end="url(#ah)">
               <path d="M70 30 H210"/><path d="M250 30 H390"/><path d="M430 30 H570"/>
               <path d="M150 74 H330"/><path d="M360 74 H500"/>
               <path d="M470 108 H310"/><path d="M290 104 H170"/>
             </g>
-            <g font-family="Public Sans,sans-serif" font-size="13" fill="#14201E">
+            <g font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#101D27">
               <text x="70" y="20">wind</text>
-              <text x="250" y="96" font-size="12" fill="#4A5754">return flow</text>
-              <text x="420" y="160" fill="#4A5754" font-size="12">thermocline (tilted)</text>
-              <text x="240" y="200" fill="#0A4F54">cooler, denser water</text>
-              <text x="44" y="236" fill="#4A5754" font-size="12">upwind shore</text>
-              <text x="510" y="236" fill="#4A5754" font-size="12">downwind shore</text>
+              <text x="250" y="96" font-size="14" fill="#4A5966">return flow</text>
+              <text x="420" y="160" fill="#4A5966" font-size="14">thermocline (tilted)</text>
+              <text x="240" y="200" fill="#0B2E3F">cooler, denser water</text>
+              <text x="44" y="236" fill="#4A5966" font-size="14">upwind shore</text>
+              <text x="510" y="236" fill="#4A5966" font-size="14">downwind shore</text>
             </g>
           </svg>
           <figcaption>Wind drags the warm top water downwind; it returns just above the thermocline, which tilts until its slope balances the wind's push.</figcaption>
@@ -109,8 +111,8 @@
           <p class="plain">The wind drags the top water downwind. It has nowhere to go, so it flows back underneath: as much water returns as goes forward.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ u(\zeta) = u_s\,(3\zeta^2 - 2\zeta), \qquad u_s = \frac{1.5\,u_*}{\kappa} \approx 3.7\,u_* \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
-            <tr><td>\(\zeta\)</td><td>Height in the stirred layer: 0 at its bottom, 1 at the surface</td><td>none</td><td></td></tr>
-            <tr><td>\(u_s\)</td><td>Surface speed, about 0.5% of the wind</td><td>m/s</td><td>1.1 cm/s in the example</td></tr>
+            <tr><td>\(\zeta\)</td><td>Height in the stirred layer: <span class="n">0</span> at its bottom, <span class="n">1</span> at the surface</td><td>none</td><td></td></tr>
+            <tr><td>\(u_s\)</td><td>Surface speed, about <span class="n">0.5%</span> of the wind</td><td>m/s</td><td><span class="n">1.1</span> cm/s in the example</td></tr>
           </tbody></table></div></details>
           <p>The flow is zero two-thirds of the way up and returns below that at up to a third of the surface speed. The very top centimetre moves faster still, dragged directly by the wind: 0.53 times the air's friction velocity (0.4–0.7; Wu 1975, SOURCED), fading over about 1 cm (<span class="lab est">ESTIMATE</span>).</p>
           <p class="src">The profile comes from the eddy viscosity \(\kappa u_* D/6\) with water that sticks to the bottom of the layer. <span class="lab der">DERIVED</span></p>
@@ -124,7 +126,7 @@
             <tr><td>\(g'\)</td><td>Gravity scaled by the density step across the thermocline</td><td>m/s²</td></tr>
             <tr><td>\(h\) (or \(h_1\)), \(h_2\)</td><td>Warm-layer thickness; cool water below it</td><td>m</td></tr>
             <tr><td>\(L\)</td><td>Length of the pond along the wind</td><td>m</td></tr>
-            <tr><td>\(W\)</td><td>Wedderburn number: below 1, upwelling at the upwind shore</td><td>none</td></tr>
+            <tr><td>\(W\)</td><td>Wedderburn number: below <span class="n">1</span>, upwelling at the upwind shore</td><td>none</td></tr>
           </tbody></table></div></details>
           <p class="src">The tilt eases toward its steady value over a quarter of the internal sloshing period, \(t_{\text{set-up}}\). The sloshing after the wind changes is not modelled. <span class="lab der">DERIVED</span></p>
         </article>
@@ -137,7 +139,7 @@
             <tr><td>\(\psi\)</td><td>Streamfunction: the flow between two points is the difference in \(\psi\)</td><td>m³/s</td><td></td></tr>
             <tr><td>\(\mathbf U\)</td><td>Depth-integrated flow</td><td>m²/s</td><td></td></tr>
             <tr><td>\(r\)</td><td>Bottom friction, from the same eddy viscosity</td><td>m/s</td><td>\(\kappa u_*/2\)</td></tr>
-            <tr><td>\(\boldsymbol\tau\)</td><td>Wind stress; the bed's drag adds half again (1.5×)</td><td>N/m²</td><td></td></tr>
+            <tr><td>\(\boldsymbol\tau\)</td><td>Wind stress; the bed's drag adds half again (<span class="n">1.5</span>×)</td><td>N/m²</td><td></td></tr>
             <tr><td>\(D\)</td><td>Depth of the stirred water in each square</td><td>m</td><td></td></tr>
           </tbody></table></div></details>
           <p class="src">A flat surface ("rigid lid") and linear friction leave this single equation, solved over the whole map at once. Using a streamfunction guarantees exactly as much water leaves each square as enters it; the tests check that to about 1 part in 10¹⁵. <span class="lab der">DERIVED</span> Sideways mixing, 0.0002 m²/s per metre of pond size (from Lake Constance drifters, Peeters 2015), is an <span class="lab est">ESTIMATE</span>.</p>
@@ -155,6 +157,7 @@
 
 <footer class="cs-footer">
   <div class="cs-wrap">
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -200,11 +203,9 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
-    <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
   </div>
 </footer>
 

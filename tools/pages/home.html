@@ -1,69 +1,51 @@
-<header class="home-hero" id="top">
-  <div class="wrap home-hero-in">
-    <div class="home-hero-text">
-      <h1>Algae bloom treatments, ranked by their risk to the rest of the pond</h1>
-      <p class="brandline">Treat the bloom. Spare the lake.</p>
-      <p class="lede">CyanoSelect is a free and open-source tool for pond and lake managers: compare algae bloom treatments by their risk to the rest of the lake, then see what one treatment is predicted to do in your own pond.</p>
-      <p class="actions"><a class="btn" href="/selectivity/">Selectivity Tool</a><a class="text-link" href="/simulator/">Pond Simulator</a></p>
-      <p class="fine">Model predictions. Lab and field validation planned. <a href="https://doi.org/10.5281/zenodo.22135606">Cite the archived release</a></p>
-      <p class="byline">Arjun Pendharkar and Siddharth Santhosh</p>
-    </div>
-    <figure class="home-hero-shot">
-      <img class="screen" src="/images/home/selectivity-tool.jpg" width="1088" height="680" alt="The Selectivity Tool in the site's earlier design: the choice of published green-alga value for diquat, set to the matched study (0.492 mg/L, Peterson et al. 1997), above the ranking. Copper sulfate plus diquat dibromide, a predicted pair, ranks first at min-SI 6.24, then diquat dibromide at 4.87, hydrogen peroxide plus diquat dibromide at 4.82, copper sulfate at 3.43 and hydrogen peroxide plus copper sulfate at 2.89, each caveat shown as a tag in its row.">
-      <figcaption>Default ranking against <em>Microcystis aeruginosa</em>, scored on green alga and <em>Daphnia</em>. Predicted pairs from Bliss independence.</figcaption>
-    </figure>
+<header class="hero" id="top">
+  <img class="hero-img" src="/images/hero/hero-water-1920.jpg" srcset="/images/hero/hero-water-1100.jpg 1100w, /images/hero/hero-water-1920.jpg 1920w" sizes="100vw" width="1920" height="1397" alt="Satellite view of an algal bloom on a lake." fetchpriority="high">
+  <div class="wrap">
+    <h1><span>Treat the bloom.</span><span>Spare the lake.</span><span><strong>Know what else it hits.</strong></span></h1>
+    <p class="hero-sub">CyanoSelect ranks copper, peroxide and diquat by their predicted harm to green algae, water fleas and fish, then follows one treatment through your pond for 14 days.</p>
+    <a class="btn" href="/selectivity/">Rank the treatments</a>
   </div>
 </header>
 
-<div class="proof">
-  <div class="wrap">
-    <p>Published in <a href="/publications/#lakeline"><em>LakeLine</em> (Fall 2026)</a> and <a href="/publications/#carolinas-green"><em>Carolinas Green</em> (Nov–Dec 2026)</a>. Presented at the North Carolina Lake Management Society Fall Workshop, Oct 15, 2026.</p>
-  </div>
-</div>
-
-<section class="sec" aria-labelledby="tile-sel">
-  <div class="wrap split split-text-shot">
-    <div>
-      <h2 id="tile-sel">Copper, peroxide and diquat, scored for green algae, <em>Daphnia</em> and fish</h2>
-      <p>The Selectivity Tool compares bloom treatments by their predicted risk to non-target organisms, using published toxicity data.</p>
-      <ul class="link-list">
-        <li><a href="/selectivity/">Open the tool</a></li>
-        <li><a href="/selectivity/how-it-works/">How the selectivity ranking works</a></li>
-      </ul>
+<section class="home-sec" aria-labelledby="h-sel">
+  <div class="wrap product">
+    <div class="product-text">
+      <h2 class="say" id="h-sel"><strong>Ranked by the weakest bystander.</strong> <span class="dim">A treatment is only as selective as the organism it hurts first.</span></h2>
+      <p>Each score is a selectivity index: the dose that harms green algae, <em>Daphnia</em> or fish, divided by the dose that controls the bloom. Pairs are scored too.</p>
+      <a class="go" href="/selectivity/">Open the Selectivity Tool</a>
     </div>
-    <figure class="fig">
-      <a href="/selectivity/"><img class="screen" src="/images/home/selectivity-tool.jpg" width="1088" height="680" loading="lazy" alt="The Selectivity Tool in the site's earlier design: the choice of published green-alga value for diquat, set to the matched study (0.492 mg/L, Peterson et al. 1997), above the ranking. Copper sulfate plus diquat dibromide, a predicted pair, ranks first at min-SI 6.24, then diquat dibromide at 4.87, hydrogen peroxide plus diquat dibromide at 4.82, copper sulfate at 3.43 and hydrogen peroxide plus copper sulfate at 2.89, each caveat shown as a tag in its row."></a>
-      <figcaption>The ranking with its default settings. Copper sulfate plus diquat dibromide (predicted) ranks first at min-SI 6.24.</figcaption>
+    <figure class="showcase">
+      <a href="/selectivity/"><img src="/images/product/selectivity-ranking.jpg" srcset="/images/product/selectivity-ranking-1x.jpg 1x, /images/product/selectivity-ranking.jpg 2x" width="1104" height="838" loading="lazy" alt="The Selectivity Tool ranking treatments for a Microcystis bloom by their worst axis (min-SI), on the green-alga and Daphnia axes. Copper sulfate plus diquat dibromide, a predicted pair, ranks first at 6.24, then diquat dibromide at 4.87, hydrogen peroxide plus diquat dibromide at 4.82, copper sulfate at 3.43, hydrogen peroxide plus copper sulfate at 2.89 and hydrogen peroxide at 2.48."></a>
     </figure>
   </div>
 </section>
 
-<section class="sec sec-panel" aria-labelledby="tile-sim">
-  <div class="wrap split split-shot-text">
-    <figure class="fig">
-      <a href="/simulator/"><img class="screen" src="/images/home/pond-simulator.jpg" width="1280" height="800" loading="lazy" alt="The Pond Simulator in the site's earlier design: the form for the example pond beside the pond view at Day 1, 8:00 AM, right after treatment, a map of the round 1-acre pond seen from above with the peroxide spread across the water, hundreds of tracked bloom colonies and arrows for the top-water current. The status line reads 200 runs."></a>
-      <figcaption>The example pond at Day 1, 8:00 AM, right after a hydrogen peroxide spray at 3 mg/L. The map shows one run with central settings.</figcaption>
-    </figure>
-    <div>
-      <h2 id="tile-sim">Pond Simulator: one treatment in your pond, hour by hour for 14 days</h2>
-      <p>Your pond, your weather and one treatment: where the product goes, how much of the bloom is knocked down, toxin and oxygen over 14 days.</p>
-      <ul class="link-list">
-        <li><a href="/simulator/">Open the simulator</a></li>
-        <li><a href="/simulator/how-it-works/">How the Pond Simulator works</a></li>
-      </ul>
-      <p class="note">Model predictions. Nothing here has been tested in a real pond yet.</p>
+<section class="home-sec sec-panel" aria-labelledby="h-sim">
+  <div class="wrap product flip">
+    <div class="product-text">
+      <h2 class="say" id="h-sim"><strong>Then follow one treatment down through your pond.</strong> <span class="dim">Layer by layer, hour by hour, for 14 days.</span></h2>
+      <p>Where the product goes, how much of the bloom it knocks down, how much toxin comes out, and what happens to oxygen at night.</p>
+      <a class="go" href="/simulator/">Open the Pond Simulator</a>
     </div>
+    <figure class="showcase">
+      <a href="/simulator/"><img src="/images/product/pond-simulator-run.jpg" srcset="/images/product/pond-simulator-run-1x.jpg 1x, /images/product/pond-simulator-run.jpg 2x" width="986" height="1004" loading="lazy" alt="The Pond Simulator side slice through the 1-acre example pond, 2 hours after a hydrogen peroxide treatment: the product sits above the thermocline, 76% of the bloom is knocked down, and below are 14-day tracks for the product, the bottom water, knock-down, dissolved toxin and oxygen."></a>
+    </figure>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="tile-out">
-  <div class="wrap split split-text-photo">
+<section class="home-sec sec-panel" aria-labelledby="h-out">
+  <div class="wrap proof-grid">
     <div>
-      <h2 id="tile-out">From the Cary/Apex plant to the North Carolina Lake Management Society</h2>
-      <p>We toured the Cary/Apex Water Treatment Facility, presented to the North Carolina Lake Management Society, and had our data checked by experts in the field.</p>
-      <ul class="link-list">
-        <li><a href="/outreach/">Outreach: the plant visit and the conference talk</a></li>
+      <h2 class="say" id="h-out"><strong>Lake managers, an extension specialist and peer review have all checked this work.</strong> <span class="dim">Two papers accepted at IEEE conferences, two magazine articles, and a talk to 75+ lake managers.</span></h2>
+      <ul class="proof-list">
+        <li><strong><a href="/publications/#southeastcon">IEEE SoutheastCon 2027</a></strong><span>Accepted for oral presentation, April 2027</span></li>
+        <li><strong><a href="/publications/#sustech">IEEE SusTech 2027</a></strong><span>Accepted, April 2027</span></li>
+        <li><strong><a href="/publications/#lakeline"><em>LakeLine</em>, Fall 2026</a></strong><span>North American Lake Management Society</span></li>
+        <li><strong><a href="/publications/#carolinas-green"><em>Carolinas Green</em>, Nov–Dec 2026</a></strong><span>Carolinas Golf Course Superintendents Association</span></li>
+        <li><strong><a href="/outreach/#conference">NC Lake Management Society Fall Workshop</a></strong><span>Talk in Greensboro, Oct 15, 2026</span></li>
       </ul>
+      <p class="proof-note">An NC State extension specialist caught a mistake in our diquat comparison. Matching test durations is now a rule the tool enforces.</p>
+      <p class="byline">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina.</p>
     </div>
     <figure class="fig">
       <a href="/outreach/#conference"><img class="photo" src="/images/nclms/nclms-03-title-slide-wide.jpg" width="1600" height="1200" loading="lazy" alt="Arjun and Siddharth presenting at the North Carolina Lake Management Society Fall Workshop in Greensboro."></a>
@@ -71,8 +53,14 @@
   </div>
 </section>
 
-<section class="sec-sm sec-rule">
+<section class="home-sec sec-deep" aria-labelledby="h-data">
   <div class="wrap">
-    <p class="small">Open source under the MIT license, archived at <a href="https://doi.org/10.5281/zenodo.22135606">doi.org/10.5281/zenodo.22135606</a>. Everything CyanoSelect shows is a model prediction from published lab data, not a treatment recommendation. Always follow the product label and your state's rules.</p>
+    <h2 class="say" id="h-data"><strong>Only 15 of 52 bloom kill values exist.</strong> <span class="dim">The dataset behind every score is open, gaps included.</span></h2>
+    <p class="lede">Free and open source under the MIT license. <a class="go" href="/data/">See the data</a></p>
+    <div class="stat-row">
+      <div><span class="num">13</span><p>treatments in the dataset</p></div>
+      <div><span class="num">4</span><p>bloom-forming cyanobacteria</p></div>
+      <div><span class="num">284</span><p>automated tests on the simulator</p></div>
+    </div>
   </div>
 </section>

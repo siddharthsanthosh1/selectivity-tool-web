@@ -31,7 +31,9 @@ A static site with no backend. It runs entirely in the browser and deploys to **
 node tools/build-site.js
 ```
 
-Styles: `assets/tokens.css` (fonts, colours, spacing; see `DESIGN_NOTES.md`), `assets/chrome.css` (header, sub-nav, footer; also used by the simulator), `assets/site.css` (page styles). Scripts: `assets/site.js` (menu, accordions, section bar), `assets/outreach.js` (Outreach lightbox and carousel). `_redirects` sends every old URL (`/about.html`, `/rank/`, `/how-it-works/` …) to its new page and keeps `tools/`, the simulator's tests and notes, and internal notes off the public site. Old in-page anchors (`/#try`, `/how-it-works/#m-heat` …) are forwarded by a small script on the page they land on. It also sends `www.cyanoselect.org` to `cyanoselect.org`.
+Fonts: self-hosted in `assets/fonts/` (Instrument Serif, IBM Plex Sans, IBM Plex Mono), described by `assets/fonts.css`. Both are generated: run `npm i` and then `node tools/copy-fonts.js` only when the font packages change. `node_modules/` is not committed.
+
+Styles: `assets/chrome.css` (header, sub-nav, footer, with their own `--cs-` colours and fonts; also used by the simulator), `assets/site.css` (tokens and page styles; see `DESIGN_NOTES.md`). Scripts: `assets/site.js` (menu, accordions, section bar), `assets/outreach.js` (Outreach lightbox and carousel). `_redirects` sends every old URL (`/about.html`, `/rank/`, `/how-it-works/` …) to its new page and keeps `tools/`, the simulator's tests and notes, and internal notes off the public site. Old in-page anchors (`/#try`, `/how-it-works/#m-heat` …) are forwarded by a small script on the page they land on. It also sends `www.cyanoselect.org` to `cyanoselect.org`.
 
 **Search.** Each page's title, description and structured data (JSON-LD) are set in `tools/build-site.js` (the simulator's in `tools/wrap-simulator.js` and `simulator/tools/page.src.html`). `node tools/build-site.js` also rewrites `sitemap.xml`; run it after rebuilding the simulator so the simulator's date is current. `robots.txt` allows everything and points to the sitemap.
 

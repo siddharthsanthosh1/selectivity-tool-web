@@ -20,12 +20,14 @@
 <meta name="twitter:title" content="Selectivity index math: min-SI, Hill, Bliss | CyanoSelect">
 <meta name="twitter:description" content="The selectivity index, the weakest-margin rule, Hill curves, Bliss independence and equipotent mixing behind the CyanoSelect algaecide ranking.">
 <meta name="twitter:image" content="https://cyanoselect.org/images/og/selectivity.png">
-<meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tokens.css">
+<meta name="theme-color" content="#0B2E3F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -35,7 +37,7 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/" aria-current="true">Selectivity Tool</a>
       <a href="/simulator/">Pond Simulator</a>
@@ -81,8 +83,8 @@
           <p class="plain">How many times more product it takes to hit a bystander than to hit the bloom.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \mathrm{SI} = \frac{\mathrm{EC50}_{\text{bystander}}}{\mathrm{EC50}_{\text{bloom}}} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th></tr></thead><tbody>
-            <tr><td>\(\mathrm{EC50}\)</td><td>The concentration that causes a 50% effect in a lab test of a set length</td><td>mg/L</td></tr>
-            <tr><td>\(\mathrm{SI}\)</td><td>Above 1: the bloom is hit first. Below 1: the bystander responded at a lower dose, and the axis is flagged</td><td>none</td></tr>
+            <tr><td>\(\mathrm{EC50}\)</td><td>The concentration that causes a <span class="n">50%</span> effect in a lab test of a set length</td><td>mg/L</td></tr>
+            <tr><td>\(\mathrm{SI}\)</td><td>Above <span class="n">1</span>: the bloom is hit first. Below <span class="n">1</span>: the bystander responded at a lower dose, and the axis is flagged</td><td>none</td></tr>
           </tbody></table></div></details>
           <p class="src">Values from the CyanoSelect dataset of published lab tests (<a href="/data/">Data</a>). Label: the EC50s are SOURCED; each SI is DERIVED.</p>
         </article>
@@ -102,11 +104,11 @@
           <p><strong>Equipotent mixing.</strong> Each product in a pair is dosed at the same multiple \(s\) of its own bloom EC50. On the bloom, each then has an effect \(E(s; 1)\); on a bystander axis, product \(A\) has \(E(s; \mathrm{SI}_A)\). The pair's score on that axis is the dose that gives a 50% bystander effect divided by the dose that gives a 50% effect on the bloom:</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \mathrm{SI}_{A+B} = \frac{s_{50}\big[\,E(s;\mathrm{SI}_A) + E(s;\mathrm{SI}_B) - E(s;\mathrm{SI}_A)\,E(s;\mathrm{SI}_B)\,\big]}{s_{50}\big[\,2E(s;1) - E(s;1)^2\,\big]}, \qquad E(s;R) = \frac{s/R}{1 + s/R} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Value</th></tr></thead><tbody>
-            <tr><td>\(n\)</td><td>Hill slope of every curve</td><td>1 (an assumption)</td></tr>
+            <tr><td>\(n\)</td><td>Hill slope of every curve</td><td><span class="n">1</span> (an assumption)</td></tr>
             <tr><td>\(s\)</td><td>Dose as a multiple of each product's bloom EC50</td><td>none</td></tr>
-            <tr><td>\(s_{50}[\cdot]\)</td><td>The \(s\) at which that effect reaches 50%, found by bisection</td><td>none</td></tr>
+            <tr><td>\(s_{50}[\cdot]\)</td><td>The \(s\) at which that effect reaches <span class="n">50%</span>, found by bisection</td><td>none</td></tr>
           </tbody></table></div></details>
-          <p class="src">Bliss independence assumes the two products act independently. Products that share a mechanism (copper and hydrogen peroxide both act partly through oxidative stress) may not. Pairs are predictions and have not been tested in a lab. Label: DERIVED from the SOURCED EC50s, under stated assumptions.</p>
+          <p class="src">Bliss independence assumes the two products act independently. Products that share a mechanism (copper and hydrogen peroxide both act partly through oxidative stress) may not. Label: DERIVED from the SOURCED EC50s, under stated assumptions.</p>
         </article>
   </div>
 </section>
@@ -121,6 +123,7 @@
 
 <footer class="cs-footer">
   <div class="cs-wrap">
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -166,11 +169,9 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
-    <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
   </div>
 </footer>
 

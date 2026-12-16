@@ -1,0 +1,14 @@
+{
+  "name": "cyanoselect-site",
+  "private": true,
+  "description": "cyanoselect.org. The fonts are copied from these packages into assets/fonts by tools/copy-fonts.js.",
+  "scripts": {
+    "fonts": "node tools/copy-fonts.js",
+    "build": "node tools/build-site.js"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1"
+  }
+}

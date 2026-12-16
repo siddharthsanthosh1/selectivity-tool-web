@@ -20,12 +20,14 @@
 <meta name="twitter:title" content="Algaecides ranked against Microcystis | CyanoSelect">
 <meta name="twitter:description" content="Copper sulfate, hydrogen peroxide, diquat and their pairs, ranked against Microcystis cyanobacteria by predicted risk to green algae, Daphnia and fish.">
 <meta name="twitter:image" content="https://cyanoselect.org/images/og/selectivity.png">
-<meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tokens.css">
+<meta name="theme-color" content="#0B2E3F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CyanoSelect Selectivity Tool","description":"Ranks copper sulfate, hydrogen peroxide, diquat dibromide and their predicted pairs against Microcystis aeruginosa by their predicted risk to green algae, water fleas (Daphnia) and fish, computed in the browser from published lab data.","url":"https://cyanoselect.org/selectivity/","applicationCategory":"ScientificApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":[{"@type":"Person","name":"Arjun Pendharkar"},{"@type":"Person","name":"Siddharth Santhosh"}]}</script>
@@ -43,7 +45,7 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/" aria-current="true">Selectivity Tool</a>
       <a href="/simulator/">Pond Simulator</a>
@@ -66,7 +68,7 @@
 <header class="page-head page-head-tool">
   <div class="wrap">
     <h1>Treatments ranked against <em>Microcystis aeruginosa</em></h1>
-    <p class="lede">Every treatment and predicted pair, scored against <em>Microcystis aeruginosa</em> on its predicted risk to green algae, water fleas and fish.</p>
+    <p class="lede">Every treatment and predicted pair, scored on its predicted risk to green algae, water fleas and fish. <span class="dim">Change any setting and the ranking reorders.</span></p>
   </div>
 </header>
 
@@ -89,7 +91,7 @@
             <label class="check"><input type="checkbox" value="Daphnia" checked><span><em>Daphnia</em></span></label>
             <label class="check"><input type="checkbox" value="fish"><span>Fish</span></label>
           </div>
-          <p class="ctrl-hint">Fish is off by default because that axis cannot be lab validated here.</p>
+          <p class="ctrl-hint">Fish is off by default because we can't test that axis in our lab.</p>
         </fieldset>
 
         <fieldset class="ctrl">
@@ -135,14 +137,11 @@
       <figcaption class="figcap" id="table1-cap"><b>Table 1.</b> Opens on copper sulfate, hydrogen peroxide and diquat dibromide and their pairs, ranked by min-SI on the green-alga and <em>Daphnia</em> axes, with the matched diquat value (0.492 mg/L, Peterson et al. 1997). Computed in your browser from published lab data.</figcaption>
     </figure>
 
-    <div class="note tool-notice" role="note">
-      <p><strong>Important:</strong> This tool is for education and research. It is not a treatment recommendation. Registered products have undergone U.S. Environmental Protection Agency risk assessment, and the product label governs how they may be used. Consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    </div>
+    <p class="caveat"><strong>Predictions from published lab tests, not a treatment recommendation.</strong> Follow the product label and your state's rules.</p>
     <div class="measure tool-notes">
       <p class="note-live" id="metricNote">Ranked by the weakest non-target axis. A treatment is only as selective as its worst link.</p>
-      <p>Under Bliss independence, each of a combination's scores falls between its two ingredients' scores. When two treatments are weak on different organisms, the combination's weakest score can end up higher than either one alone. With the matched diquat values, copper plus diquat does exactly that. Lab testing would show whether the prediction holds, or whether the pair interacts.</p>
-      <p><strong>These are predictions, not measurements.</strong> Values are computed from published toxicity data under stated assumptions (Bliss independence, Hill slope of 1, equipotent-on-target mixing) and are awaiting laboratory validation. Combinations are model output and have not been tested. With the default settings, the ranking is scored on the two lab-testable axes for this target, and a score below 1 would be flagged; no entry falls below 1.</p>
-      <p class="small">The Python implementation archived at the DOI is the citable reference for the method. The diquat values on this page were corrected in September 2026 and differ from the archived release.</p>
+      <p>Under Bliss independence, each of a combination's scores falls between its two ingredients' scores. When two treatments are weak on different organisms, the combination's weakest score can end up higher than either one alone. With the matched diquat values, copper plus diquat does exactly that.</p>
+      <p>The scores assume Bliss independence, a Hill slope of 1 and equipotent-on-target mixing. A score below 1 would be flagged; with the default settings, no entry falls below 1.</p>
     </div>
   </div>
 </section>
@@ -150,8 +149,8 @@
 <section class="sec sec-panel" id="read">
   <div class="wrap split split-even">
     <div>
-      <h2>Reading Table 1: SI, min-SI and predicted pairs</h2>
-      <p class="small">The same math as the archived Python tool, running locally on this page, with the corrected diquat values. A selectivity index (SI) is a bystander EC50 divided by the bloom EC50; an EC50 is the dose that causes a 50% effect in a lab test. Change the metric, drop an axis, remove a treatment, and watch the ranking reorder.</p>
+      <h2>Reading the table</h2>
+      <p>The same math as the archived Python tool, running in your browser. An EC50 is the dose that causes a 50% effect in a lab test.</p>
       <ul class="link-list">
         <li><a href="/selectivity/how-it-works/">How the selectivity ranking works</a></li>
         <li><a href="/selectivity/how-it-works/limits/">What it doesn't tell you</a></li>
@@ -160,17 +159,16 @@
     <ul class="read-list">
       <li>Each score is a <strong>selectivity index (SI)</strong>: the dose that harms a bystander divided by the dose that controls the bloom. Above 1, the bloom is hit first.</li>
       <li>Treatments are ranked by their <strong>weakest</strong> bystander score (min-SI), never an average.</li>
-      <li>Pairs are predictions from Bliss independence, not lab results. <a href="/selectivity/how-it-works/math/">The math, step by step</a>.</li>
+      <li>Pairs are predicted with Bliss independence. <a href="/selectivity/how-it-works/math/">The math, step by step</a>.</li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="simulate">
+<section class="sec sec-panel" id="simulate">
   <div class="wrap split split-even">
     <div>
       <h2>Simulate copper, peroxide or diquat in your own pond</h2>
-      <p>The ranking comes from lab tests. The simulator predicts what one treatment does in your pond, with your weather: where it goes, how much bloom it knocks down, and what happens to toxin and oxygen.</p>
-      <p class="small">Pairs can't be simulated yet; the simulator follows one product at a time.</p>
+      <p>The ranking comes from lab tests. The simulator follows one product through your pond, with your weather: where it goes, how much bloom it knocks down, and what happens to toxin and oxygen. <span class="dim">Pairs can't be simulated yet.</span></p>
     </div>
     <ul class="link-list link-list-lg">
       <li><a href="/simulator/?product=copper_sulfate">Simulate copper sulfate</a></li>
@@ -183,6 +181,7 @@
 
 <footer class="cs-footer">
   <div class="cs-wrap">
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -228,11 +227,9 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
-    <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
   </div>
 </footer>
 

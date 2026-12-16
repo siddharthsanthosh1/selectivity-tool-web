@@ -20,12 +20,14 @@
 <meta name="twitter:title" content="Bloom model: colony rise, toxin and oxygen | CyanoSelect">
 <meta name="twitter:description" content="Colony rise and random walk, the damage model and knock-down, toxin release and oxygen during an algae bloom in the CyanoSelect Pond Simulator.">
 <meta name="twitter:image" content="https://cyanoselect.org/images/og/simulator.png">
-<meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tokens.css">
+<meta name="theme-color" content="#0B2E3F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -35,7 +37,7 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/" aria-current="true">Pond Simulator</a>
@@ -83,8 +85,8 @@
           <p class="plain"><em>Microcystis</em> colonies have gas pockets and float, at a speed set by their size and how much lighter than water they are.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ w = \frac{g\,(\rho_w - \rho_c)\,d^2}{18\,\mu(T)} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
-            <tr><td>\(\rho_c\)</td><td>Colony density</td><td>kg/m³</td><td>985 (Zhao 2017, SOURCED)</td></tr>
-            <tr><td>\(d\)</td><td>Colony diameter</td><td>µm</td><td>200 (100–400), <span class="lab est">ESTIMATE</span></td></tr>
+            <tr><td>\(\rho_c\)</td><td>Colony density</td><td>kg/m³</td><td><span class="n">985</span> (Zhao 2017, SOURCED)</td></tr>
+            <tr><td>\(d\)</td><td>Colony diameter</td><td>µm</td><td><span class="n">200</span> (<span class="n">100–400</span>), <span class="lab est">ESTIMATE</span></td></tr>
             <tr><td>\(\mu(T)\)</td><td>Water viscosity at the water temperature</td><td>Pa·s</td><td>Vogel's formula</td></tr>
           </tbody></table></div></details>
           <p class="src">A 200-micron colony rises about 1 m (3.5 ft) per hour. <em>Planktothrix</em> is treated as neutral; <em>Anabaena</em> gets a slow estimated rise. The colonies don't sink by day and rise at night yet.</p>
@@ -97,8 +99,8 @@
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \cos\theta' = \cos\theta\cos\rho + \sin\theta\sin\rho\cos\phi, \qquad \rho = \sqrt{-\frac{4\kappa u_*\Delta t}{D}\ln U_1}, \qquad \phi = 2\pi U_2 \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th></tr></thead><tbody>
             <tr><td>\(\theta\)</td><td>The colony's position on the ball</td><td>radians</td></tr>
-            <tr><td>\(U_1,\ U_2\)</td><td>Random numbers between 0 and 1</td><td>none</td></tr>
-            <tr><td>\(\Delta t\)</td><td>Step length</td><td>s (30–180)</td></tr>
+            <tr><td>\(U_1,\ U_2\)</td><td>Random numbers between <span class="n">0</span> and <span class="n">1</span></td><td>none</td></tr>
+            <tr><td>\(\Delta t\)</td><td>Step length</td><td>s (<span class="n">30–180</span>)</td></tr>
           </tbody></table></div></details>
           <p class="src">Each step has the same average size and spread as Visser's (1997) random walk. Turning a ball keeps an even spread exactly even, whatever the step length.</p>
           <p class="src"><strong>Changed Nov 8, 2026.</strong> Until then the model used Visser's step directly. With these step lengths it left the top and bottom few percent of the stirred water 20–33% too full of colonies. A calm-water floor, \(K_{\min}\), is added as a separate even step. <span class="lab der">DERIVED</span></p>
@@ -110,10 +112,10 @@
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{dD}{dt} = k_d\,\big(C(t) - D\big), \qquad F_{\text{knocked down}} = \frac{1}{1 + \big(m / D_{\max}\big)^{\beta}} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
             <tr><td>\(D\)</td><td>Damage, in concentration units</td><td>mg/L</td><td></td></tr>
-            <tr><td>\(k_d\)</td><td>Damage rate</td><td>1/h</td><td>0.45 (0.1–2), <span class="lab est">ESTIMATE</span></td></tr>
+            <tr><td>\(k_d\)</td><td>Damage rate</td><td><span class="n">1</span>/h</td><td><span class="n">0.45</span> (<span class="n">0.1–2</span>), <span class="lab est">ESTIMATE</span></td></tr>
             <tr><td>\(D_{\max}\)</td><td>Highest damage reached so far</td><td>mg/L</td><td></td></tr>
-            <tr><td>\(m\)</td><td>Median toughness, set so the lab test gives exactly 50% at its EC50 and test length</td><td>mg/L</td><td>calibrated</td></tr>
-            <tr><td>\(\beta\)</td><td>How spread out the toughness is</td><td>none</td><td>2 (1–4), <span class="lab est">ESTIMATE</span></td></tr>
+            <tr><td>\(m\)</td><td>Median toughness, set so the lab test gives exactly <span class="n">50%</span> at its EC50 and test length</td><td>mg/L</td><td>calibrated</td></tr>
+            <tr><td>\(\beta\)</td><td>How spread out the toughness is</td><td>none</td><td><span class="n">2</span> (<span class="n">1–4</span>), <span class="lab est">ESTIMATE</span></td></tr>
           </tbody></table></div></details>
           <p class="src">GUTS (General Unified Threshold model of Survival) is the standard framework in ecotoxicology. This is its tolerance rule. The other rule, sudden death, knocks cells down at random at a rate \(b_w\max(0, D - z)\); the page shows it as a separate scenario. The peroxide test dosed once and let it fade, so the calibration replays that fading dose, at an estimated 0.46 per hour. "Knocked down" means photosynthesis or growth stopped, which is what the lab measured, not confirmed death.</p>
         </article>
@@ -123,12 +125,12 @@
           <p class="plain">Cells hold most of their toxin inside. Knocked-down cells leak it into the water. Bacteria break dissolved toxin down after a lag, and sunlight slowly breaks it down in the stirred top water.</p>
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ \frac{dM}{dt} = k_{\text{rel}}\,Y\,M_{\text{cell}} - \big(k_{\text{bio}} + k_{\text{sun}}\big)\,M, \qquad k_{\text{sun}} = \frac{\ln 2}{105\ \text{days·m} \times D} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
-            <tr><td>\(M\)</td><td>Dissolved microcystin</td><td>µg/L</td><td>5% of the total at the start (1–10%)</td></tr>
-            <tr><td>\(M_{\text{cell}}\)</td><td>Toxin inside the cells: 0.4 µg per µg of chlorophyll (typical bloom)</td><td>µg/L</td><td><span class="lab est">ESTIMATE</span>, citation pending</td></tr>
+            <tr><td>\(M\)</td><td>Dissolved microcystin</td><td>µg/L</td><td><span class="n">5%</span> of the total at the start (<span class="n">1–10%</span>)</td></tr>
+            <tr><td>\(M_{\text{cell}}\)</td><td>Toxin inside the cells: <span class="n">0.4</span> µg per µg of chlorophyll (typical bloom)</td><td>µg/L</td><td><span class="lab est">ESTIMATE</span>, citation pending</td></tr>
             <tr><td>\(Y\)</td><td>Share of the bloom knocked down but not yet leaked</td><td>none</td><td></td></tr>
-            <tr><td>\(k_{\text{rel}}\)</td><td>Leak rate</td><td>1/day</td><td>1 (0.5–1.5), <span class="lab est">ESTIMATE</span></td></tr>
-            <tr><td>\(k_{\text{bio}}\)</td><td>Bacterial breakdown, after a lag of 3 days (0–7)</td><td>1/day</td><td>0.46 (0.155–1.0); upper end SOURCED (Christoffersen et al. 2002), rest <span class="lab est">ESTIMATE</span></td></tr>
-            <tr><td>105</td><td>Sunlight half-life per metre of stirred water</td><td>days·m</td><td>105 (90–120), Welker & Steinberg 2000, SOURCED</td></tr>
+            <tr><td>\(k_{\text{rel}}\)</td><td>Leak rate</td><td><span class="n">1</span>/day</td><td><span class="n">1</span> (<span class="n">0.5–1.5</span>), <span class="lab est">ESTIMATE</span></td></tr>
+            <tr><td>\(k_{\text{bio}}\)</td><td>Bacterial breakdown, after a lag of <span class="n">3</span> days (<span class="n">0–7</span>)</td><td><span class="n">1</span>/day</td><td><span class="n">0.46</span> (<span class="n">0.155–1.0</span>); upper end SOURCED (Christoffersen et al. 2002), rest <span class="lab est">ESTIMATE</span></td></tr>
+            <tr><td><span class="n">105</span></td><td>Sunlight half-life per metre of stirred water</td><td>days·m</td><td><span class="n">105</span> (<span class="n">90–120</span>), Welker & Steinberg 2000, SOURCED</td></tr>
             <tr><td>\(D\)</td><td>Stirred-water depth (volume ÷ area); none under the thermocline</td><td>m</td><td></td></tr>
           </tbody></table></div></details>
           <p class="src">The page compares <strong>all</strong> toxin, inside cells and out, with the U.S. Environmental Protection Agency swimming advisory level (8 µg/L) and the World Health Organization levels, because that is what those levels are written for. It shows dissolved toxin separately, because that is the part a water plant's filters don't remove. Treatment doesn't make new toxin; it moves it out of the cells.</p>
@@ -141,12 +143,12 @@
           <div class="eq" tabindex="0" role="group" aria-label="Equation">\[ P_{\text{bloom}} = P_{\max}\,1.066^{\,T-25}\,\mathrm{Chl}_{\text{live}}\;\overline{\frac{I}{I + I_k}}\;\cdot\mathrm{PQ}\cdot\tfrac{32}{12}, \qquad k_{600} = 2.07 + 0.215\,U^{1.7}\ \text{cm/h}, \qquad k_{\mathrm O_2} = k_{600}\left(\frac{\mathrm{Sc}}{600}\right)^{-n} \]</div>
           <details class="symbols"><summary>What the symbols mean</summary><div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table class="vars"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Units</th><th scope="col">Value</th></tr></thead><tbody>
             <tr><td>\(\Delta\)</td><td>Oxygen shortfall below saturation</td><td>mg/L</td><td></td></tr>
-            <tr><td>\(P_{\max}\)</td><td>Bloom photosynthesis in bright light</td><td>mg C per mg chlorophyll per hour</td><td>4.5 (2–9), <span class="lab est">ESTIMATE</span> (Behrenfeld & Falkowski 1997)</td></tr>
-            <tr><td>\(R_{\text{bloom}}\)</td><td>Bloom breathing</td><td>× \(P_{\max}\)</td><td>0.1 (0.05–0.2), <span class="lab est">ESTIMATE</span></td></tr>
-            <tr><td>\(R_{\text{other}}\)</td><td>Everything else breathing, balanced to the untreated pond; half keeps going after a knock-down</td><td>mg/L/h</td><td>share 0.5 (0–1), <span class="lab est">ESTIMATE</span></td></tr>
-            <tr><td>\(k_{\text{dead}}\)</td><td>Dead bloom decay</td><td>1/day</td><td>0.2 at 20 °C (0.1–0.5), <span class="lab est">ESTIMATE</span></td></tr>
-            <tr><td>\(S\)</td><td>Pond-bed oxygen demand, where the stirred water touches the bed</td><td>g/m²/day</td><td>1.0 (0.5–1.8); centre SOURCED (Hammermeister 1982)</td></tr>
-            <tr><td>\(k_{600},\ n\)</td><td>Gas exchange through the surface; \(n = 2/3\) below 3.7 m/s wind, \(1/2\) above</td><td>cm/h</td><td>Cole & Caraco 1998, SOURCED</td></tr>
+            <tr><td>\(P_{\max}\)</td><td>Bloom photosynthesis in bright light</td><td>mg C per mg chlorophyll per hour</td><td><span class="n">4.5</span> (<span class="n">2–9</span>), <span class="lab est">ESTIMATE</span> (Behrenfeld & Falkowski 1997)</td></tr>
+            <tr><td>\(R_{\text{bloom}}\)</td><td>Bloom breathing</td><td>× \(P_{\max}\)</td><td><span class="n">0.1</span> (<span class="n">0.05–0.2</span>), <span class="lab est">ESTIMATE</span></td></tr>
+            <tr><td>\(R_{\text{other}}\)</td><td>Everything else breathing, balanced to the untreated pond; half keeps going after a knock-down</td><td>mg/L/h</td><td>share <span class="n">0.5</span> (<span class="n">0–1</span>), <span class="lab est">ESTIMATE</span></td></tr>
+            <tr><td>\(k_{\text{dead}}\)</td><td>Dead bloom decay</td><td><span class="n">1</span>/day</td><td><span class="n">0.2</span> at <span class="n">20</span> °C (<span class="n">0.1–0.5</span>), <span class="lab est">ESTIMATE</span></td></tr>
+            <tr><td>\(S\)</td><td>Pond-bed oxygen demand, where the stirred water touches the bed</td><td>g/m²/day</td><td><span class="n">1.0</span> (<span class="n">0.5–1.8</span>); centre SOURCED (Hammermeister 1982)</td></tr>
+            <tr><td>\(k_{600},\ n\)</td><td>Gas exchange through the surface; \(n = 2/3\) below <span class="n">3.7</span> m/s wind, \(1/2\) above</td><td>cm/h</td><td>Cole & Caraco 1998, SOURCED</td></tr>
             <tr><td>\(\mathrm{Sc}\)</td><td>Schmidt number of oxygen at the water temperature</td><td>none</td><td></td></tr>
           </tbody></table></div></details>
           <p class="src">The page reports the lowest hour, usually just before dawn, against fish-stress (4 mg/L) and fish-kill (2 mg/L) levels. It shows oxygen for the wind-stirred water only; bottom water in a layered pond can go much lower, and that isn't modelled yet.</p>
@@ -165,6 +167,7 @@
 
 <footer class="cs-footer">
   <div class="cs-wrap">
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -210,11 +213,9 @@
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
-    <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
   </div>
 </footer>
 

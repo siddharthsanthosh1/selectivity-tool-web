@@ -5,36 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pond Simulator for algaecide treatments | CyanoSelect</title>
 <meta name="description" content="Predicts what one algaecide treatment does in your pond over 14 days: where the product goes, how much bloom is knocked down, toxin and oxygen.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
-/* Layout: a pond-instrument console. Inputs on the left like a field sheet; on the right a living
+/* Chart, map and ramp labels inside the SVGs keep their original sizes: the drawing code positions them.
+   Layout: a pond-instrument console. Inputs on the left like a field sheet; on the right a living
    cross-section of the pond with a playhead, then the numbers. Colours and fonts follow the CyanoSelect
-   site (assets/tokens.css): one brand teal, algae green for the bloom, amber for caveats, red for exceedances. */
+   site (assets/site.css): navy, green and rust on paper, Instrument Serif headings, IBM Plex Sans text, IBM Plex Mono for
+   every result. The interface uses only the site's seven colours and mixes of them; the data colours (the dose ramp,
+   toxin, oxygen, sky, bloom cells, sediment, land) keep their own sequential scales so the map and charts stay readable. */
 :root {
-  --bg: #FFFFFF; --surface: #FFFFFF; --panel: #F3F6F5; --ink: #14201E; --ink-2: #4A5754; --muted: #4A5754;
-  --line: #D5DEDC; --grid: #E6ECEB; --axis: #A9B8B5;
-  --band: #0A4F54; --band-ink: #FFFFFF; --band-ink-2: #D7E6E4;
-  --accent: #0A4F54; --focus: #0A4F54;
-  --s1: #0A4F54; --s2: #C8772B; --s1-wash: rgba(10, 79, 84, 0.14); --s2-wash: rgba(200, 119, 43, 0.14);
-  --crit: #B42318; --crit-bg: #FCEDEB; --warn: #9A6200; --warn-bg: #F3F6F5; --good: #0A4F54; --good-bg: #F3F6F5; --info-bg: #F3F6F5; --info: #14201E;
+  --paper: #F7F6F1; --ink: #101D27; --muted: #4A5966; --navy: #0B2E3F; --green: #2F6B4F; --rust: #B06A1F; --line: #DFDCD2;
+  --bg: var(--paper); --surface: var(--paper); --panel: color-mix(in srgb, var(--paper) 50%, var(--line)); --ink-2: var(--muted);
+  --grid: var(--line); --axis: color-mix(in srgb, var(--muted) 45%, var(--paper));
+  --band: var(--navy); --band-ink: var(--paper); --band-ink-2: color-mix(in srgb, var(--paper) 78%, var(--navy));
+  --accent: var(--green); --focus: var(--green);
+  --s1: var(--navy); --s2: var(--rust); --s1-wash: rgba(11, 46, 63, 0.12); --s2-wash: rgba(176, 106, 31, 0.14);
+  --crit: color-mix(in srgb, var(--rust) 78%, var(--ink)); --crit-bg: color-mix(in srgb, var(--rust) 10%, var(--paper)); --warn: color-mix(in srgb, var(--rust) 78%, var(--ink)); --warn-bg: var(--panel); --good: var(--green); --good-bg: var(--panel); --info-bg: var(--panel); --info: var(--ink);
   --sky-day: #D7ECF6; --sky-night: #1F3446; --sun: #F2B33D; --moon: #E8EEF2;
   --ramp-0: #E3EEF8; --ramp-1: #9EC5F4; --ramp-2: #5598E7; --ramp-3: #256ABF; --ramp-4: #0D366B;
   --cell: #5E7F2D; --cell-off: #9AA6A0; --sediment: #8C7650; --grain: #B5652A; --thermo: #C8772B; --land: #E3E9DD;
   --tox-0: #FBEBD9; --tox-1: #F5C08A; --tox-2: #E28F3E; --tox-3: #B85F17; --tox-4: #6E3508;
   --oxy-0: #FDECEA; --oxy-1: #F6B3AA; --oxy-2: #E3695C; --oxy-3: #B42B22; --oxy-4: #6A120E; --nomodel: #D9E0E0;
-  --font-display: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --r: 4px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B191C; --surface: #11252A; --panel: #163036; --ink: #E7F0F0; --ink-2: #B8C9CA; --muted: #8DA2A5;
-    --line: #24414A; --grid: #1B353B; --axis: #33545C; --band: #0A3E43; --band-ink: #EAF6F4; --band-ink-2: #9FD3CB;
-    --accent: #5CC6B8; --focus: #5CC6B8; --s1: #20A090; --s2: #D07A30; --s1-wash: rgba(32, 160, 144, 0.20); --s2-wash: rgba(208, 122, 48, 0.20);
-    --crit: #F08A86; --crit-bg: #3A1D1E; --warn: #F2C35C; --warn-bg: #352A12; --good: #6FD08A; --good-bg: #16301E; --info-bg: #142B3A; --info: #9CC6EA;
+    --bg: color-mix(in srgb, var(--navy) 70%, #101D27); --surface: var(--navy); --panel: color-mix(in srgb, var(--navy) 88%, var(--paper)); --ink: var(--paper); --ink-2: color-mix(in srgb, var(--paper) 78%, var(--navy)); --muted: color-mix(in srgb, var(--paper) 66%, var(--navy));
+    --line: color-mix(in srgb, var(--paper) 18%, var(--navy)); --grid: color-mix(in srgb, var(--paper) 10%, var(--navy)); --axis: color-mix(in srgb, var(--paper) 30%, var(--navy)); --band: color-mix(in srgb, var(--navy) 70%, #101D27); --band-ink: var(--paper); --band-ink-2: color-mix(in srgb, var(--paper) 78%, var(--navy));
+    --accent: color-mix(in srgb, var(--green) 45%, var(--paper)); --focus: var(--paper); --s1: var(--paper); --s2: color-mix(in srgb, var(--rust) 75%, var(--paper)); --s1-wash: rgba(247, 246, 241, 0.14); --s2-wash: rgba(176, 106, 31, 0.24);
+    --crit: color-mix(in srgb, var(--rust) 60%, var(--paper)); --crit-bg: color-mix(in srgb, var(--rust) 22%, var(--navy)); --warn: color-mix(in srgb, var(--rust) 60%, var(--paper)); --warn-bg: color-mix(in srgb, var(--rust) 14%, var(--navy)); --good: color-mix(in srgb, var(--green) 45%, var(--paper)); --good-bg: color-mix(in srgb, var(--green) 25%, var(--navy)); --info-bg: var(--panel); --info: var(--paper);
     --sky-day: #29475A; --sky-night: #0C1824; --sun: #F2B33D; --moon: #C9D4DB;
     --ramp-0: #15303E; --ramp-1: #1C5CAB; --ramp-2: #3987E5; --ramp-3: #86B6EF; --ramp-4: #DCEBFB;
     --cell: #7CD06A; --cell-off: #5F6D68; --sediment: #6E5D40; --grain: #E08A4A; --thermo: #E39A50; --land: #1A2A24;
@@ -44,10 +45,10 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0B191C; --surface: #11252A; --panel: #163036; --ink: #E7F0F0; --ink-2: #B8C9CA; --muted: #8DA2A5;
-  --line: #24414A; --grid: #1B353B; --axis: #33545C; --band: #0A3E43; --band-ink: #EAF6F4; --band-ink-2: #9FD3CB;
-  --accent: #5CC6B8; --focus: #5CC6B8; --s1: #20A090; --s2: #D07A30; --s1-wash: rgba(32, 160, 144, 0.20); --s2-wash: rgba(208, 122, 48, 0.20);
-  --crit: #F08A86; --crit-bg: #3A1D1E; --warn: #F2C35C; --warn-bg: #352A12; --good: #6FD08A; --good-bg: #16301E; --info-bg: #142B3A; --info: #9CC6EA;
+  --bg: color-mix(in srgb, var(--navy) 70%, #101D27); --surface: var(--navy); --panel: color-mix(in srgb, var(--navy) 88%, var(--paper)); --ink: var(--paper); --ink-2: color-mix(in srgb, var(--paper) 78%, var(--navy)); --muted: color-mix(in srgb, var(--paper) 66%, var(--navy));
+  --line: color-mix(in srgb, var(--paper) 18%, var(--navy)); --grid: color-mix(in srgb, var(--paper) 10%, var(--navy)); --axis: color-mix(in srgb, var(--paper) 30%, var(--navy)); --band: color-mix(in srgb, var(--navy) 70%, #101D27); --band-ink: var(--paper); --band-ink-2: color-mix(in srgb, var(--paper) 78%, var(--navy));
+  --accent: color-mix(in srgb, var(--green) 45%, var(--paper)); --focus: var(--paper); --s1: var(--paper); --s2: color-mix(in srgb, var(--rust) 75%, var(--paper)); --s1-wash: rgba(247, 246, 241, 0.14); --s2-wash: rgba(176, 106, 31, 0.24);
+  --crit: color-mix(in srgb, var(--rust) 60%, var(--paper)); --crit-bg: color-mix(in srgb, var(--rust) 22%, var(--navy)); --warn: color-mix(in srgb, var(--rust) 60%, var(--paper)); --warn-bg: color-mix(in srgb, var(--rust) 14%, var(--navy)); --good: color-mix(in srgb, var(--green) 45%, var(--paper)); --good-bg: color-mix(in srgb, var(--green) 25%, var(--navy)); --info-bg: var(--panel); --info: var(--paper);
   --sky-day: #29475A; --sky-night: #0C1824; --sun: #F2B33D; --moon: #C9D4DB;
   --ramp-0: #15303E; --ramp-1: #1C5CAB; --ramp-2: #3987E5; --ramp-3: #86B6EF; --ramp-4: #DCEBFB;
   --cell: #7CD06A; --cell-off: #5F6D68; --sediment: #6E5D40; --grain: #E08A4A; --thermo: #E39A50; --land: #1A2A24;
@@ -63,40 +64,41 @@ a { color: var(--accent); }
 .wrap { max-width: 1360px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .top { background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
 .top .wrap { padding-block: 24px; display: grid; gap: 12px; }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; margin: 0; max-width: 30ch; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.005em; margin: 0; max-width: 22ch; }
 .lede { max-width: 940px; margin: 0; color: var(--ink-2); }
-.stamp { display: block; font-size: 14px; margin: 0; border-left: 3px solid var(--warn); padding: 0 0 0 12px; max-width: 100%; color: var(--ink); }
-.stamp b { font-weight: 600; }
+.stamp { display: block; font-size: 16px; line-height: 1.55; margin: 8px 0 0; border-left: 3px solid var(--thermo); background: var(--surface); border-radius: 0 10px 10px 0; padding: 14px 18px; max-width: 80ch; color: var(--ink); }
+.stamp b { font-weight: 500; }
+small { font-size: max(14px, 0.85em); }
 main .wrap { padding-block: 24px 48px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1080px) { main .wrap { grid-template-columns: 350px minmax(0, 1fr); align-items: start; } }
 form.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 18px; }
 @media (min-width: 1080px) { form.sheet { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow: auto; } }
 fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
-legend { font-family: var(--font-display); font-weight: 700; font-size: 18px; padding: 0; margin-bottom: 2px; }
+legend { font-family: var(--font-display); font-weight: 400; font-size: 22px; padding: 0; margin-bottom: 2px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
 .field { display: grid; gap: 4px; min-width: 0; }
-.field label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.field label { font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .field input, .field select { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; width: 100%; min-width: 0; }
 .field input:focus, .field select:focus { border-color: var(--focus); }
 .field select:disabled, .field input:disabled { opacity: 0.6; }
-.hint { font-size: 12px; color: var(--muted); }
+.hint { font-size: 14px; color: var(--muted); }
 .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
 .check input { margin-top: 3px; }
-details.adv summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink-2); }
+details.adv summary { cursor: pointer; font-weight: 500; font-size: 14px; color: var(--ink-2); }
 details.adv[open] summary { margin-bottom: 10px; }
-.example-note { margin: 0; font-size: 13px; background: var(--info-bg); color: var(--info); border-radius: 4px; padding: 8px 10px; }
+.example-note { margin: 0; font-size: 14px; background: var(--info-bg); color: var(--info); border-radius: 4px; padding: 8px 10px; }
 
 .results { display: grid; gap: 22px; min-width: 0; }
 .results.updating .fade { opacity: 0.55; transition: opacity 120ms; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
-.status { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font-size: 13px; color: var(--muted); }
-.status strong { color: var(--ink); font-weight: 600; }
-.status { font-family: var(--font-mono); font-size: 12.5px; }
+.status { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font-size: 14px; color: var(--muted); }
+.status strong { color: var(--ink); font-weight: 500; }
+.status { font-family: var(--font-mono); font-size: 14px; }
 .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--accent); border-radius: 4px; padding: 0; gap: 0; overflow: hidden; }
-.seg button { font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); background: transparent; border: 0; border-radius: 0; padding: 6px 12px; cursor: pointer; }
+.seg button { font: inherit; font-size: 14px; font-weight: 500; color: var(--accent); background: transparent; border: 0; border-radius: 0; padding: 6px 12px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--accent); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
-h2 { font-family: var(--font-display); font-weight: 700; font-size: 22px; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 26px; margin: 0; text-wrap: balance; }
 .section { display: grid; gap: 12px; min-width: 0; }
 .section > p.sub { margin: 0; color: var(--ink-2); max-width: 78ch; }
 
@@ -104,20 +106,20 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: 22px; margin
 .pondcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 12px; min-width: 0; }
 .pond-head { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
 .clock { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
-.clock small { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.clock small { font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 6px; }
 .pondsvg { position: relative; width: 100%; }
 .pondsvg svg { display: block; width: 100%; height: auto; }
 .pondsvg svg text { font-family: var(--font-mono); font-size: 11.5px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
 .pondsvg svg text.halo { fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .readouts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .ro { background: var(--panel); border-radius: 4px; padding: 8px 10px; display: grid; gap: 1px; min-width: 0; }
-.ro .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+.ro .k { font-size: 14px; color: var(--muted); font-weight: 500; }
 .ro .v { font-family: var(--font-mono); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .controls { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: center; }
-.btn { font: inherit; font-size: 14px; font-weight: 600; color: var(--surface); background: var(--accent); border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; min-width: 84px; }
+.btn { font: inherit; font-size: 14px; font-weight: 500; color: var(--surface); background: var(--accent); border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; min-width: 84px; }
 .btn.ghost { background: var(--panel); color: var(--ink); min-width: 0; }
 input[type="range"] { width: 100%; accent-color: var(--accent); }
-.rampkey { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.rampkey { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 14px; color: var(--ink-2); }
 .rampbar { display: grid; gap: 2px; min-width: 220px; }
 .rampbar .g { height: 10px; border-radius: 2px; }
 .rampbar .t { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -125,22 +127,22 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .dotkey i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .tracks svg { display: block; width: 100%; height: auto; cursor: pointer; }
 .tracks svg text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
-.tracks svg .lab { fill: var(--ink-2); font-weight: 600; }
+.tracks svg .lab { fill: var(--ink-2); font-weight: 500; }
 .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .events li button { font: inherit; text-align: left; width: 100%; display: grid; grid-template-columns: 74px 10px 1fr; gap: 10px; align-items: start; background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; cursor: pointer; color: var(--ink); }
 .events li button:hover { background: var(--panel); }
 .events li.now button { border-color: var(--accent); background: var(--panel); }
-.events .when { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.events .when { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .events .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
 .events .txt { font-size: 14px; }
 
-.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 12px; display: grid; gap: 4px; align-content: start; min-width: 0; }
-.tile .k { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.tile .k { font-size: 14px; color: var(--ink-2); font-weight: 500; }
 .tile .v { font-family: var(--font-mono); font-size: 26px; font-weight: 500; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .tile .v small { font-size: 14px; font-weight: 400; color: var(--ink-2); margin-left: 3px; }
-.tile .d { font-size: 13px; color: var(--muted); }
-.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; border-radius: 4px; padding: 1px 7px; white-space: nowrap; width: fit-content; }
+.tile .d { font-size: 14px; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 500; border: 1px solid currentColor; border-radius: 4px; padding: 1px 7px; white-space: nowrap; width: fit-content; }
 .pill.crit { background: var(--crit-bg); color: var(--crit); }
 .pill.warn { background: var(--warn-bg); color: var(--warn); }
 .pill.good { background: var(--good-bg); color: var(--good); }
@@ -148,9 +150,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .charts { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 780px) { .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 10px; display: grid; gap: 6px; min-width: 0; position: relative; }
-.card h3 { margin: 0; font-size: 15px; font-weight: 600; }
-.card .cap { font-size: 12.5px; color: var(--muted); margin: 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink-2); }
+.card h3 { margin: 0; font-size: 15px; font-weight: 500; }
+.card .cap { font-size: 14px; color: var(--muted); margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--ink-2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { display: inline-block; width: 16px; height: 2px; border-radius: 1px; }
 .legend i.band { height: 10px; width: 16px; border-radius: 2px; }
@@ -158,14 +160,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .chart svg { display: block; width: 100%; height: 220px; overflow: visible; }
 .chart svg text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .chart svg .ref-label { fill: var(--ink-2); font-size: 10.5px; }
-.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; font-size: 12.5px; min-width: 150px; display: grid; gap: 3px; z-index: 3; }
-.tip .t { color: var(--muted); font-size: 12px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; font-size: 14px; min-width: 150px; display: grid; gap: 3px; z-index: 3; }
+.tip .t { color: var(--muted); font-size: 14px; }
 .tip .r { display: grid; grid-template-columns: 14px auto; gap: 6px; align-items: center; }
 .tip .r i { width: 12px; height: 2px; border-radius: 1px; display: block; }
 .tip .r b { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
-.tip .r span { color: var(--muted); grid-column: 2; font-size: 11.5px; }
+.tip .r span { color: var(--muted); grid-column: 2; font-size: 14px; }
 .viewbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
-.viewbar .note { font-size: 12.5px; color: var(--muted); }
+.viewbar .note { font-size: 14px; color: var(--muted); }
 .viewopts { display: flex; flex-wrap: wrap; gap: 8px; }
 .seg.wide { display: flex; }
 .seg.wide button { flex: 1 1 0; }
@@ -173,42 +175,42 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .inline { display: flex; gap: 8px; }
 .inline input { flex: 1 1 auto; min-width: 0; }
 .inline .btn { min-width: 0; padding: 8px 12px; }
-.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--accent); text-decoration: underline; cursor: pointer; }
-.wxstatus { font-size: 12.5px; color: var(--ink-2); background: var(--panel); border-radius: 4px; padding: 8px 10px; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.wxstatus { font-size: 14px; color: var(--ink-2); background: var(--panel); border-radius: 4px; padding: 8px 10px; }
 .wxstatus.err { background: var(--warn-bg); color: var(--warn); }
-.credit { font-size: 11.5px; color: var(--muted); }
+.credit { font-size: 14px; color: var(--muted); }
 .opt { font-weight: 400; color: var(--muted); }
 .outline-pick { display: grid; gap: 6px; }
 .outline-pick .btn { text-align: left; justify-content: flex-start; white-space: normal; min-width: 0; padding: 8px 10px; font-weight: 500; }
 .outline-pick .btn[disabled] { opacity: 0.6; cursor: default; }
-.outline-pick p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.outline-pick p { margin: 0; font-size: 14px; color: var(--ink-2); }
 .stage { position: relative; width: 100%; }
 .stage canvas { display: block; width: 100%; touch-action: none; border-radius: 8px; }
 .stage .msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 14px; color: var(--ink-2); background: color-mix(in srgb, var(--surface) 72%, transparent); border-radius: 8px; padding: 12px; }
-.tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 13px; color: var(--ink-2); background: var(--info-bg); border-radius: 4px; padding: 8px 10px; }
-.tools .btn { min-width: 0; padding: 6px 12px; font-size: 13px; }
-.mini-seg button { font-size: 12px; padding: 4px 10px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 14px; color: var(--ink-2); background: var(--info-bg); border-radius: 4px; padding: 8px 10px; }
+.tools .btn { min-width: 0; padding: 6px 12px; font-size: 14px; }
+.mini-seg button { font-size: 14px; padding: 4px 10px; }
 .nochart { display: grid; place-items: center; min-height: 160px; text-align: center; color: var(--muted); font-size: 14px; padding: 12px; }
 .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 12.5px; color: var(--ink); font-weight: 700; background: var(--panel); }
+th { font-size: 14px; color: var(--ink); font-weight: 500; background: var(--panel); }
 tr:last-child td { border-bottom: 0; }
-td.num { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.num { font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td small { color: var(--muted); }
-tr.group td { background: var(--panel); font-weight: 600; color: var(--ink-2); }
+tr.group td { background: var(--panel); font-weight: 500; color: var(--ink-2); }
 .warnlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .warnlist li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; font-size: 14px; }
 details.more { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
-details.more summary { cursor: pointer; font-weight: 600; }
+details.more summary { cursor: pointer; font-weight: 500; }
 details.more[open] summary { margin-bottom: 12px; }
 details.more .tablewrap { border: 0; border-radius: 0; }
-footer .wrap { padding-block: 0 40px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
 @media (max-width: 520px) { .controls { grid-template-columns: auto auto; } .controls input[type="range"] { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* section tabs and the built-in guide */
 .apptabs { display: inline-flex; gap: 0; border-bottom: 1px solid var(--line); width: fit-content; margin-top: 4px; }
-.apptabs button { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink-2); background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 16px; cursor: pointer; transition: color 0.1s ease, border-color 0.1s ease; }
+.apptabs button { font: inherit; font-size: 15px; font-weight: 500; color: var(--ink-2); background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 16px; cursor: pointer; transition: color 0.1s ease, border-color 0.1s ease; }
 .apptabs button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .guidewrap .wrap { padding-block: 24px 48px; }
 .guide { max-width: 80ch; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(18px, 4vw, 40px); line-height: 1.62; min-width: 0; }
@@ -223,8 +225,8 @@ footer .wrap { padding-block: 0 40px; font-size: 13px; color: var(--muted); disp
 .guide hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 .guide code { font-family: var(--font-mono); font-size: 0.92em; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
 .guide .tablewrap { margin: 8px 0 18px; }
-.guide mark { background: #FFE97A; color: #1B2530; padding: 0 2px; border-radius: 2px; }
-.pond-cap, .figcap { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.guide mark { background: color-mix(in srgb, var(--rust) 22%, var(--paper)); color: var(--ink); padding: 0 2px; border-radius: 2px; }
+.pond-cap, .figcap { margin: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; color: var(--muted); }
 .figcap b { font-weight: 500; color: var(--ink); }
 .card .cap { font-family: var(--font-mono); }
 </style>
@@ -244,17 +246,22 @@ footer .wrap { padding-block: 0 40px; font-size: 13px; color: var(--muted); disp
 <meta name="twitter:title" content="Pond Simulator for algaecide treatments | CyanoSelect">
 <meta name="twitter:description" content="Predicts what one algaecide treatment does in your pond over 14 days: where the product goes, how much bloom is knocked down, toxin and oxygen. Model predictions, not a treatment recommendation.">
 <meta name="twitter:image" content="https://cyanoselect.org/images/og/simulator.png">
-<meta name="theme-color" content="#0A4F54">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B2E3F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CyanoSelect Pond Simulator","description":"Predicts what one algaecide treatment does in a pond over 14 days: where the product goes, how much of the bloom is knocked down, how much toxin comes out, what happens to oxygen, and how close green algae, water fleas and fish come to their lab effect levels.","url":"https://cyanoselect.org/simulator/","applicationCategory":"ScientificApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":[{"@type":"Person","name":"Arjun Pendharkar"},{"@type":"Person","name":"Siddharth Santhosh"}]}</script>
-<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/chrome.css">
 </head>
 <body>
 <a class="cs-skip" href="#sim-form">Skip to the simulator</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/" aria-current="true">Pond Simulator</a>
@@ -278,7 +285,6 @@ footer .wrap { padding-block: 0 40px; font-size: 13px; color: var(--muted); disp
     <h1>Pond Simulator: one treatment in your pond, followed for 14 days</h1>
     <p class="lede">Enter your pond and one treatment. The simulator follows the product and the bloom for 14 days, up and down through the layers and sideways across a map of the pond: where the product goes, how much of the bloom gets knocked down, how much toxin comes out, what happens to oxygen, and how close green algae, water fleas and fish come to their lab effect levels.</p>
     <p class="lede">It runs one product at a time: liquid hydrogen peroxide, hydrogen peroxide granules, copper sulfate, chelated copper, diquat, endothall or flumioxazin. <a href="/simulator/how-it-works/">How the Pond Simulator works</a></p>
-    <p class="stamp"><b>Model prediction.</b> Not a measurement and not a treatment recommendation. Follow the product label and state rules.</p>
     <nav class="apptabs" aria-label="Sections">
       <button type="button" id="tab-sim" aria-pressed="true">Simulator</button>
       <button type="button" id="tab-guide" aria-pressed="false">Full guide</button>
@@ -489,6 +495,7 @@ footer .wrap { padding-block: 0 40px; font-size: 13px; color: var(--muted); disp
         <details class="more"><summary>Effect level used for the bloom</summary><div id="ec-info"></div></details>
         <details class="more"><summary>Every number in the model, with its source</summary><div class="tablewrap"><table id="param-table"></table></div></details>
       </section>
+      <p class="stamp"><b>Model predictions from published lab data, not a treatment recommendation.</b> Follow the product label and your state's rules.</p>
     </div>
   </div>
 </main>
@@ -500,7 +507,7 @@ footer .wrap { padding-block: 0 40px; font-size: 13px; color: var(--muted); disp
 <footer>
   <div class="wrap">
     <div id="version-line"></div>
-    <div>The layered model follows one column of the treated water, with temperature from a daily heat budget. The map and side slice add the wind-driven currents and sideways mixing and track colonies one by one. They also carry toxin and oxygen, tilt the thermocline in wind, add the fast surface skin, and let injected dense liquids slide downhill. Not modeled yet: inflows, waves, the sloshing after the wind changes, oxygen in the cool bottom water, and colonies sinking by day. Known limits: in a strong wind, colonies that simply drift with the water can still gather up to about 10% too thickly along the downwind and upwind shores of the map, and in the side slice colonies at the very top move at the top level's average speed rather than the faster top centimetre. Nothing here has yet been compared with a measured pond: these are model predictions, not a treatment recommendation. Built from the CyanoSelect simulator blueprint (October 2026).</div>
+    <div>The layered model follows one column of the treated water, with temperature from a daily heat budget. The map and side slice add the wind-driven currents and sideways mixing and track colonies one by one. They also carry toxin and oxygen, tilt the thermocline in wind, add the fast surface skin, and let injected dense liquids slide downhill. Not modeled yet: inflows, waves, the sloshing after the wind changes, oxygen in the cool bottom water, and colonies sinking by day. Known limits: in a strong wind, colonies that simply drift with the water can still gather up to about 10% too thickly along the downwind and upwind shores of the map, and in the side slice colonies at the very top move at the top level's average speed rather than the faster top centimetre. Built from the CyanoSelect simulator blueprint (October 2026).</div>
   </div>
 </footer>
 
@@ -2001,6 +2008,7 @@ footer .wrap { padding-block: 0 40px; font-size: 13px; color: var(--muted); disp
 </script>
 <footer class="cs-footer">
   <div class="cs-wrap">
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -2046,11 +2054,9 @@ footer .wrap { padding-block: 0 40px; font-size: 13px; color: var(--muted); disp
         <a href="mailto:siddharthsann@gmail.com">siddharthsann@gmail.com</a>
         <a href="mailto:apandaharkar@gmail.com">apandaharkar@gmail.com</a>
         <p>Or open an issue on either GitHub repository.</p>
-        <p>Framework complete. Laboratory validation planned.</p>
       </div>
     </div>
-    <p class="cs-disclaimer"><strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.</p>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
   </div>
 </footer>
 <script>

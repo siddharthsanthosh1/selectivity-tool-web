@@ -4,10 +4,15 @@
 'use strict';
 
 // The logo: a white drop with a teal dose-response curve. The nav shows the drop alone (the bar is the same
-// teal as the logo's square); the favicon is the full square logo.
-const BRAND_SVG = '<svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#FFFFFF"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0A4F54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// teal as the logo's square); the favicon files are the full square logo.
+const BRAND_SVG = '<svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230A4F54'/%3E%3Cpath d='M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z' fill='%23FFFFFF'/%3E%3Cpath d='M188 420h40c34 0 30-90 78-90h106' fill='none' stroke='%230A4F54' stroke-width='21' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+// Favicon files at the site root (favicon.ico, favicon.png, favicon-192.png, apple-touch-icon.png): the drop and
+// curve from BRAND_SVG on the teal square. Keep these file names stable.
+const FAVICON_LINKS = `<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
 
 // Global nav: [url, label, section]
 const NAV = [
@@ -37,10 +42,10 @@ const PRODUCTS = {
       ['#organizations', 'Who attended', 'organizations'], ['#people', 'Experts', 'people'], ['#learned', 'What we learned', 'learned'],
       ['#practitioners', 'Get involved', 'practitioners']],
   },
-  // Publications is one page too; its bar links to each publication on it.
+  // Publications is one page too; its bar links to each section on it.
   publications: {
     name: 'Publications', home: '/publications/',
-    links: [['#lakeline', 'LakeLine', 'lakeline'], ['#carolinas-green', 'Carolinas Green', 'carolinas-green'], ['#software', 'Software and dataset', 'software']],
+    links: [['#papers', 'Peer-reviewed papers', 'papers'], ['#lakeline', 'LakeLine', 'lakeline'], ['#carolinas-green', 'Carolinas Green', 'carolinas-green'], ['#software', 'Software and dataset', 'software']],
   },
   data: {
     name: 'Data', home: '/data/',
@@ -132,9 +137,8 @@ ${tool ? `    <p class="pager-tool"><a href="${tool[0]}">${tool[1]}</a></p>\n` :
 </nav>`;
 }
 
-const DISCLAIMER = '<strong>Model predictions, not a treatment recommendation.</strong> CyanoSelect ranks treatments from published lab data and simulates ponds; none of its predictions has been tested in a real pond yet. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state’s rules, and consult a licensed aquatic applicator or your state agency before treating any water body.';
-
-function footer() {
+// opts.photoCredit: the page shows the USGS header photograph (home).
+function footer(opts = {}) {
   const col = (h, items) => `      <div>
         <h2>${h}</h2>
 ${items.map(x => '        ' + x).join('\n')}
@@ -142,15 +146,15 @@ ${items.map(x => '        ' + x).join('\n')}
   const a = (u, t) => `<a href="${u}">${t}</a>`;
   return `<footer class="cs-footer">
   <div class="cs-wrap">
+    <p class="cs-foot-brand">${BRAND_SVG}<span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
 ${col('Selectivity Tool', [a('/selectivity/', 'Open the tool'), ...CHAPTERS.selectivity.map(([u, t]) => a(u, t === 'Overview' ? 'How it works' : t))])}
 ${col('Pond Simulator', [a('/simulator/', 'Open the simulator'), ...CHAPTERS.simulator.map(([u, t]) => a(u, t === 'Overview' ? 'How it works' : t))])}
 ${col('Project', [a('/data/', 'Data'), a('/data/sources/', 'Sources'), a('/about/', 'About'), a('/about/contact/', 'Contact'), a('/about/contact/#cite', 'How to cite'), a('/publications/', 'Publications'), a('/outreach/', 'Outreach'), a('/outreach/#plant', 'Plant visit'), a('/outreach/#conference', 'Conference talk')])}
 ${col('Open source', ['<p>Free and open source under the MIT license: use, modify and share it, with attribution.</p>', a('https://doi.org/10.5281/zenodo.22135606', 'Archived release (DOI):<br>doi.org/10.5281/zenodo.22135606'), a('https://github.com/arjunpendharkar/selectivity-tool', 'Tool and data on GitHub'), a('https://github.com/siddharthsanthosh1/selectivity-tool-web', 'Website source on GitHub')])}
-${col('Contact', [a('mailto:siddharthsann@gmail.com', 'siddharthsann@gmail.com'), a('mailto:apandaharkar@gmail.com', 'apandaharkar@gmail.com'), '<p>Or open an issue on either GitHub repository.</p>', '<p>Framework complete. Laboratory validation planned.</p>'])}
+${col('Contact', [a('mailto:siddharthsann@gmail.com', 'siddharthsann@gmail.com'), a('mailto:apandaharkar@gmail.com', 'apandaharkar@gmail.com'), '<p>Or open an issue on either GitHub repository.</p>'])}
     </div>
-    <p class="cs-disclaimer">${DISCLAIMER}</p>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, under the supervision of Dr. Bharathi Pandi. This site describes research tools whose predictions have not yet been validated in a laboratory or a real pond, and it is not guidance for treating a waterbody.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.${opts.photoCredit ? ' Header photograph: USGS, Unsplash.' : ''}</p>
   </div>
 </footer>`;
 }
@@ -158,4 +162,4 @@ ${col('Contact', [a('mailto:siddharthsann@gmail.com', 'siddharthsann@gmail.com')
 const GOATCOUNTER = `<script data-goatcounter="https://cyanoselect.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>`;
 
-module.exports = { BRAND_SVG, FAVICON, NAV, PRODUCTS, CHAPTERS, DISCLAIMER, GOATCOUNTER, esc, globalNav, subNav, chapterStrip, chapterPager, footer };
+module.exports = { BRAND_SVG, FAVICON_LINKS, NAV, PRODUCTS, CHAPTERS, GOATCOUNTER, esc, globalNav, subNav, chapterStrip, chapterPager, footer };
