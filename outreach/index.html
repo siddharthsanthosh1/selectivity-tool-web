@@ -25,9 +25,10 @@
 <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
+<script>(function(){var d=document.documentElement;if(!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion");function show(){d.classList.add("motion-in")}document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(show)})});setTimeout(show,1200)})();</script>
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script>
@@ -44,7 +45,7 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="currentColor"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/">Pond Simulator</a>
@@ -66,13 +67,15 @@
 <main id="main">
 <header class="page-head">
   <div class="wrap">
-    <h1>Outreach: the Cary/Apex plant, the Greensboro workshop and expert review</h1>
-    <p class="lede">A tool that only makes sense to its authors is not useful. So we visited a water treatment plant, presented to the North Carolina Lake Management Society, asked experts to check our data, and wrote it up for <em>LakeLine</em>.</p>
+    <p class="label">Outreach · Fall 2026</p>
+    <h1>Outreach and expert review</h1>
+    <p class="lede">We visited a water treatment plant, presented to the North Carolina Lake Management Society, asked experts to check our data, and wrote it up for <em>LakeLine</em>.</p>
   </div>
 </header>
 
 <section class="sec-sm" id="timeline">
   <div class="wrap">
+    <p class="label">Timeline</p>
     <h2 class="h3">Fall 2026, from the diquat review to the <em>LakeLine</em> article</h2>
     <ol class="otl">
       <li>
@@ -108,6 +111,7 @@
   <div class="wrap">
     <div class="visit-split">
       <div>
+        <p class="label">Plant visit · serves 310,000+ people</p>
         <h2>Inside the Cary/Apex Water Treatment Facility</h2>
         <p>On September 30, 2026, we toured the Cary/Apex Water Treatment Facility, which treats Jordan Lake water for more than 310,000 people in Cary, Apex, Morrisville, and part of Research Triangle Park. The visit changed how we frame our project. Jordan Lake is operated by the US Army Corps of Engineers, and algae is not treated in the lake itself. Instead, the plant manages it on site, adjusting activated carbon to measured taste-and-odor compounds and using ozone and biofiltration. That is why our tool is aimed at ponds and smaller lakes, where in-lake treatment actually happens.</p>
         <p class="host"><strong>Our host: Rachel Monschein.</strong> Water system laboratory supervisor, Cary/Apex Water Treatment Facility, who gave us a tour of the plant and its laboratory.</p>
@@ -164,8 +168,8 @@
 <section class="sec sec-panel" id="conference">
   <div class="wrap">
     <div class="measure">
-      <h2>Presented at the North Carolina Lake Management Society Conference in Greensboro</h2>
-      <p class="lede">Our talk at the North Carolina Lake Management Society Fall Workshop</p>
+      <p class="label">NCLMS Fall Workshop · Greensboro · Oct 15, 2026</p>
+      <h2>Our talk to North Carolina lake managers</h2>
       <p>On October 15, 2026, we presented the Selectivity Tool at the North Carolina Lake Management Society Fall Workshop in Greensboro. The society brings together the people who look after the state's lakes and ponds. We opened with the June 2022 Jordan Lake case, walked through how the Selectivity Index compares treatments, and put our rankings in front of the people who make these decisions in the field.</p>
     </div>
 
@@ -202,35 +206,46 @@
     <div class="review" id="organizations">
       <div class="review-intro">
         <h3>Organizations represented at our Fall Workshop talk</h3>
-        <p>Presented at the North Carolina Lake Management Society Fall Workshop, Oct 15, 2026, to lake managers from Duke Energy and Charlotte-Mecklenburg County, among others. The audience spanned a major regional utility, aquatic science manufacturers, and the lake and pond management firms that carry out treatments across the Carolinas.</p>
+        <p>The audience spanned a major regional utility, aquatic science manufacturers, and the lake and pond management firms that carry out treatments across the Carolinas.</p>
       </div>
-      <!-- Logo strip: the list is repeated once so the loop scrolls without a seam. Charlotte-Mecklenburg
-           County has no logo file, so its name is shown as text. -->
-      <div class="marquee" role="region" aria-label="Organizations represented at our talk">
+      <!-- Logo strip. Duke Energy and SePRO lead the list and come round again at its midpoint (that second pair is
+           hidden from screen readers); the whole list is repeated once so the loop scrolls without a seam. The two empty
+           items only matter with reduced motion, where they break the still row so the pair sits in the middle.
+           Charlotte-Mecklenburg County has no logo file, so its name is shown as text. -->
+      <p class="label">Presented to</p>
+      <div class="marquee" role="region" aria-label="Organizations represented at our talk" tabindex="0">
         <div class="marquee-track">
           <ul class="marquee-list">
-            <li><img src="/images/partners/sepro.svg" width="756" height="187" alt="SePRO"></li>
+            <li class="key"><img class="lg" src="/images/partners/duke-energy.svg" width="126" height="40" alt="Duke Energy"></li>
+            <li class="key"><img src="/images/partners/sepro.svg" width="756" height="187" alt="SePRO"></li>
             <li><img class="lg" src="/images/partners/foster-lake.png" width="900" height="314" alt="Foster Lake &amp; Pond Management"></li>
-            <li><img class="lg" src="/images/partners/duke-energy.svg" width="126" height="40" alt="Duke Energy"></li>
             <li><span class="marquee-name">Charlotte-Mecklenburg County</span></li>
             <li><img src="/images/partners/kasco.svg" width="190" height="62" alt="Kasco Marine"></li>
-            <li><img class="xl" src="/images/partners/cygnet-enterprises.png" width="900" height="479" alt="Cygnet Enterprises, Inc."></li>
-            <li><img class="xl" src="/images/partners/dragonfly-pond-works.png" width="774" height="434" alt="Dragonfly Pond Works"></li>
-            <li><img src="/images/partners/spirogyra.png" width="521" height="103" alt="Spirogyra Diversified Environmental Services"></li>
+            <li class="brk b1" aria-hidden="true"></li>
+            <li class="key rep" aria-hidden="true"><img class="lg" src="/images/partners/duke-energy.svg" width="126" height="40" alt=""></li>
+            <li class="key rep" aria-hidden="true"><img src="/images/partners/sepro.svg" width="756" height="187" alt=""></li>
+            <li class="brk b2" aria-hidden="true"></li>
+            <li class="after"><img class="xl" src="/images/partners/cygnet-enterprises.png" width="900" height="479" alt="Cygnet Enterprises, Inc."></li>
+            <li class="after"><img class="xl" src="/images/partners/dragonfly-pond-works.png" width="774" height="434" alt="Dragonfly Pond Works"></li>
+            <li class="after"><img src="/images/partners/spirogyra.png" width="521" height="103" alt="Spirogyra Diversified Environmental Services"></li>
           </ul>
           <ul class="marquee-list" aria-hidden="true">
-            <li><img src="/images/partners/sepro.svg" width="756" height="187" alt=""></li>
+            <li class="key"><img class="lg" src="/images/partners/duke-energy.svg" width="126" height="40" alt=""></li>
+            <li class="key"><img src="/images/partners/sepro.svg" width="756" height="187" alt=""></li>
             <li><img class="lg" src="/images/partners/foster-lake.png" width="900" height="314" alt=""></li>
-            <li><img class="lg" src="/images/partners/duke-energy.svg" width="126" height="40" alt=""></li>
             <li><span class="marquee-name">Charlotte-Mecklenburg County</span></li>
             <li><img src="/images/partners/kasco.svg" width="190" height="62" alt=""></li>
-            <li><img class="xl" src="/images/partners/cygnet-enterprises.png" width="900" height="479" alt=""></li>
-            <li><img class="xl" src="/images/partners/dragonfly-pond-works.png" width="774" height="434" alt=""></li>
-            <li><img src="/images/partners/spirogyra.png" width="521" height="103" alt=""></li>
+            <li class="brk b1" aria-hidden="true"></li>
+            <li class="key rep"><img class="lg" src="/images/partners/duke-energy.svg" width="126" height="40" alt=""></li>
+            <li class="key rep"><img src="/images/partners/sepro.svg" width="756" height="187" alt=""></li>
+            <li class="brk b2" aria-hidden="true"></li>
+            <li class="after"><img class="xl" src="/images/partners/cygnet-enterprises.png" width="900" height="479" alt=""></li>
+            <li class="after"><img class="xl" src="/images/partners/dragonfly-pond-works.png" width="774" height="434" alt=""></li>
+            <li class="after"><img src="/images/partners/spirogyra.png" width="521" height="103" alt=""></li>
           </ul>
         </div>
       </div>
-      <p class="review-note">Organizations represented at our presentation, 2026 North Carolina Lake Management Society Fall Workshop, Greensboro. Listed to show who was in the room, not as endorsements.</p>
+      <p class="review-note">Listed to show who was in the room, not as endorsements.</p>
     </div>
   </div>
 
@@ -243,7 +258,8 @@
 
 <section class="sec sec-panel" id="people">
   <div class="wrap">
-    <h2>Expert review: Dr. Rob Richardson, Dr. JoAnn Burkholder and the people who corrected us</h2>
+    <p class="label">Expert review</p>
+    <h2>The people who corrected us</h2>
     <dl class="people">
       <div>
         <dt>Dr. Rob Richardson <span>Expert review</span></dt>
@@ -276,51 +292,34 @@
 <section class="sec sec-panel" id="learned">
   <div class="wrap">
     <div class="measure learned">
-      <h2>What we learned from North Carolina lake managers</h2>
-      <p>The workshop let us learn directly from the professionals who manage North Carolina's lakes and ponds.</p>
+      <p class="label">What we learned</p>
+      <h2>What North Carolina lake managers told us</h2>
       <ul class="learned-list">
         <li><strong>Advice from the North Carolina Department of Environmental Quality.</strong> We talked with Mark Vanderborgh of the North Carolina Department of Environmental Quality and took his advice on the project and on how a tool like ours fits the way blooms are handled in the state.</li>
         <li><strong>Conversations with practitioners.</strong> Between sessions we talked with lake managers, applicators and other people who work in the field about how treatment decisions actually get made, and what they would need from a tool like ours.</li>
         <li><strong>Presenting our solution.</strong> Explaining the tool to the North Carolina Lake Management Society, an audience that treats lakes and ponds for a living, pushed us to make the method clear and to be upfront about what published data can and cannot tell a lake manager.</li>
       </ul>
-      <p>What we heard is shaping the next version of the tool, alongside the laboratory validation we have planned.</p>
-      <p class="small"><strong>Siddharth Santhosh</strong> programmed the Python script, built this website, and led outreach. <strong>Arjun Pendharkar</strong> led the data and the tool.</p>
     </div>
   </div>
 </section>
 
 <section class="sec sec-deep" id="writing-practitioners">
   <div class="wrap">
-    <div class="split split-wide-narrow">
-      <div id="practitioners">
-        <h2>Next: riverkeepers, state agencies and university researchers</h2>
+    <div id="practitioners" class="measure">
+        <p class="label">Next</p>
+        <h2>Riverkeepers, agencies and researchers</h2>
         <p>We have begun reaching out to watershed and riverkeeper organizations, state water quality agencies, and university researchers working on cyanobacterial blooms, to find out whether the framework reflects how treatment decisions actually get made in the field.</p>
         <p>The most useful response so far has been expert review of the data and wording, which led to the September 2026 diquat correction and to several of the <a href="/selectivity/how-it-works/limits/">limitations</a> we list.</p>
         <p class="small">The other next steps: <a href="/selectivity/how-it-works/limits/#next">lab validation</a>, <a href="/data/#next-data">filling in the missing data</a> and <a href="/selectivity/how-it-works/limits/#scope">scope</a>.</p>
+      <p class="actions"><a class="btn" href="/about/contact/">Tell us what the ranking misses</a></p>
       </div>
-      <div id="writing">
-        <h2 class="h3">Talks and articles, Fall 2026</h2>
-        <ul class="talks">
-          <li><strong>Talk.</strong> North Carolina Lake Management Society Fall Workshop, Greensboro, October 15, 2026. <a href="#conference">Photos from the workshop</a>.</li>
-          <li><strong>Article, published.</strong> <em>LakeLine</em>, the magazine of the North American Lake Management Society, Fall 2026. <a href="/publications/">Read the LakeLine article</a>.</li>
-          <li><strong>Software.</strong> Archived release of the ranking tool, <a href="https://doi.org/10.5281/zenodo.22135606">doi.org/10.5281/zenodo.22135606</a>.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="feedback" id="feedback">
-      <div>
-        <h3>For pond and lake managers: what the ranking leaves out</h3>
-        <p>Send us a quick email. Tell us which constraints, products, or field realities the ranking leaves out.</p>
-      </div>
-      <a class="btn" href="mailto:siddharthsann@gmail.com?subject=Selectivity%20Tool%3A%20what%20the%20ranking%20misses">Tell us what this misses</a>
-    </div>
   </div>
 </section>
 </main>
 
 <footer class="cs-footer">
   <div class="cs-wrap">
-    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="currentColor"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -368,7 +367,7 @@
         <p>Or open an issue on either GitHub repository.</p>
       </div>
     </div>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi. Algae photographs: Yohan Marion, engin akyurt, Daniel Miksha, Sean Pierce and Chandler Cruttenden, Unsplash.</p>
   </div>
 </footer>
 

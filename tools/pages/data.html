@@ -1,7 +1,14 @@
 <header class="page-head">
   <div class="wrap">
-    <h1>The CyanoSelect dataset: published lab tests behind every score</h1>
-    <p class="lede">Every ranking and simulator effect level comes from one dataset of published lab tests. Here it is, with its gaps and its sources.</p>
+    <p class="label">Dataset · version of Nov 1, 2026</p>
+    <h1>The dataset behind every score</h1>
+    <dl class="counts">
+      <div><dt class="num">15 of 52</dt><dd>bloom kill values exist</dd></div>
+      <div><dt class="num">13</dt><dd>treatments</dd></div>
+      <div><dt class="num">4</dt><dd>bloom-forming cyanobacteria</dd></div>
+      <div><dt class="num">3</dt><dd>non-target axes</dd></div>
+    </dl>
+    <p class="lede">Every ranking and simulator effect level comes from one dataset of published lab tests.</p>
     <p class="actions"><a class="btn" href="/data/cyanoselect-dataset-2026-11-01.xlsx" download>Download the dataset (Excel, Nov 1, 2026)</a><a class="text-link" href="https://doi.org/10.5281/zenodo.22135606">Archived release (DOI)</a></p>
     <p class="small measure">The spreadsheet has one row per treatment and bloom genus, with each value's endpoint and source, and a README sheet. The archived release at the DOI is the citable version of the method.</p>
   </div>
@@ -10,12 +17,13 @@
 <section class="sec sec-rule" id="gap">
   <div class="wrap split split-text-table">
     <div>
+      <p class="label">The data gap</p>
       <h2>15 of 52 target values exist</h2>
-      <p>For 13 treatments and 4 bloom-forming cyanobacteria, only 15 of the 52 treatment–genus pairs have a published value for how strongly the treatment hits the bloom itself. Harm to fish, water fleas and green algae is far better measured, because that is what regulatory testing is built for.</p>
+      <p>For 13 treatments and 4 bloom-forming cyanobacteria, only 15 of the 52 treatment–genus pairs have a published value for how strongly the treatment hits the bloom itself.</p>
 
       <div class="next-step" id="next-data">
         <h3>Next: fill in the missing data</h3>
-        <p>Only 15 of 52 target-kill cells are currently filled. Some of those gaps are genuine absences in the literature, and some are values locked behind paywalls or buried in regulatory documents. Every cell filled makes the ranking more stable. Priorities are additional target-kill values for the three under-covered cyanobacteria genera, and cross-validating the values that currently rest on a single source.</p>
+        <p>Some of those gaps are genuine absences in the literature, and some are values locked behind paywalls or buried in regulatory documents. Every cell filled makes the ranking more stable. Priorities are additional target-kill values for the three under-covered cyanobacteria genera, and cross-validating the values that currently rest on a single source.</p>
         <p class="small">The other next steps: <a href="/selectivity/how-it-works/limits/#next">lab validation</a>, <a href="/outreach/#practitioners">outreach</a> and <a href="/selectivity/how-it-works/limits/#scope">scope</a>.</p>
       </div>
     </div>
@@ -46,10 +54,16 @@
   </div>
 </section>
 
+<section class="pbreak" aria-label="Photo: floating algae mats from the air">
+  <img src="/images/algae/03-algae-dark-water-1400.jpg" srcset="/images/algae/03-algae-dark-water-900.jpg 900w, /images/algae/03-algae-dark-water-1400.jpg 1400w" sizes="100vw" width="1400" height="788" loading="lazy" decoding="async" alt="Aerial view of floating yellow-green algae mats on dark water beside a grassy bank.">
+  <div class="wrap"><p class="pbreak-line">37 of 52 pairs still have no usable kill value.</p></div>
+</section>
+
 <section class="sec" id="findings">
   <div class="wrap">
     <div class="measure">
-      <h2>Three findings from scoring the trade-off: copper, diquat and the data gap</h2>
+      <p class="label">3 findings</p>
+      <h2>Three findings from scoring the trade-off</h2>
       <p class="lede">None of these are visible when treatments are compared on bloom control alone.</p>
     </div>
 
@@ -69,7 +83,7 @@
       <article class="finding">
         <p class="finding-stat"><span class="num">15 of 52</span> <span class="small">target-kill cells filled</span></p>
         <h3>Target-kill data exists for 15 of 52 treatment–genus pairs</h3>
-        <p>Compiling published toxicity data across 13 treatments and 4 cyanobacteria genera, only 15 of 52 target-kill cells could be filled. The non-target side of the ledger is comparatively rich, because harm to fish, water fleas, and green algae is what regulatory testing is built to measure. How well a chemical kills the bloom itself is measured far less consistently.</p>
+        <p>The non-target side of the ledger is comparatively rich, because harm to fish, water fleas, and green algae is what regulatory testing is built to measure. How well a chemical kills the bloom itself is measured far less consistently.</p>
       </article>
     </div>
   </div>
@@ -77,20 +91,23 @@
 
 <section class="sec-sm sec-panel" id="sources-sec">
   <div class="wrap measure">
-    <h2 class="h3">Sources: the published EC50 values behind each score</h2>
-    <p>The published values behind each score: the source cards for diquat, copper sulfate and hydrogen peroxide, and the values added in October 2026. <a href="/data/sources/">See every source</a></p>
+    <p class="label">Sources</p>
+    <h2 class="h3">The published EC50 values behind each score</h2>
+    <p>The source cards for diquat, copper sulfate and hydrogen peroxide, and the values added in October 2026. <a href="/data/sources/">See every source</a></p>
   </div>
 </section>
 
 <section class="sec sec-panel" id="corrections-labels">
   <div class="wrap split split-even">
     <div id="corrections">
-      <h2>Corrections, September and October 2026</h2>
-      <p class="corrections"><strong>Corrections.</strong> September 2026: diquat values corrected after expert review. An earlier version paired mismatched studies and ranked diquat last. October 2026: Data-gap count updated from 13 to 15 of 52 after published Anabaena values for endothall and diquat were added. October 2026: Thiazole amide (compound 10) vs. Microcystis corrected from 0.08 to 1.51 mg/L; the earlier value belonged to a different organism in the same study table. Three Anabaena values added (diquat, endothall, flumioxazin); sources are listed under <a href="/data/sources/">Where the numbers come from</a>.</p>
+      <p class="label">Corrections · 3 in 2026</p>
+      <h2>What we fixed, September and October 2026</h2>
+      <p class="corrections">September 2026: diquat values corrected after expert review. An earlier version paired mismatched studies and ranked diquat last. October 2026: Data-gap count updated from 13 to 15 of 52 after published Anabaena values for endothall and diquat were added. October 2026: Thiazole amide (compound 10) vs. Microcystis corrected from 0.08 to 1.51 mg/L; the earlier value belonged to a different organism in the same study table. Three Anabaena values added (diquat, endothall, flumioxazin); sources are listed under <a href="/data/sources/">Where the numbers come from</a>.</p>
     </div>
     <div id="labels">
-      <h2>SOURCED, DERIVED and ESTIMATE: the simulator's three labels</h2>
-      <p>The simulator lists every number it uses, with its source and one of three labels. The same words appear on the simulator's <a href="/simulator/how-it-works/">How the Pond Simulator works</a> pages.</p>
+      <p class="label">Sourced · derived · estimate</p>
+      <h2>The simulator's three labels</h2>
+      <p>The simulator lists every number it uses, with its source and one of three labels.</p>
       <dl class="labels">
         <div><dt><span class="lab src2">SOURCED</span></dt><dd>Read in the cited paper or dataset. Where we could not open a source to check it, the simulator's notes say so.</dd></div>
         <div><dt><span class="lab der">DERIVED</span></dt><dd>Worked out from sourced numbers or standard physics, like the speed of the wind-driven counterflow.</dd></div>
@@ -102,6 +119,7 @@
 
 <section class="sec sec-deep" id="what-these-are">
   <div class="wrap">
+    <p class="label">Read before acting</p>
     <h2>What these numbers are, and what they are not</h2>
     <p class="limits-para">Every CyanoSelect ranking and every Pond Simulator result is a model prediction built from the published lab tests on this page. None of it has been tested in our own lab or in a real pond yet; lab validation is the next step. It is not a treatment recommendation. Registered products have undergone risk assessment by the U.S. Environmental Protection Agency, and the product label governs how they may be used. Follow the label and your state's rules, and talk to a licensed aquatic applicator or your state agency before treating any water body.</p>
   </div>

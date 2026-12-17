@@ -62,3 +62,61 @@
   window.addEventListener("resize", update);
   update();
 })();
+
+/* Home: the header is see-through over the hero photo and turns navy once the hero has scrolled past it.
+   Without JavaScript the header simply stays navy. */
+(function(){
+  var nav = document.querySelector(".cs-nav"), hero = document.querySelector(".hero");
+  if (!nav || !hero || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function(es){ nav.classList.toggle("is-clear", es[0].isIntersecting); },
+    { rootMargin: "-60px 0px 0px 0px" }).observe(hero);
+})();
+
+/* On scroll, once: a section's label, heading and first paragraph rise into place, and large images settle from
+   98% to full size. Skipped when the reader asks for reduced motion. Only elements still below the fold get the
+   starting state, and this same code reveals them, so nothing already on screen ever disappears. */
+(function(){
+  if (!("IntersectionObserver" in window) || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var fold = window.innerHeight, seen = [];
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  function add(el, cls){
+    if (!el || seen.indexOf(el) >= 0 || el.closest(".tour-grid,.carousel,.marquee,.page-head,.hero")) return;
+    seen.push(el);
+    if (el.getBoundingClientRect().top > fold) { el.classList.add(cls); io.observe(el); }
+  }
+  var q = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  q("main h2").forEach(function(h){
+    var a = h.previousElementSibling, b = h.nextElementSibling;
+    if (a && a.classList.contains("label")) add(a, "rv");
+    add(h, "rv");
+    if (b && b.tagName === "P") add(b, "rv");
+  });
+  q("main .pbreak-line, main figure.showcase, main figure.fig, main .team-fig, main .bio .headshot, main .ref .shot").forEach(function(el){
+    add(el, el.classList.contains("pbreak-line") ? "rv" : "rv-img");
+  });
+})();
+
+/* Outreach logo strip: hold the loop until the strip is on screen, and start it at the point where Duke Energy and
+   SePRO (the pair that opens the list) sit in the middle of the strip. Without JavaScript the loop simply runs from
+   the start; with reduced motion the strip is a still row and this does nothing. */
+(function(){
+  var strip = document.querySelector(".marquee"), track = strip && strip.querySelector(".marquee-track");
+  if (!track || !("IntersectionObserver" in window) || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var lists = track.querySelectorAll(".marquee-list"), pair = lists.length > 1 ? lists[1].querySelectorAll("li.key") : [];
+  if (pair.length < 2) return;
+  track.classList.add("is-waiting");
+  function place(){
+    var loop = lists[0].offsetWidth, dur = parseFloat(getComputedStyle(track).animationDuration) || 45;
+    var mid = (pair[0].offsetLeft + pair[1].offsetLeft + pair[1].offsetWidth) / 2;   /* the pair, in the repeated list */
+    var phase = ((mid - strip.clientWidth / 2) / loop) % 1;
+    if (phase < 0) phase += 1;
+    track.style.animationDelay = (-phase * dur).toFixed(2) + "s";
+  }
+  place();
+  var io = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting) { place(); track.classList.remove("is-waiting"); io.disconnect(); }
+  }, { threshold: 0.5 });
+  io.observe(strip);
+})();

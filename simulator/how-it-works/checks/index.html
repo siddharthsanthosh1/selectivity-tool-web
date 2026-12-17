@@ -25,9 +25,10 @@
 <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
+<script>(function(){var d=document.documentElement;if(!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion");function show(){d.classList.add("motion-in")}document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(show)})});setTimeout(show,1200)})();</script>
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -37,7 +38,7 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="currentColor"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/" aria-current="true">Pond Simulator</a>
@@ -59,8 +60,8 @@
 <main id="main">
 <header class="page-head">
   <div class="wrap">
-    <h1>Checks and limits: 200 runs, 284 tests and what it doesn’t do yet</h1>
-    <p class="lede">How uncertain the predictions are, how we checked the code, and what the simulator doesn’t do yet.</p>
+    <p class="label">How it works · Chapter 7 of 7</p>
+    <h1>Checks, uncertainty and limits</h1>
   </div>
 </header>
 
@@ -81,7 +82,8 @@
 <section class="chapter longform">
   <div class="wrap chapter-main">
 <article class="mcard" id="m-runs">
-          <h2>The 200 Latin hypercube runs, and what the band means</h2>
+          <p class="label">200 Latin hypercube runs</p>
+          <h2>What the uncertainty band means</h2>
           <p class="plain">Many numbers are uncertain, so the layers and well-mixed models run 200 times, each run drawing every uncertain number from its range.</p>
           <p>Each range is cut into 200 slices of equal chance. Every slice is used exactly once, in a shuffled order, so each range is covered evenly (a Latin hypercube). Ranges spanning more than tenfold are sampled on a log scale. The charts show the median run and a band from the 5th to the 95th percentile of the 200 runs.</p>
           <p class="src">The band covers uncertain numbers only. It doesn't cover the model's own structure: the other kill rule (shown separately), the three views' different simplifications, or the estimates the runs hold fixed. Read it as the smallest the real uncertainty could be. The map and side slice run once, with the central value of every number.</p>
@@ -89,6 +91,7 @@
         </article>
 
 <section class="chapter-sec" id="checked" aria-labelledby="chk-h">
+        <p class="label">284 automated tests</p>
         <h2 id="chk-h">How we checked it</h2>
         <p class="facts"><span class="num">284</span> automated tests, <span class="num">35</span> scenarios in a separate Python version, <span class="num">23</span> checks of the page in a real browser</p>
         <ul class="plainlist">
@@ -109,10 +112,11 @@
       </section>
 
 <section class="chapter-sec" id="limits" aria-labelledby="lim-h">
+        <p class="label">Limits</p>
         <h2 id="lim-h">What it doesn't do yet</h2>
         <h3>The simulator</h3>
         <ul class="limits-list">
-          <li><strong>No check against a real pond.</strong> The tests show the math does what it says. Matching a real pond needs before-and-after measurements in a treated pond.</li>
+          <li><strong>No check against a real pond.</strong></li>
           <li>Real weather comes from a weather model for the area, not a station at the pond. Forecasts lose skill after about a week, and a sheltered pond can be calmer than the area's wind.</li>
           <li>No inflows or outflows.</li>
           <li>No waves, and so no wave drift on top of the surface current.</li>
@@ -141,7 +145,7 @@
 
 <footer class="cs-footer">
   <div class="cs-wrap">
-    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="currentColor"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -189,7 +193,7 @@
         <p>Or open an issue on either GitHub repository.</p>
       </div>
     </div>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi. Algae photographs: Yohan Marion, engin akyurt, Daniel Miksha, Sean Pierce and Chandler Cruttenden, Unsplash.</p>
   </div>
 </footer>
 

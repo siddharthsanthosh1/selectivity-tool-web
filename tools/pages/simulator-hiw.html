@@ -1,7 +1,7 @@
 <header class="page-head">
   <div class="wrap">
-    <h1>How the Pond Simulator works: one treatment, one pond, 14 days</h1>
-    <p class="lede">It follows one treatment through one pond, with real weather, for 14 days. Here is why we built it and what it predicts. <span class="dim">The worked example and every equation follow in six chapters.</span></p>
+    <h1>How the Pond Simulator works</h1>
+    <p class="lede">It follows one treatment through one pond, with real weather, for 14 days.</p>
   </div>
 </header>
 
@@ -9,16 +9,22 @@
 
 <section class="chapter longform" id="why">
   <div class="wrap chapter-main">
-    <h2>Why we built a simulator after the selectivity ranking</h2>
+    <h2>Why a simulator came next</h2>
         <p>We started with the selectivity ranking: which treatment has the widest safety margin for the three groups a lake manager wants to keep, the green alga, the water flea and the fish. Then we realized a ranking from lab tests can't tell a manager what happens in their own pond, with their own weather, after they spray: where the product goes, whether it reaches the bloom, how much toxin comes out, and whether the oxygen crashes.</p>
         <p>So we added the simulator. Our goal is one free place where a manager can compare treatments, test a dose and an application method on their own pond, and see the trade-offs before treating. Today the ranking compares treatments and the simulator follows one treatment plan at a time. Comparing doses and methods side by side is where the project is heading.</p>
   </div>
 </section>
 
+<section class="pbreak" aria-label="Photo: algae just under the water surface">
+  <img src="/images/algae/02-bloom-surface-1400.jpg" srcset="/images/algae/02-bloom-surface-900.jpg 900w, /images/algae/02-bloom-surface-1400.jpg 1400w" sizes="100vw" width="1400" height="933" loading="lazy" decoding="async" alt="Bright green strands of algae floating just under a dark, reflective water surface.">
+  <div class="wrap"><p class="pbreak-line">A treatment does not stay where it lands. <span class="dim">The simulator follows it down.</span></p></div>
+</section>
+
 <section class="sec sec-panel" id="steps">
   <div class="wrap">
     <div class="measure">
-      <h2>From the lab ranking to your pond, in three steps</h2>
+      <p class="label">3 steps</p>
+      <h2>From the lab ranking to your pond</h2>
     </div>
     <ol class="steps3">
       <li>
@@ -42,7 +48,8 @@
 
 <section class="sec sec-panel longform" id="what">
   <div class="wrap chapter-main">
-    <h2>What the simulator predicts, hour by hour for 14 days</h2>
+    <p class="label">14 days · 1,000 colonies tracked</p>
+    <h2>What it predicts, hour by hour</h2>
     <p>Enter your pond, the weather and one treatment.</p>
     <p>The simulator predicts the next 14 days, hour by hour.</p>
     <div class="split split-even two-up">
@@ -56,14 +63,14 @@
           <li><strong>Layers:</strong> a stack of thin slices, 12 to 40 of them, about 6 inches each.</li>
           <li><strong>Map and side slice:</strong> about 450 squares seen from above, with sideways currents, and a vertical cut along the wind. They track 1,000 colonies one by one.</li>
         </ul>
-        <p>The physics comes from published equations. Each card says whether its numbers are <strong>SOURCED</strong> (read in the cited paper), <strong>DERIVED</strong> (worked out from sourced numbers or standard physics) or an <strong>ESTIMATE</strong> (a reasonable value with a range, where no measurement was found).</p>
     </div>
   </div>
 </section>
 
 <section class="sec sec-panel" id="chapters">
   <div class="wrap">
-    <h2>The worked example, then every equation in five chapters</h2>
+    <p class="label">5 chapters</p>
+    <h2>The worked example, then every equation</h2>
     <ol class="ch-list">
       <li><a href="/simulator/how-it-works/example/">Worked example</a> One acre, a heavy bloom, peroxide at 3 mg/L: what the model predicts.</li>
       <li><a href="/simulator/how-it-works/water/">The water</a> Pond shape, light with depth, the heat budget and mixing.</li>

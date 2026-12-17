@@ -1,7 +1,7 @@
 <header class="page-head">
   <div class="wrap">
-    <h1>How the ranking works: selectivity index, weakest axis, Bliss pairs</h1>
-    <p class="lede">The tool combines two established methods (selectivity indices from toxicology and Bliss independence from combination pharmacology) into one framework for bloom control. Three steps, no black boxes.</p>
+    <h1>How the ranking works</h1>
+    <p class="lede">The tool combines two established methods (selectivity indices from toxicology and Bliss independence from combination pharmacology) into one framework for bloom control.</p>
   </div>
 </header>
 
@@ -11,7 +11,7 @@
   <div class="wrap chapter-main">
       <div class="step">
         <div>
-          <h2>1. Score: Selectivity Index = non-target EC50 divided by target EC50</h2>
+          <h2>1. Score: the selectivity index</h2>
           <span class="formula">SI = EC50 (bystander) &divide; EC50 (bloom)</span>
           <p>EC50 is the dose that causes a 50% effect. It runs backwards from intuition: a <strong>low</strong> EC50 means harm arrives at a small dose, so a low number is a sensitive organism, not a safe one.</p>
           <p>The ideal treatment kills the bloom at a low dose and only touches the bystanders at a much higher dose. That gap is the selectivity window, and SI measures it as a single number.</p>
@@ -68,7 +68,7 @@
 
       <div class="step">
         <div>
-          <h2>2. Separate: three non-target axes, tracked independently and never averaged</h2>
+          <h2>2. Separate: three axes, never averaged</h2>
           <div class="axes">
             <div class="axis">
               <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#0B2E3F" opacity=".16"/><circle cx="16" cy="18" r="4.5" fill="#0B2E3F"/><circle cx="24" cy="23" r="4" fill="#0B2E3F"/></svg>
@@ -91,13 +91,12 @@
           </div>
           <p>A treatment can score well for one group and poorly for another. Copper is the clearest case: it looks excellent against the green alga and much weaker against the water flea. Average those two numbers together and you get one comfortable-looking score that hides exactly the trade-off a lake manager needs to see.</p>
           <p>So the axes are reported separately, and the headline number is <strong>min-SI</strong>, the worst axis of the three.</p>
-          <p class="keyline">You are only as selective as your weakest link.</p>
         </div>
       </div>
 
       <div class="step">
         <div>
-          <h2>3. Combine: predict what treatment pairs will do, before anyone runs the experiment</h2>
+          <h2>3. Combine: predict pairs before anyone tests them</h2>
           <span class="formula">effect(A+B) = A + B &minus; (A &times; B)</span>
           <p>This is Bliss independence: the effect of A, plus the effect of B, minus the overlap you would otherwise count twice. It assumes the two agents act independently, which is a stated assumption rather than a claim.</p>
           <p>Why it matters here: since the headline score is the weakest axis, the way to improve a treatment is to lift that axis. Pair something strong on the green alga axis with something strong on the water flea axis and the pair can outrank either one alone. The tool generates every single treatment and every pair, scores them on the same scale, and ranks them together.</p>
@@ -132,8 +131,8 @@
   <div class="wrap chapter-main">
     <div class="gap-callout">
       <div>
-        <h2>15 of 52: most treatments have no target value yet</h2>
-        <p>For 13 treatments and 4 bloom-forming cyanobacteria, only 15 of the 52 treatment–genus pairs have a published value for how strongly the treatment hits the bloom itself. Harm to fish, water fleas and green algae is far better measured, because that is what regulatory testing is built for.</p>
+        <p class="label">The data gap · 15 of 52 values exist</p>
+        <h2>Most treatments have no target value yet</h2>
         <ul class="link-list"><li><a href="/data/#gap">See the gap table</a></li><li><a href="/data/sources/">Where the numbers come from</a></li></ul>
       </div>
     </div>

@@ -1,7 +1,8 @@
 <header class="page-head page-head-tool">
   <div class="wrap">
-    <h1>Treatments ranked against <em>Microcystis aeruginosa</em></h1>
-    <p class="lede">Every treatment and predicted pair, scored on its predicted risk to green algae, water fleas and fish. <span class="dim">Change any setting and the ranking reorders.</span></p>
+    <p class="label">Selectivity Tool · 3 treatments · 3 pairs · 3 axes</p>
+    <h1>Treatments ranked against <em>Microcystis</em></h1>
+    <p class="lede">Every treatment and predicted pair against <em>Microcystis aeruginosa</em>, scored on its predicted risk to green algae, water fleas and fish. <span class="dim">Change any setting and the ranking reorders.</span></p>
   </div>
 </header>
 
@@ -44,7 +45,7 @@
             <label class="check"><input type="radio" name="diquatAlga" value="1.29"><span>Product data sheet: <span class="num">0.13 mg/L</span> (Reward, <span class="num">72 h</span>)</span></label>
             <label class="check"><input type="radio" name="diquatAlga" value="0.32"><span>EPA ECOTOX growth tests: <span class="num">0.032 mg/L</span></span></label>
           </div>
-          <p class="data-why">Same treatment, different published study, very different ranking. This is why matched data matters.</p>
+          <p class="data-why">Same treatment, different published study, very different ranking.</p>
         </fieldset>
       </div>
 
@@ -82,6 +83,7 @@
 <section class="sec sec-panel" id="read">
   <div class="wrap split split-even">
     <div>
+      <p class="label">SI above 1 · the bloom is hit first</p>
       <h2>Reading the table</h2>
       <p>The same math as the archived Python tool, running in your browser. An EC50 is the dose that causes a 50% effect in a lab test.</p>
       <ul class="link-list">
@@ -100,8 +102,9 @@
 <section class="sec sec-panel" id="simulate">
   <div class="wrap split split-even">
     <div>
-      <h2>Simulate copper, peroxide or diquat in your own pond</h2>
-      <p>The ranking comes from lab tests. The simulator follows one product through your pond, with your weather: where it goes, how much bloom it knocks down, and what happens to toxin and oxygen. <span class="dim">Pairs can't be simulated yet.</span></p>
+      <p class="label">Next · Pond Simulator</p>
+      <h2>Simulate one of them in your own pond</h2>
+      <p>The simulator follows one product through your pond, with your weather: where it goes, how much bloom it knocks down, and what happens to toxin and oxygen. <span class="dim">Pairs can't be simulated yet.</span></p>
     </div>
     <ul class="link-list link-list-lg">
       <li><a href="/simulator/?product=copper_sulfate">Simulate copper sulfate</a></li>

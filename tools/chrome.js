@@ -5,7 +5,7 @@
 
 // The logo: a white drop with a teal dose-response curve. The nav shows the drop alone (the bar is the same
 // teal as the logo's square); the favicon files are the full square logo.
-const BRAND_SVG = '<svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const BRAND_SVG = '<svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="currentColor"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Favicon files at the site root (favicon.ico, favicon.png, favicon-192.png, apple-touch-icon.png): the drop and
 // curve from BRAND_SVG on the teal square. Keep these file names stable.
@@ -137,7 +137,8 @@ ${tool ? `    <p class="pager-tool"><a href="${tool[0]}">${tool[1]}</a></p>\n` :
 </nav>`;
 }
 
-// opts.photoCredit: the page shows the USGS header photograph (home).
+// opts.photoCredit: true on the page that shows the USGS header photograph (home). The algae photographs appear as
+// section breaks across the site, so their credit is on every page.
 function footer(opts = {}) {
   const col = (h, items) => `      <div>
         <h2>${h}</h2>
@@ -154,7 +155,7 @@ ${col('Project', [a('/data/', 'Data'), a('/data/sources/', 'Sources'), a('/about
 ${col('Open source', ['<p>Free and open source under the MIT license: use, modify and share it, with attribution.</p>', a('https://doi.org/10.5281/zenodo.22135606', 'Archived release (DOI):<br>doi.org/10.5281/zenodo.22135606'), a('https://github.com/arjunpendharkar/selectivity-tool', 'Tool and data on GitHub'), a('https://github.com/siddharthsanthosh1/selectivity-tool-web', 'Website source on GitHub')])}
 ${col('Contact', [a('mailto:siddharthsann@gmail.com', 'siddharthsann@gmail.com'), a('mailto:apandaharkar@gmail.com', 'apandaharkar@gmail.com'), '<p>Or open an issue on either GitHub repository.</p>'])}
     </div>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.${opts.photoCredit ? ' Header photograph: USGS, Unsplash.' : ''}</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.${opts.photoCredit ? ' Header photograph: USGS, Unsplash.' : ''} Algae photographs: Yohan Marion, engin akyurt, Daniel Miksha, Sean Pierce and Chandler Cruttenden, Unsplash.</p>
   </div>
 </footer>`;
 }

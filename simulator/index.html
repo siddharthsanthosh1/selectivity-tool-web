@@ -9,7 +9,7 @@
 /* Chart, map and ramp labels inside the SVGs keep their original sizes: the drawing code positions them.
    Layout: a pond-instrument console. Inputs on the left like a field sheet; on the right a living
    cross-section of the pond with a playhead, then the numbers. Colours and fonts follow the CyanoSelect
-   site (assets/site.css): navy, green and rust on paper, Instrument Serif headings, IBM Plex Sans text, IBM Plex Mono for
+   site (assets/site.css): navy, green and rust on paper, Bricolage Grotesque headings, IBM Plex Sans text, IBM Plex Mono for
    every result. The interface uses only the site's seven colours and mixes of them; the data colours (the dose ramp,
    toxin, oxygen, sky, bloom cells, sediment, land) keep their own sequential scales so the map and charts stay readable. */
 :root {
@@ -25,7 +25,7 @@
   --cell: #5E7F2D; --cell-off: #9AA6A0; --sediment: #8C7650; --grain: #B5652A; --thermo: #C8772B; --land: #E3E9DD;
   --tox-0: #FBEBD9; --tox-1: #F5C08A; --tox-2: #E28F3E; --tox-3: #B85F17; --tox-4: #6E3508;
   --oxy-0: #FDECEA; --oxy-1: #F6B3AA; --oxy-2: #E3695C; --oxy-3: #B42B22; --oxy-4: #6A120E; --nomodel: #D9E0E0;
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-display: 'Bricolage Grotesque', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --r: 4px;
@@ -63,8 +63,11 @@ a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .wrap { max-width: 1360px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .top { background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
-.top .wrap { padding-block: 24px; display: grid; gap: 12px; }
-h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.005em; margin: 0; max-width: 22ch; }
+.top .wrap { padding-block: clamp(40px, 5vw, 72px) 24px; display: grid; gap: 14px; }
+/* the section label, as on the rest of the site: mono, uppercase, a small green square first */
+.label { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.label::before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; background: var(--accent); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.035em; margin: 0; max-width: 24ch; text-wrap: balance; }
 .lede { max-width: 940px; margin: 0; color: var(--ink-2); }
 .stamp { display: block; font-size: 16px; line-height: 1.55; margin: 8px 0 0; border-left: 3px solid var(--thermo); background: var(--surface); border-radius: 0 10px 10px 0; padding: 14px 18px; max-width: 80ch; color: var(--ink); }
 .stamp b { font-weight: 500; }
@@ -74,7 +77,7 @@ main .wrap { padding-block: 24px 48px; display: grid; gap: 24px; grid-template-c
 form.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 18px; }
 @media (min-width: 1080px) { form.sheet { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow: auto; } }
 fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
-legend { font-family: var(--font-display); font-weight: 400; font-size: 22px; padding: 0; margin-bottom: 2px; }
+legend { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; padding: 0; margin-bottom: 2px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
 .field { display: grid; gap: 4px; min-width: 0; }
 .field label { font-size: 14px; font-weight: 500; color: var(--ink-2); }
@@ -98,7 +101,7 @@ details.adv[open] summary { margin-bottom: 10px; }
 .seg button { font: inherit; font-size: 14px; font-weight: 500; color: var(--accent); background: transparent; border: 0; border-radius: 0; padding: 6px 12px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--accent); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
-h2 { font-family: var(--font-display); font-weight: 400; font-size: 26px; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
 .section { display: grid; gap: 12px; min-width: 0; }
 .section > p.sub { margin: 0; color: var(--ink-2); max-width: 78ch; }
 
@@ -122,7 +125,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .rampkey { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 14px; color: var(--ink-2); }
 .rampbar { display: grid; gap: 2px; min-width: 220px; }
 .rampbar .g { height: 10px; border-radius: 2px; }
-.rampbar .t { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rampbar .t { display: flex; justify-content: space-between; gap: 6px; font-family: var(--font-mono); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .dotkey { display: inline-flex; align-items: center; gap: 6px; }
 .dotkey i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .tracks svg { display: block; width: 100%; height: auto; cursor: pointer; }
@@ -206,6 +209,8 @@ details.more summary { cursor: pointer; font-weight: 500; }
 details.more[open] summary { margin-bottom: 12px; }
 details.more .tablewrap { border: 0; border-radius: 0; }
 footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+footer .after-lede { margin: 0 0 12px; max-width: 80ch; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+footer .after-lede + .after-lede { margin-bottom: 28px; }
 @media (max-width: 520px) { .controls { grid-template-columns: auto auto; } .controls input[type="range"] { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* section tabs and the built-in guide */
@@ -229,6 +234,8 @@ footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); disp
 .pond-cap, .figcap { margin: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; color: var(--muted); }
 .figcap b { font-weight: 500; color: var(--ink); }
 .card .cap { font-family: var(--font-mono); }
+/* the chart key under the 14-day tracks is sized inline by the drawing code; hold it at the site's 14px floor */
+.tracks p.cap, p.cap { font-size: 14px !important; }
 </style>
 <!-- cyanoselect site wrapper -->
 <link rel="canonical" href="https://cyanoselect.org/simulator/">
@@ -252,7 +259,7 @@ footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); disp
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CyanoSelect Pond Simulator","description":"Predicts what one algaecide treatment does in a pond over 14 days: where the product goes, how much of the bloom is knocked down, how much toxin comes out, what happens to oxygen, and how close green algae, water fleas and fish come to their lab effect levels.","url":"https://cyanoselect.org/simulator/","applicationCategory":"ScientificApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":[{"@type":"Person","name":"Arjun Pendharkar"},{"@type":"Person","name":"Siddharth Santhosh"}]}</script>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/chrome.css">
@@ -261,7 +268,7 @@ footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); disp
 <a class="cs-skip" href="#sim-form">Skip to the simulator</a>
 <nav class="cs-nav" aria-label="Main">
   <div class="cs-wrap cs-nav-in">
-    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
+    <a class="cs-brand" href="/"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="currentColor"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>CyanoSelect</a>
     <div class="cs-links" id="csMenu">
       <a href="/selectivity/">Selectivity Tool</a>
       <a href="/simulator/" aria-current="true">Pond Simulator</a>
@@ -282,9 +289,9 @@ footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); disp
 
 <header class="top">
   <div class="wrap">
-    <h1>Pond Simulator: one treatment in your pond, followed for 14 days</h1>
-    <p class="lede">Enter your pond and one treatment. The simulator follows the product and the bloom for 14 days, up and down through the layers and sideways across a map of the pond: where the product goes, how much of the bloom gets knocked down, how much toxin comes out, what happens to oxygen, and how close green algae, water fleas and fish come to their lab effect levels.</p>
-    <p class="lede">It runs one product at a time: liquid hydrogen peroxide, hydrogen peroxide granules, copper sulfate, chelated copper, diquat, endothall or flumioxazin. <a href="/simulator/how-it-works/">How the Pond Simulator works</a></p>
+    <p class="label">Pond Simulator · 14 days · 1,000 colonies tracked</p>
+    <h1>Follow one treatment through your pond</h1>
+    <p class="lede">Enter your pond and one treatment. It follows the product and the bloom through the layers and across a map of the pond.</p>
     <nav class="apptabs" aria-label="Sections">
       <button type="button" id="tab-sim" aria-pressed="true">Simulator</button>
       <button type="button" id="tab-guide" aria-pressed="false">Full guide</button>
@@ -506,6 +513,8 @@ footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); disp
 
 <footer>
   <div class="wrap">
+    <p class="after-lede">It predicts where the product goes, how much of the bloom gets knocked down, how much toxin comes out, what happens to oxygen, and how close green algae, water fleas and fish come to their lab effect levels.</p>
+    <p class="after-lede">It runs one product at a time: liquid hydrogen peroxide, hydrogen peroxide granules, copper sulfate, chelated copper, diquat, endothall or flumioxazin. <a href="/simulator/how-it-works/">How the Pond Simulator works</a></p>
     <div id="version-line"></div>
     <div>The layered model follows one column of the treated water, with temperature from a daily heat budget. The map and side slice add the wind-driven currents and sideways mixing and track colonies one by one. They also carry toxin and oxygen, tilt the thermocline in wind, add the fast surface skin, and let injected dense liquids slide downhill. Not modeled yet: inflows, waves, the sloshing after the wind changes, oxygen in the cool bottom water, and colonies sinking by day. Known limits: in a strong wind, colonies that simply drift with the water can still gather up to about 10% too thickly along the downwind and upwind shores of the map, and in the side slice colonies at the very top move at the top level's average speed rather than the faster top centimetre. Built from the CyanoSelect simulator blueprint (October 2026).</div>
   </div>
@@ -2008,7 +2017,7 @@ footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); disp
 </script>
 <footer class="cs-footer">
   <div class="cs-wrap">
-    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="#F7F6F1"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
+    <p class="cs-foot-brand"><svg width="24" height="24" viewBox="85 96 430 430" aria-hidden="true"><path d="M300 97C252 156 148 280 148 372a152 152 0 0 0 304 0C452 280 348 156 300 97z" fill="currentColor"/><path d="M188 420h40c34 0 30-90 78-90h106" fill="none" stroke="#0B2E3F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treat the bloom. <b>Spare the lake.</b></span></p>
     <div class="cs-foot-grid">
       <div>
         <h2>Selectivity Tool</h2>
@@ -2056,7 +2065,7 @@ footer .wrap { padding-block: 0 40px; font-size: 14px; color: var(--muted); disp
         <p>Or open an issue on either GitHub repository.</p>
       </div>
     </div>
-    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi.</p>
+    <p class="cs-colophon">Built by Arjun Pendharkar and Siddharth Santhosh, Green Level High School, Cary, North Carolina, under the supervision of Dr. Bharathi Pandi. Algae photographs: Yohan Marion, engin akyurt, Daniel Miksha, Sean Pierce and Chandler Cruttenden, Unsplash.</p>
   </div>
 </footer>
 <script>

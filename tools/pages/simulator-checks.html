@@ -1,7 +1,6 @@
 <header class="page-head">
   <div class="wrap">
-    <h1>Checks and limits: 200 runs, 284 tests and what it doesn’t do yet</h1>
-    <p class="lede">How uncertain the predictions are, how we checked the code, and what the simulator doesn’t do yet.</p>
+    <h1>Checks, uncertainty and limits</h1>
   </div>
 </header>
 
@@ -10,7 +9,8 @@
 <section class="chapter longform">
   <div class="wrap chapter-main">
 <article class="mcard" id="m-runs">
-          <h2>The 200 Latin hypercube runs, and what the band means</h2>
+          <p class="label">200 Latin hypercube runs</p>
+          <h2>What the uncertainty band means</h2>
           <p class="plain">Many numbers are uncertain, so the layers and well-mixed models run 200 times, each run drawing every uncertain number from its range.</p>
           <p>Each range is cut into 200 slices of equal chance. Every slice is used exactly once, in a shuffled order, so each range is covered evenly (a Latin hypercube). Ranges spanning more than tenfold are sampled on a log scale. The charts show the median run and a band from the 5th to the 95th percentile of the 200 runs.</p>
           <p class="src">The band covers uncertain numbers only. It doesn't cover the model's own structure: the other kill rule (shown separately), the three views' different simplifications, or the estimates the runs hold fixed. Read it as the smallest the real uncertainty could be. The map and side slice run once, with the central value of every number.</p>
@@ -18,6 +18,7 @@
         </article>
 
 <section class="chapter-sec" id="checked" aria-labelledby="chk-h">
+        <p class="label">284 automated tests</p>
         <h2 id="chk-h">How we checked it</h2>
         <p class="facts"><span class="num">284</span> automated tests, <span class="num">35</span> scenarios in a separate Python version, <span class="num">23</span> checks of the page in a real browser</p>
         <ul class="plainlist">
@@ -38,10 +39,11 @@
       </section>
 
 <section class="chapter-sec" id="limits" aria-labelledby="lim-h">
+        <p class="label">Limits</p>
         <h2 id="lim-h">What it doesn't do yet</h2>
         <h3>The simulator</h3>
         <ul class="limits-list">
-          <li><strong>No check against a real pond.</strong> The tests show the math does what it says. Matching a real pond needs before-and-after measurements in a treated pond.</li>
+          <li><strong>No check against a real pond.</strong></li>
           <li>Real weather comes from a weather model for the area, not a station at the pond. Forecasts lose skill after about a week, and a sheltered pond can be calmer than the area's wind.</li>
           <li>No inflows or outflows.</li>
           <li>No waves, and so no wave drift on top of the surface current.</li>

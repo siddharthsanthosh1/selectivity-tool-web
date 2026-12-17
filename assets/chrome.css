@@ -7,7 +7,7 @@
   --cs-paper:#F7F6F1;--cs-line:#DFDCD2;
   --cs-on-navy:#F7F6F1;--cs-on-navy-2:color-mix(in srgb,#F7F6F1 78%,#0B2E3F);--cs-line-on-navy:color-mix(in srgb,#F7F6F1 18%,#0B2E3F);
   --cs-sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --cs-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --cs-display:"Bricolage Grotesque","IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --cs-wrap:1200px;--cs-pad:clamp(20px,5vw,48px);
   --cs-head:60px;
 }
@@ -17,10 +17,17 @@
 .cs-nav,.cs-nav *,.cs-sub,.cs-sub *,.cs-footer,.cs-footer *{box-sizing:border-box}
 .cs-wrap{max-width:var(--cs-wrap);margin:0 auto;padding-left:var(--cs-pad);padding-right:var(--cs-pad)}
 
-/* ---------- global nav: sticky, navy ---------- */
-.cs-nav{position:sticky;top:0;z-index:60;height:60px;background:var(--cs-navy);font-family:var(--cs-sans);-webkit-font-smoothing:antialiased}
+/* ---------- global nav: sticky, navy ----------
+   The navy is drawn by ::before so it can fade: over the home page's hero photo site.js marks the bar .is-clear
+   (see-through) and takes it off once the hero has scrolled past. Without JavaScript the bar is always navy. */
+.cs-nav{position:sticky;top:0;z-index:60;isolation:isolate;height:60px;font-family:var(--cs-sans);-webkit-font-smoothing:antialiased}
+.cs-nav::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cs-navy)}
+.cs-nav.is-clear:not(.is-open)::before{opacity:0}
+@media (prefers-reduced-motion:no-preference){.cs-nav::before{transition:opacity .3s ease}}
 .cs-nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:60px}
-.cs-brand{display:flex;align-items:center;gap:10px;color:var(--cs-on-navy);text-decoration:none;font-family:var(--cs-serif);font-weight:400;font-size:24px;letter-spacing:0;white-space:nowrap}
+.cs-brand{display:flex;align-items:center;gap:10px;color:var(--cs-on-navy);text-decoration:none;font-family:var(--cs-display);font-weight:700;font-size:20px;letter-spacing:-.02em;white-space:nowrap;transition:color .15s ease}
+/* the mark and wordmark brighten to full white on hover and focus: no fade, no scale, no underline */
+.cs-brand:hover,.cs-brand:focus-visible{color:#fff;text-decoration:none}
 .cs-brand svg{flex:0 0 auto;width:26px;height:26px}
 .cs-links{display:flex;align-items:center;gap:30px}
 .cs-links a{position:relative;color:var(--cs-on-navy-2);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;padding:4px 0}
@@ -52,7 +59,7 @@
 .cs-sub{position:sticky;top:60px;z-index:55;height:48px;background:var(--cs-paper);border-bottom:1px solid var(--cs-line);font-family:var(--cs-sans);-webkit-font-smoothing:antialiased;color:var(--cs-ink)}
 .cs-sub-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:48px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cs-sub-in::-webkit-scrollbar{display:none}
-.cs-sub-name{flex:0 0 auto;font-family:var(--cs-serif);font-weight:400;font-size:21px;color:var(--cs-navy);text-decoration:none;white-space:nowrap}
+.cs-sub-name{flex:0 0 auto;font-family:var(--cs-display);font-weight:700;font-size:17px;letter-spacing:-.015em;color:var(--cs-navy);text-decoration:none;white-space:nowrap}
 .cs-sub-links{display:flex;align-items:center;gap:24px;flex:0 0 auto}
 .cs-sub-links a{position:relative;display:inline-flex;align-items:center;height:48px;font-size:15px;color:var(--cs-muted);text-decoration:none;white-space:nowrap}
 .cs-sub-links a:hover{color:var(--cs-navy)}
@@ -74,15 +81,17 @@
 :root[data-theme="dark"]:has(#sim-form) .cs-sub-links a[aria-current]::after{background:var(--cs-on-navy)}
 
 /* ---------- footer: the deepest step of the page ---------- */
-.cs-footer{background:var(--cs-navy);color:var(--cs-on-navy-2);padding:72px 0 32px;font-family:var(--cs-sans);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+/* the faint blueprint grid: 1px paper lines at 6% on a 48px square */
+.cs-footer{background:var(--cs-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 .5H.5V48' fill='none' stroke='%23F7F6F1' stroke-opacity='.06'/%3E%3C/svg%3E");color:var(--cs-on-navy-2);padding:96px 0 40px;font-family:var(--cs-sans);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
 .cs-footer p{margin:0}
-.cs-foot-brand{display:flex;align-items:center;gap:12px;margin:0 0 40px!important;font-family:var(--cs-serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.15;letter-spacing:0;color:var(--cs-on-navy)}
-.cs-foot-brand b{font-weight:700}
+.cs-foot-brand{display:flex;align-items:center;gap:14px;margin:0 0 48px!important;font-family:var(--cs-display);font-weight:700;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.03em;color:var(--cs-on-navy-2)}
+.cs-foot-brand b{font-weight:700;color:var(--cs-on-navy)}
+.cs-foot-brand svg{color:var(--cs-on-navy)}
 .cs-foot-grid{display:grid;gap:32px 24px;grid-template-columns:1fr 1fr .8fr 1.35fr 1.25fr;padding:32px 0;border-top:1px solid var(--cs-line-on-navy);border-bottom:1px solid var(--cs-line-on-navy)}
 @media (max-width:1000px){.cs-foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){.cs-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:380px){.cs-foot-grid{grid-template-columns:1fr}}
-.cs-foot-grid h2{font-family:var(--cs-sans);font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--cs-on-navy);margin:0 0 12px;line-height:24px}
+.cs-foot-grid h2{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cs-on-navy);margin:0 0 12px;line-height:24px}
 .cs-foot-grid a{display:block;color:var(--cs-on-navy-2);text-decoration:none;word-break:break-word;padding:3px 0}
 .cs-foot-grid a:hover{color:var(--cs-on-navy);text-decoration:underline;text-underline-offset:3px}
 .cs-foot-grid p{color:var(--cs-on-navy-2);margin:0 0 6px}

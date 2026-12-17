@@ -24,9 +24,15 @@ const OG = {
   publications: ['publications.png', 'The CyanoSelect publications page: the LakeLine Fall 2026 citation and cover.'],
   outreach: ['outreach.png', 'The CyanoSelect outreach page: the Fall 2026 timeline and the Cary/Apex Water Treatment Facility visit.'],
 };
-// Instrument Serif for headings, IBM Plex Sans for text, IBM Plex Mono for numbers, units and doses.
-// Self-hosted fonts (tools/copy-fonts.js writes assets/fonts.css); the two faces above the fold are preloaded.
-const FONTS = `<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+// Motion on every page. This runs in <head>, before anything is drawn: when motion is allowed it marks <html> with
+// .motion (which holds the page-head text back a moment) and adds .motion-in on DOMContentLoaded, with a timer as a
+// backstop, so the same script that holds the text back always shows it. With JavaScript off or reduced motion,
+// nothing is ever hidden. The on-scroll reveals are in assets/site.js.
+const MOTION_HEAD = `<script>(function(){var d=document.documentElement;if(!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion");function show(){d.classList.add("motion-in")}document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(show)})});setTimeout(show,1200)})();</script>
+`;
+// Self-hosted fonts (tools/copy-fonts.js writes assets/fonts.css): Bricolage Grotesque for headings, IBM Plex Sans
+// for text, IBM Plex Mono for numbers and labels. The two faces above the fold are preloaded.
+const FONTS = `<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">`;
 
@@ -149,7 +155,8 @@ const PAGES = [
   { src: 'data-sources.html', path: '/data/sources/', section: 'data', sub: 'sources', fullTitle: "Sources: published EC50 values per score | CyanoSelect",
     desc: "The published EC50 values behind each CyanoSelect score for copper sulfate, hydrogen peroxide and diquat, with their studies and test lengths." },
   { src: 'about.html', path: '/about/', section: 'about', sub: 'about', fullTitle: "About: Arjun Pendharkar, Siddharth Santhosh | CyanoSelect",
-    desc: "Built by Arjun Pendharkar and Siddharth Santhosh at Green Level High School in Cary, NC. It started with dogs falling ill after swimming at Jordan Lake.", fwd: FWD_ABOUT },
+    desc: "Built by Arjun Pendharkar and Siddharth Santhosh at Green Level High School in Cary, NC. It started with dogs falling ill after swimming at Jordan Lake.", fwd: FWD_ABOUT,
+  },
   { src: 'about-contact.html', path: '/about/contact/', section: 'about', sub: 'contact', fullTitle: "Contact the authors and cite the tool | CyanoSelect",
     desc: "Tell us where the CyanoSelect ranking is wrong, email the authors, find the code and data on GitHub and Zenodo, and cite Selectivity Tool v1.1.0." },
 
@@ -200,7 +207,7 @@ ${p.noindex ? '' : `<meta property="og:url" content="${url}">\n`}<meta property=
 <meta name="theme-color" content="#0B2E3F">
 ${C.FAVICON_LINKS}
 ${FONTS}
-${p.preload || ''}<link rel="stylesheet" href="/assets/chrome.css">
+${p.preload || ''}${MOTION_HEAD}<link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/site.css">
 ${p.katex ? KATEX_CSS + '\n' : ''}${p.ld ? jsonld(p.ld) : ''}${forwarder(p.fwd)}</head>`;
 }
@@ -223,6 +230,9 @@ function build(p) {
   const product = C.PRODUCTS[p.section] ? p.section : null;
   if (p.chapter) {
     body = body.replace('<!--CHAPTERS-->', C.chapterStrip(product, p.path)).replace('<!--PAGER-->', C.chapterPager(product, p.path));
+    const ch = C.CHAPTERS[product], k = ch.findIndex(c => c[0] === p.path);
+    if (!/<header class="page-head[^"]*"[^>]*>\s*<div class="wrap">\s*<h1/.test(body)) throw new Error(p.src + ': page head must open with its h1');
+    body = body.replace(/(<header class="page-head[^"]*"[^>]*>\s*<div class="wrap">\s*)(<h1)/, `$1<p class="label">How it works · Chapter ${k + 1} of ${ch.length}</p>\n    $2`);
   }
   if (/<!--(CHAPTERS|PAGER)-->/.test(body)) throw new Error(p.src + ': unreplaced placeholder');
   const scripts = ['/assets/site.js', ...(p.scripts || [])].map(s => `<script src="${s}"></script>`).join('\n');
@@ -269,4 +279,4 @@ if (require.main === module) {
   for (const p of PAGES) console.log('wrote', build(p));
   console.log('wrote sitemap.xml,', sitemap(), 'pages');
 }
-module.exports = { PAGES, OG, FONTS };
+module.exports = { PAGES, OG, FONTS, MOTION_HEAD };
