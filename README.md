@@ -31,7 +31,14 @@ A static site with no backend. It runs entirely in the browser and deploys to **
 node tools/build-site.js
 ```
 
-Fonts: self-hosted in `assets/fonts/` (Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono), described by `assets/fonts.css`. Both are generated: run `npm i` and then `node tools/copy-fonts.js` only when the font packages change. `node_modules/` is not committed.
+Fonts: self-hosted in `assets/fonts/` (Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono), described by `assets/fonts.css`. Both are committed, and the site loads fonts only from there. After changing the fonts in `package.json` or `tools/copy-fonts.js`, run these two commands locally, then commit `assets/fonts/` and `assets/fonts.css`:
+
+```
+npm install
+node tools/copy-fonts.js
+```
+
+`npm install` puts the @fontsource packages in `node_modules/` (not committed); `copy-fonts.js` copies only the faces the site uses into `assets/fonts/` and rewrites `assets/fonts.css`. Netlify never runs either command.
 
 Styles: `assets/chrome.css` (header, sub-nav, footer, with their own `--cs-` colours and fonts; also used by the simulator), `assets/site.css` (tokens and page styles; see `DESIGN_NOTES.md`). Scripts: `assets/site.js` (menu, accordions, section bar), `assets/outreach.js` (Outreach lightbox and carousel). `_redirects` sends every old URL (`/about.html`, `/rank/`, `/how-it-works/` …) to its new page and keeps `tools/`, the simulator's tests and notes, and internal notes off the public site. Old in-page anchors (`/#try`, `/how-it-works/#m-heat` …) are forwarded by a small script on the page they land on. It also sends `www.cyanoselect.org` to `cyanoselect.org`.
 
@@ -92,6 +99,8 @@ different organism in the same study table.
 ## Deploying
 
 Netlify, from the `main` branch, root folder. No build step on Netlify: commit the built pages.
+
+`netlify.toml` publishes the repo root as it is. Its build command only prints a message, and `NPM_FLAGS = "--version"` turns Netlify's automatic `npm install` into a no-op (a community workaround; Netlify has no official switch for it). So `node_modules/` is never created on the build machine, and only the committed files are uploaded.
 
 ## Authors
 
